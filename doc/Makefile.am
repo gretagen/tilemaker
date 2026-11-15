@@ -10,7 +10,6 @@ dist_man_MANS = \
 	setstyle.1 \
 	wdread.1 \
 	wdwrite.1 \
-	tilemaker.1 \
 	wmagnify.1 \
 	wmgenmenu.1 \
 	wmiv.1 \
