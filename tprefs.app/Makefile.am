@@ -14,7 +14,7 @@ applicationsdir = @datadir@/applications
 
 applications_DATA = tprefs.desktop
 
-tprefs.desktop: tprefs.desktop.in
+tprefs.desktop: tprefs.desktop.in Makefile
 	$(AM_V_GEN)sed -e "s:#tprefs_bindir#:${tprefs_bindir}:" \
 		       -e "s:#tprefs_datadir#:${tprefs_datadir}:" $< > $@
 

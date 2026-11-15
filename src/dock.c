@@ -844,6 +844,7 @@ static WAppIcon *mainIconCreate(WScreen *scr, int type, const char *name)
 {
 	WAppIcon *btn;
 	int x_pos;
+	int y_pos = 0;
 
 	switch(type) {
 	case WM_CLIP:
@@ -853,6 +854,10 @@ static WAppIcon *mainIconCreate(WScreen *scr, int type, const char *name)
 		btn = wAppIconCreateForDock(scr, NULL, "Logo", "WMClip", TILE_CLIP);
 		btn->icon->core->descriptor.handle_expose = clipIconExpose;
 		x_pos = 0;
+		/* tilemaker: keep the clip in the icon yard (bottom-left) so it
+		 * never covers tile titlebars; the yard is excluded from the
+		 * tiling workarea (NoWindowOverIcons) */
+		y_pos = scr->scr_height - wPreferences.icon_size;
 		break;
 	case WM_DOCK:
 	default: /* to avoid a warning about btn and x_pos, basically */
@@ -879,11 +884,14 @@ static WAppIcon *mainIconCreate(WScreen *scr, int type, const char *name)
 	btn->icon->core->descriptor.parent = btn;
 	XMapWindow(dpy, btn->icon->core->window);
 	btn->x_pos = x_pos;
-	btn->y_pos = 0;
+	btn->y_pos = y_pos;
 	btn->docked = 1;
 	if (type == WM_CLIP ||
 		(type == WM_DOCK && wPreferences.flags.clip_merged_in_dock))
 		scr->clip_icon = btn;
+
+	/* tilemaker: the main dock/clip tiles always stay above windows */
+	ChangeStackingLevel(btn->icon->core, WMDockLevel);
 
 	return btn;
 }
@@ -1362,7 +1370,8 @@ WDock *wDockCreate(WScreen *scr, int type, const char *name)
 	dock->auto_lower_magic = NULL;
 	dock->auto_raise_magic = NULL;
 	dock->attract_icons = 0;
-	dock->lowered = 1;
+	/* tilemaker: docks and clip always stay above windows */
+	dock->lowered = 0;
 	dock->icon_array[0] = btn;
 	wRaiseFrame(btn->icon->core);
 	XMoveWindow(dpy, btn->icon->core->window, btn->x_pos, btn->y_pos);
@@ -1876,6 +1885,10 @@ WDock *wDockRestoreState(WScreen *scr, WMPropList *dock_state, int type)
 		}
 	}
 
+	/* tilemaker: docks and clip always stay above windows; ignore the
+	 * saved Lowered state (the Keep on Top menu toggle still works) */
+	dock->lowered = 0;
+
 	/* restore collapsed state */
 	dock->collapsed = 0;
 
@@ -1912,6 +1925,10 @@ WDock *wDockRestoreState(WScreen *scr, WMPropList *dock_state, int type)
 				dock->auto_raise_lower = 1;
 		}
 	}
+
+	/* tilemaker: never auto-lower docks/clip, they always stay above
+	 * the windows (the menu toggle still works at runtime) */
+	dock->auto_raise_lower = 0;
 
 	/* restore attract icons state */
 	dock->attract_icons = 0;

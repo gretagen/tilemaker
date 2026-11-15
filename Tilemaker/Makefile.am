@@ -85,6 +85,7 @@ EXTRA_DIST = $(addsuffix .in, $(GENERATED_MENUS)) tilemaker.desktop
 
 CLEANFILES = $(GENERATED_MENUS)
 
-$(GENERATED_MENUS):
+# regenerate when the install prefix (and thus substituted paths) changes
+$(GENERATED_MENUS): Makefile
 	$(AM_V_GEN)sed -e "s:#tprefs#:$(wpexecbindir)/tprefs:" \
 		-e "s:#wmdatadir#:$(pkgdatadir):" $(srcdir)/$@.in > $@
