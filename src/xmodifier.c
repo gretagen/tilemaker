@@ -314,8 +314,10 @@ int wXModifierFromKey(const char *key)
 		return ShiftMask;
 	else if (strcasecmp(key, "CONTROL") == 0 && ControlMask != 0)
 		return ControlMask;
-	else if (strcasecmp(key, "ALT") == 0 && AltMask != 0)
-		return AltMask;
+	else if (strcasecmp(key, "ALT") == 0)
+		/* Alt is Mod1 on conventional keymaps; fall back to Mod1 when
+		 * the keymap has no dedicated Alt_L mapping */
+		return (AltMask != 0) ? AltMask : Mod1Mask;
 	else if (strcasecmp(key, "META") == 0 && MetaMask != 0)
 		return MetaMask;
 	else if (strcasecmp(key, "SUPER") == 0 && SuperMask != 0)

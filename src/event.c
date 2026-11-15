@@ -72,6 +72,7 @@
 #include "screen.h"
 #include "shutdown.h"
 #include "misc.h"
+#include "tiling.h"
 #include "event.h"
 #include "winmenu.h"
 #include "switchmenu.h"
@@ -1697,6 +1698,26 @@ static void dispatchWKBDCommand(int command, WScreen *scr, WWindow *wwin, XEvent
 			handleMaximize(wwin, MAX_MAXIMUS | MAX_KEYBOARD);
 		}
 		break;
+	case WKBD_FULLSCREEN:
+		/* tilemaker: fullscreen toggle */
+		if (wwin) {
+			if (wwin->flags.fullscreen)
+				wUnfullscreenWindow(wwin);
+			else
+				wFullscreenWindow(wwin);
+		}
+		break;
+
+	case WKBD_TOGGLEFLOAT:
+		/* tilemaker: take the window out of / put it back into the layout */
+		if (wwin) {
+			if (wwin->flags.tiled)
+				wTileSetFloating(wwin, True);
+			else if (wwin->flags.floating)
+				wTileSetFloating(wwin, False);
+		}
+		break;
+
 	case WKBD_KEEP_ON_TOP:
 		if (ISMAPPED(wwin) && ISFOCUSED(wwin)) {
 			CloseWindowMenu(scr);
@@ -2291,6 +2312,9 @@ static void handleKeyPress(XEvent * event)
 			WMenuEntry *entry = (WMenuEntry *) act->u.menu.entry;
 
 			(*entry->callback)(menu, entry);
+		} else if (act->type == WKN_COMMAND) {
+			/* tilemaker: application bind, run the command */
+			ExecuteInputCommand(scr, act->u.command);
 		} else {
 			dispatchWKBDCommand(act->u.wkbd_idx, scr, wwin, event);
 		}

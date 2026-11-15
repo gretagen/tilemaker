@@ -71,6 +71,8 @@ char *ProgName;
 struct WPreferences wPreferences;
 
 WShortKey wKeyBindings[WKBD_LAST];
+WAppBind *wAppBinds = NULL;
+int wAppBindCount = 0;
 
 /* notifications */
 const char WMNManaged[] = "WMNManaged";

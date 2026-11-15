@@ -772,8 +772,14 @@ WScreen *wScreenInit(int screen_number)
 
 	wNETWMInitStuff(scr);
 
-	/* create initial workspace */
-	wWorkspaceNew(scr);
+	/* create initial workspaces; tilemaker starts with 4 so workspace
+	 * switching works out of the box (a fresh install has no saved
+	 * session state to restore additional workspaces from) */
+	{
+		int i;
+		for (i = 0; i < 4; i++)
+			wWorkspaceNew(scr);
+	}
 
 	/* create shared pixmaps */
 	createPixmaps(scr);

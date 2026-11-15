@@ -169,6 +169,10 @@ enum {
 	/* partial print */
 	WKBD_PRINTP,
 
+	/* tilemaker: fullscreen / tiling */
+	WKBD_FULLSCREEN,
+	WKBD_TOGGLEFLOAT,
+
 #ifdef KEEP_XKB_LOCK_STATUS
 	WKBD_TOGGLE,
 #endif
@@ -186,9 +190,22 @@ typedef struct WShortKey {
     KeyCode *chain_keycodes;    /* heap-allocated, NULL for single keys */
 } WShortKey;
 
+/*
+ * tilemaker: user-defined application binds (i3-style): pressing the
+ * combo runs a shell command. Stored as the "AppBinds" list of
+ * "Combo | command" strings in the defaults database.
+ */
+typedef struct WAppBind {
+	unsigned int modifier;   /* modifier of the leader key */
+	KeyCode keycode;
+	char *command;           /* heap-allocated shell command */
+} WAppBind;
+
 /* ---[ Global Variables ]------------------------------------------------ */
 
 extern WShortKey wKeyBindings[WKBD_LAST];
+extern WAppBind *wAppBinds;
+extern int wAppBindCount;
 
 /* ---[ Functions ]------------------------------------------------------- */
 

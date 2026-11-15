@@ -154,7 +154,7 @@
 	FrameSelectedBorderColor = white;
 	WorkspaceMapBack = (solid, black);
 	RootMenuKey = F12;
-	WindowListKey = F11;
+	WindowListKey = "Control+Tab";
 	WindowMenuKey = "Control+Escape";
 	DockRaiseLowerKey = None;
 	ClipRaiseLowerKey = None;
@@ -163,7 +163,7 @@
 	HideKey = "Mod1+H";
 	HideOthersKey = None;
 	MoveResizeKey = None;
-	CloseKey = None;
+	CloseKey = "Mod1+Q";
 	MaximizeKey = None;
 	VMaximizeKey = None;
 	HMaximizeKey = None;
@@ -189,8 +189,8 @@
 	FocusPrevKey = "Mod1+Shift+Tab";
 	GroupNextKey = None;
 	GroupPrevKey = None;
-	NextWorkspaceKey = "Mod1+Control+Right";
-	PrevWorkspaceKey = "Mod1+Control+Left";
+	NextWorkspaceKey = "Super+Right";
+	PrevWorkspaceKey = "Super+Left";
 	LastWorkspaceKey = None;
 	NextWorkspaceLayerKey = None;
 	PrevWorkspaceLayerKey = None;
@@ -231,11 +231,16 @@
 	WindowShortcut10Key = None;
 	WindowRelaunchKey = None;
 	ScreenSwitchKey = None;
-	RunKey = None;
+	RunKey = "Super+S";
 	ExitKey = None;
+	FullscreenKey = "Super+F";
+	ToggleFloatKey = "Super+space";
 	ScreenCaptureKey = None;
 	WindowCaptureKey = None;
 	PartialCaptureKey = None;
+	AppBinds = (
+		"Control+Alt+T | xterm"
+	);
 	NormalCursor = (builtin, left_ptr);
 	ArrowCursor = (builtin, top_left_arrow);
 	MoveCursor = (builtin, fleur);

@@ -2769,6 +2769,24 @@ void wWindowSetKeyGrabs(WWindow * wwin)
 			 wwin->frame->core->window, True, GrabModeAsync, GrabModeAsync);
 	}
 
+	/* tilemaker: grabs for application binds (combo -> command) */
+	for (i = 0; i < wAppBindCount; i++) {
+		WAppBind *bind = &wAppBinds[i];
+
+		if (bind->keycode == 0)
+			continue;
+		if (bind->modifier != AnyModifier) {
+			XGrabKey(dpy, bind->keycode, bind->modifier | LockMask,
+				 wwin->frame->core->window, True, GrabModeAsync, GrabModeAsync);
+#ifdef NUMLOCK_HACK
+			wHackedGrabKey(bind->keycode, bind->modifier,
+				       wwin->frame->core->window, True, GrabModeAsync, GrabModeAsync);
+#endif
+		}
+		XGrabKey(dpy, bind->keycode, bind->modifier,
+			 wwin->frame->core->window, True, GrabModeAsync, GrabModeAsync);
+	}
+
 	wRootMenuBindShortcuts(wwin->frame->core->window);
 }
 

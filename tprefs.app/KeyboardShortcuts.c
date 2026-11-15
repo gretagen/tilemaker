@@ -171,6 +171,8 @@ static struct keyOption {
 	{ "ScreenSwitchKey",   N_("Switch to next screen/monitor") },
 	{ "RunKey",            N_("Run application") },
 	{ "ExitKey",            N_("Exit tilemaker") },
+	{ "FullscreenKey",     N_("Toggle fullscreen") },
+	{ "ToggleFloatKey",    N_("Toggle floating/tiling") },
 	{ "DockRaiseLowerKey", N_("Raise/Lower Dock") },
 	{ "ClipRaiseLowerKey", N_("Raise/Lower Clip") },
 	{ "ScreenCaptureKey", N_("Capture the entire screen") },

@@ -650,7 +650,7 @@ WDefaultEntry optionList[] = {
 
 	{"RootMenuKey", "F12", (void *)WKBD_ROOTMENU,
 	    NULL, getKeybind, setKeyGrab, NULL, NULL},
-	{"WindowListKey", "F11", (void *)WKBD_WINDOWLIST,
+	{"WindowListKey", "Control+Tab", (void *)WKBD_WINDOWLIST,
 	    NULL, getKeybind, setKeyGrab, NULL, NULL},
 	{"WindowMenuKey", "Control+Escape", (void *)WKBD_WINDOWMENU,
 	    NULL, getKeybind, setKeyGrab, NULL, NULL},
@@ -670,7 +670,7 @@ WDefaultEntry optionList[] = {
 	    NULL, getKeybind, setKeyGrab, NULL, NULL},
 	{"MoveResizeKey", "None", (void *)WKBD_MOVERESIZE,
 	    NULL, getKeybind, setKeyGrab, NULL, NULL},
-	{"CloseKey", "None", (void *)WKBD_CLOSE,
+	{"CloseKey", "Mod1+Q", (void *)WKBD_CLOSE,
 	    NULL, getKeybind, setKeyGrab, NULL, NULL},
 	{"MaximizeKey", "None", (void *)WKBD_MAXIMIZE,
 	    NULL, getKeybind, setKeyGrab, NULL, NULL},
@@ -733,9 +733,9 @@ WDefaultEntry optionList[] = {
 	    NULL, getKeybind, setKeyGrab, NULL, NULL},
 	{"GroupPrevKey", "None", (void *)WKBD_GROUPPREV,
 	    NULL, getKeybind, setKeyGrab, NULL, NULL},
-	{"NextWorkspaceKey", "Mod1+Control+Right", (void *)WKBD_NEXTWORKSPACE,
+	{"NextWorkspaceKey", "Super+Right", (void *)WKBD_NEXTWORKSPACE,
 	    NULL, getKeybind, setKeyGrab, NULL, NULL},
-	{"PrevWorkspaceKey", "Mod1+Control+Left", (void *)WKBD_PREVWORKSPACE,
+	{"PrevWorkspaceKey", "Super+Left", (void *)WKBD_PREVWORKSPACE,
 	    NULL, getKeybind, setKeyGrab, NULL, NULL},
 	{"LastWorkspaceKey", "None", (void *)WKBD_LASTWORKSPACE,
 	    NULL, getKeybind, setKeyGrab, NULL, NULL},
@@ -821,9 +821,14 @@ WDefaultEntry optionList[] = {
 	    NULL, getKeybind, setKeyGrab, NULL, NULL},
 	{"ScreenSwitchKey", "None", (void *)WKBD_SWITCH_SCREEN,
 	    NULL, getKeybind, setKeyGrab, NULL, NULL},
-	{"RunKey", "None", (void *)WKBD_RUN,
+	{"RunKey", "Super+S", (void *)WKBD_RUN,
 	    NULL, getKeybind, setKeyGrab, NULL, NULL},
 	{"ExitKey", "None", (void *)WKBD_EXIT,
+	    NULL, getKeybind, setKeyGrab, NULL, NULL},
+	/* tilemaker: fullscreen and floating toggle */
+	{"FullscreenKey", "Super+F", (void *)WKBD_FULLSCREEN,
+	    NULL, getKeybind, setKeyGrab, NULL, NULL},
+	{"ToggleFloatKey", "Super+space", (void *)WKBD_TOGGLEFLOAT,
 	    NULL, getKeybind, setKeyGrab, NULL, NULL},
 	{"ScreenCaptureKey", "None", (void *)WKBD_PRINTS,
 	    NULL, getKeybind, setKeyGrab, NULL, NULL},
@@ -1216,6 +1221,8 @@ void wDefaultsCheckDomains(void* arg)
 #endif
 }
 
+static void readAppBinds(WMPropList *dict);
+
 void wReadDefaults(WScreen * scr, WMPropList * new_dict)
 {
 	WMPropList *plvalue, *old_value;
@@ -1342,6 +1349,9 @@ void wReadDefaults(WScreen * scr, WMPropList * new_dict)
 				scr->clip_submenu->flags.realized = 0;
 		}
 	}
+
+	/* tilemaker: application binds (key combo -> shell command) */
+	readAppBinds(new_dict);
 }
 
 void wReadKeybindings(WScreen *scr, WMPropList *dict)
@@ -1465,6 +1475,22 @@ void wKeyTreeRebuild(WScreen *scr)
 		act = wKeyNodeAddAction(leaf, WKN_WKBD);
 		if (act)
 			act->u.wkbd_idx = i;
+	}
+
+	/* tilemaker: application binds (combo -> shell command) */
+	for (i = 0; i < wAppBindCount; i++) {
+		WKeyAction *act;
+		WKeyNode *leaf;
+		unsigned int mod = wAppBinds[i].modifier;
+		KeyCode code = wAppBinds[i].keycode;
+
+		if (code == 0)
+			continue;
+
+		leaf = wKeyTreeInsert(&wKeyTreeRoot, &mod, &code, 1);
+		act = wKeyNodeAddAction(leaf, WKN_COMMAND);
+		if (act)
+			act->u.command = wAppBinds[i].command;
 	}
 
 	/* Insert root-menu shortcuts */
@@ -2444,6 +2470,119 @@ static int getKeybind(WScreen * scr, WDefaultEntry * entry, WMPropList * value, 
 		*ret = &shortcut;
 
 	return True;
+}
+
+/*
+ * tilemaker application binds: the "AppBinds" defaults key holds an
+ * array of "Combo | shell command" strings. Pressing the combo runs
+ * the command (i3-style binds configured through tprefs).
+ */
+static void readAppBinds(WMPropList *dict)
+{
+	static WMPropList *app_binds_key = NULL;
+	static WDefaultEntry fake_entry = { "AppBinds", NULL, NULL, NULL, NULL, NULL, NULL, NULL };
+	WMPropList *array = NULL, *item;
+	WAppBind *binds = NULL;
+	int count = 0, i, j, changed = 0;
+
+	if (!app_binds_key)
+		app_binds_key = WMCreatePLString("AppBinds");
+
+	if (dict) {
+		array = WMGetFromPLDictionary(dict, app_binds_key);
+		if (array && WMIsPLArray(array)) {
+			int n = WMGetPropListItemCount(array);
+
+			binds = wmalloc(sizeof(WAppBind) * (n > 0 ? n : 1));
+			for (i = 0, j = 0; i < n; i++) {
+				const char *val, *sep;
+				char combo[MAX_SHORTCUT_LENGTH];
+				unsigned int mod;
+				KeyCode code;
+				size_t len;
+
+				item = WMGetFromPLArray(array, i);
+				if (!item || !WMIsPLString(item))
+					continue;
+
+				val = WMGetFromPLString(item);
+				sep = strstr(val, " | ");
+				if (!sep) {
+					wwarning(_("AppBinds: entry \"%s\" has no \" | \" separator"), val);
+					continue;
+				}
+				len = (size_t) (sep - val);
+				if (len == 0 || len >= MAX_SHORTCUT_LENGTH) {
+					wwarning(_("AppBinds: invalid key combo in \"%s\""), val);
+					continue;
+				}
+				memcpy(combo, val, len);
+				combo[len] = 0;
+
+				if (!parseOneKey(&fake_entry, combo, &mod, &code) || code == 0)
+					continue;
+				if (sep[3] == 0) {
+					wwarning(_("AppBinds: empty command for combo \"%s\""), combo);
+					continue;
+				}
+
+				binds[j].modifier = mod;
+				binds[j].keycode = code;
+				binds[j].command = wstrdup(sep + 3);
+				j++;
+			}
+			count = j;
+		}
+	}
+	if (count == 0 && binds) {
+		wfree(binds);
+		binds = NULL;
+	}
+
+	if (count == wAppBindCount) {
+		for (i = 0; i < count && !changed; i++) {
+			if (binds[i].modifier != wAppBinds[i].modifier ||
+			    binds[i].keycode != wAppBinds[i].keycode ||
+			    strcmp(binds[i].command, wAppBinds[i].command) != 0)
+				changed = 1;
+		}
+	} else {
+		changed = 1;
+	}
+
+	if (!changed) {
+		for (i = 0; i < count; i++)
+			wfree(binds[i].command);
+		if (binds)
+			wfree(binds);
+		return;
+	}
+
+	/* refresh the X grabs on every managed window */
+	for (i = 0; i < w_global.screen_count; i++) {
+		WScreen *scr = wScreenWithNumber(i);
+		WWindow *wwin;
+
+		if (!scr)
+			continue;
+		wwin = scr->focused_window;
+		while (wwin) {
+			XUngrabKey(dpy, AnyKey, AnyModifier, wwin->frame->core->window);
+			if (!WFLAGP(wwin, no_bind_keys))
+				wWindowSetKeyGrabs(wwin);
+			wwin = wwin->prev;
+		}
+	}
+
+	/* swap ownership; the key trie points at these command strings */
+	for (i = 0; i < wAppBindCount; i++)
+		wfree(wAppBinds[i].command);
+	if (wAppBinds)
+		wfree(wAppBinds);
+	wAppBinds = binds;
+	wAppBindCount = count;
+
+	wKeyTreeRebuild(NULL);
 }
 
 static int getModMask(WScreen * scr, WDefaultEntry * entry, WMPropList * value, void *addr, void **ret)
