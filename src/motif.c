@@ -156,6 +156,20 @@ static void setupMWMHints(WWindow *wwin, MWMHints *mwm_hints)
 		if (mwm_hints->functions & MWM_FUNC_CLOSE)
 			wwin->client_flags.no_closable = 0;
 	}
+
+	/*
+	 * tilemaker: decorations are forced on for every window (the
+	 * window-manager feel). Clients like Discord ask _MOTIF_WM_HINTS
+	 * to disable all decorations; every window keeps its titlebar,
+	 * buttons and border anyway. The resizebar follows the function
+	 * hints so fixed-size dialogs do not grow a useless handle.
+	 */
+	wwin->client_flags.no_titlebar = 0;
+	wwin->client_flags.no_close_button = 0;
+	wwin->client_flags.no_miniaturize_button = 0;
+	wwin->client_flags.no_border = 0;
+	if (!wwin->client_flags.no_resizable)
+		wwin->client_flags.no_resizebar = 0;
 }
 
 static int getMWMHints(Window window, MWMHints *mwmhints)
