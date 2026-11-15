@@ -152,6 +152,7 @@ Panel *InitAppearance(WMWidget *parent);
 Panel *InitConfigurations(WMWidget *parent);
 Panel *InitDocks(WMWidget *parent);
 Panel *InitExpert(WMWidget *parent);
+Panel *InitAppBinds(WMWidget *parent);
 Panel *InitFocus(WMWidget *parent);
 Panel *InitFontSimple(WMWidget *parent);
 Panel *InitHotCornerShortcuts(WMWidget *parent);

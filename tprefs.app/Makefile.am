@@ -29,6 +29,7 @@ tprefs_SOURCES = \
 	main.c \
 	tprefs.c \
 	tprefs.h \
+	AppBinds.c \
 	Appearance.c \
 	Configurations.c \
 	Docks.c \

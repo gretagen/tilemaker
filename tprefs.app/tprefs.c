@@ -29,7 +29,7 @@
 #endif
 
 
-#define MAX_SECTIONS 16
+#define MAX_SECTIONS 32
 
 typedef struct _tprefs {
 	WMWindow *win;
@@ -583,6 +583,7 @@ void Initialize(WMScreen * scr)
 	InitKeyboardSettings(tprefs.banner);
 #endif
 	InitKeyboardShortcuts(tprefs.banner);
+	InitAppBinds(tprefs.banner);
 	InitHotCornerShortcuts(tprefs.banner);
 	InitMouseSettings(tprefs.banner);
 
