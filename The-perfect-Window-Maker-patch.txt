@@ -41,7 +41,7 @@ __________________________
 Producing a patch with git
 --------------------------
 
-You have the wmaker source and you want to write a patch in order to fix
+You have the tilemaker source and you want to write a patch in order to fix
 a bug or improve something. A possible work-flow is the following:
 
 # Optional: Create a new branch (to be safe in case you screw up)
@@ -92,16 +92,16 @@ so. Be verbose in all the steps below.
 
 The good commit log will start with the reason for writing the patch.
 
-For example, if you use wmaker in some way and you expect that X happens but
+For example, if you use tilemaker in some way and you expect that X happens but
 you get Y, you should say that very clearly. Sometimes that's enough for other
 more experienced people to know how to solve your issue. They will be able to
 judge your patch better if they know what you wanted to do -- sometimes there
 can be a better way to fix it.
 
-Then you should explain why the wmaker source leads to Y and not to X.
+Then you should explain why the tilemaker source leads to Y and not to X.
 
 Technical stuff can be expected at this point, e.g. "upon doing xyz in function
-foobar(), wmaker sets the variable foo to 'y' instead of setting it to 'x', and
+foobar(), tilemaker sets the variable foo to 'y' instead of setting it to 'x', and
 that will lead to blabla happening in function foobar_squared()...".
 
 And finally you explain how you fixed it.
@@ -126,7 +126,7 @@ will not help you here).
 If you find yourself having troubles to write what you did in the commit
 message, perhaps you did too much. In this case you should split your patch
 into smaller unrelated pieces and produce a patch series. Unfortunately it's
-more work for you, but it's much better for wmaker.
+more work for you, but it's much better for tilemaker.
 
 _____________________________________
 Sending the patch to the mailing list
@@ -147,7 +147,7 @@ you, otherwise you may face the problems below. Doing this is really easy:
 #   (of course, replace smtp.example.com with your ISP's)
 git config --global sendemail.smtpserver "smtp.example.com"
 git config --global sendemail.validate   true
-git config sendemail.to "Window Maker Devel <wmaker-dev@googlegroups.com>"
+git config sendemail.to "tilemaker Devel <wmaker-dev@googlegroups.com>"
 
 # If you're sending more than 1 patch, you may be interested in having an
 # introduction mail for the batch:

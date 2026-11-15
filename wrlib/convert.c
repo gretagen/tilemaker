@@ -20,7 +20,7 @@
  */
 
 /* Problems:
- *   1. Using Grayscale visual with Dithering crashes wmaker
+ *   1. Using Grayscale visual with Dithering crashes tilemaker
  *   2. Ghost dock/appicon is wrong in Pseudocolor, Staticgray, Grayscale
  */
 
@@ -909,7 +909,7 @@ int RConvertImage(RContext * context, RImage * image, Pixmap * pixmap)
 		 * system (lots of them). But with some work, we can optimize
 		 * things and remove this XCopyArea. This will require
 		 * explicitly freeing all pixmaps when exiting or restarting
-		 * wmaker.
+		 * tilemaker.
 		 */
 		XCopyArea(context->dpy, tmp, *pixmap, context->copy_gc, 0, 0, image->width, image->height, 0, 0);
 		XFreePixmap(context->dpy, tmp);

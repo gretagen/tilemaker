@@ -334,7 +334,7 @@ static void handle_inotify_events(void)
 		 */
 		if (pevent->mask & IN_DELETE_SELF) {
 			wwarning(_("the defaults database has been deleted!"
-				   " Restart Window Maker to create the database" " with the default settings"));
+				   " Restart tilemaker to create the database" " with the default settings"));
 
 			if (w_global.inotify.fd_event_queue >= 0) {
 				close(w_global.inotify.fd_event_queue);
@@ -356,7 +356,7 @@ static void handle_inotify_events(void)
 		if (pevent->len > 0) {
 			char *fname = pevent->name;
 			const char *allowed[] = { "WMRootMenu", "WMWindowAttributes",
-						  "WindowMaker", "WMState", "WMGLOBAL", NULL };
+						  "Tilemaker", "WMState", "WMGLOBAL", NULL };
 			int i, matched = 0;
 
 			for (i = 0; allowed[i]; i++) {
@@ -599,7 +599,7 @@ static void handleExtensions(XEvent * event)
 
 			for (j = 0; j < w_global.screen_count; j++) {
 				scr = wScreenWithNumber(j);
-				wReadKeybindings(scr, w_global.domain.wmaker->dictionary);
+				wReadKeybindings(scr, w_global.domain.tilemaker->dictionary);
 			}
 		}
 #ifdef KEEP_XKB_LOCK_STATUS
@@ -1051,7 +1051,7 @@ static void handleClientMessage(XEvent * event)
 		} else {	/* stopping */
 			wColormapAllowClientInstallation(scr, False);
 		}
-	} else if (event->xclient.message_type == w_global.atom.wmaker.command) {
+	} else if (event->xclient.message_type == w_global.atom.tilemaker.command) {
 
 		char *command;
 		size_t len;
@@ -1069,7 +1069,7 @@ static void handleClientMessage(XEvent * event)
 
 		wfree(command);
 
-	} else if (event->xclient.message_type == w_global.atom.wmaker.wm_function) {
+	} else if (event->xclient.message_type == w_global.atom.tilemaker.wm_function) {
 		WApplication *wapp;
 		int done = 0;
 		wapp = wApplicationOf(event->xclient.window);
@@ -2100,10 +2100,10 @@ static void handleKeyPress(XEvent * event)
 			Bool conflict = False;
 			int i;
 
-			/* Conflict check against static wmaker bindings */
+			/* Conflict check against static tilemaker bindings */
 			for (i = 0; i < WKBD_LAST; i++) {
 				if (wKeyBindings[i].keycode == event->xkey.keycode && wKeyBindings[i].modifier == modifiers) {
-					wwarning("window mark: '%s' is already a wmaker binding, mark not assigned", label);
+					wwarning("window mark: '%s' is already a tilemaker binding, mark not assigned", label);
 					conflict = True;
 					break;
 				}

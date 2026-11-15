@@ -569,7 +569,7 @@ void wClientCheckProperty(WWindow * wwin, XPropertyEvent * event)
 			GetColormapWindows(wwin);
 			wColormapInstallForWindow(wwin->screen_ptr, wwin);
 
-		} else if (event->atom == w_global.atom.wmaker.menu) {
+		} else if (event->atom == w_global.atom.tilemaker.menu) {
 			WApplication *wapp;
 
 			wapp = wApplicationOf(wwin->main_window);

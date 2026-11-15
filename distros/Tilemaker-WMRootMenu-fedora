@@ -1,0 +1,64 @@
+("Applications",
+ ("Info",
+  ("Info Panel", INFO_PANEL),
+  ("Legal", LEGAL_PANEL),
+ ),
+ ("Run...", SHEXEC, "%a(Run,Type command to run:)"),
+ ("Workspaces", WORKSPACE_MENU),
+ (
+   Applications,
+   OPEN_PLMENU,
+   "|| find /usr/share/applications -type f -name '*.desktop' | xargs wmmenugen -parser:xdg"
+ ),
+ (
+   Desktop,
+   OPEN_PLMENU,
+   "|| find ~/Desktop -type f -name '*.desktop' | xargs wmmenugen -parser:xdg"
+ ),
+ ("Selection",
+  ("Search in Manual", EXEC, "MANUAL_SEARCH(%s)")
+ ),
+ ("Commands",
+  ("Hide Others", HIDE_OTHERS),
+  ("Show All", SHOW_ALL),
+  ("Arrange Icons", ARRANGE_ICONS),
+  ("Refresh", REFRESH),
+ ),
+ ("Appearance",
+  ("Themes", OPEN_MENU, "-noext #wmdatadir#/Themes $HOME/GNUstep/Library/Tilemaker/Themes WITH setstyle"),
+  ("Styles", OPEN_MENU, "-noext #wmdatadir#/Styles $HOME/GNUstep/Library/Tilemaker/Styles WITH setstyle"),
+  ("Icon Sets", OPEN_MENU, "-noext #wmdatadir#/IconSets $HOME/GNUstep/Library/Tilemaker/IconSets WITH seticons"),
+  ("Background",
+   ("Solid",
+	("Black", EXEC, "wdwrite Tilemaker WorkspaceBack '(solid, black)'"),
+	("Blue",  EXEC, "wdwrite Tilemaker WorkspaceBack '(solid, \"#505075\")'"),
+	("Indigo", EXEC, "wdwrite Tilemaker WorkspaceBack '(solid, \"#243e6c\")'"),
+	("Bluemarine", EXEC, "wdwrite Tilemaker WorkspaceBack '(solid, \"#224477\")'"),
+	("Purple", EXEC, "wdwrite Tilemaker WorkspaceBack '(solid, \"#554466\")'"),
+	("Wheat", EXEC, "wdwrite Tilemaker WorkspaceBack '(solid, wheat4)'"),
+	("Dark Gray", EXEC, "wdwrite Tilemaker WorkspaceBack '(solid, \"#333340\")'"),
+	("Wine", EXEC, "wdwrite Tilemaker WorkspaceBack '(solid, \"#400020\")'")
+   ),
+   ("Gradient",
+	("Sunset", EXEC, "wdwrite Tilemaker WorkspaceBack '(mvgradient, deepskyblue4, black, deepskyblue4, tomato4)'"),
+	("Sky", EXEC, "wdwrite Tilemaker WorkspaceBack '(vgradient, blue4, white)'"),
+	("Blue Shades",   EXEC, "wdwrite Tilemaker WorkspaceBack '(vgradient, \"#7080a5\", \"#101020\")'"),
+	("Indigo Shades", EXEC, "wdwrite Tilemaker WorkspaceBack '(vgradient, \"#746ebc\", \"#242e4c\")'"),
+	("Purple Shades", EXEC, "wdwrite Tilemaker WorkspaceBack '(vgradient, \"#654c66\", \"#151426\")'"),
+	("Wheat Shades",  EXEC, "wdwrite Tilemaker WorkspaceBack '(vgradient, \"#a09060\", \"#302010\")'"),
+	("Grey Shades",   EXEC, "wdwrite Tilemaker WorkspaceBack '(vgradient, \"#636380\", \"#131318\")'"),
+	("Wine Shades",   EXEC, "wdwrite Tilemaker WorkspaceBack '(vgradient, \"#600040\", \"#180010\")'")
+   ),
+   ("Images", OPEN_MENU, "-noext #wmdatadir#/Backgrounds $HOME/GNUstep/Library/Tilemaker/Backgrounds WITH wmsetbg -u -t")
+   ),
+   ("Save Theme", SHEXEC, "getstyle -t $HOME/GNUstep/Library/Tilemaker/Themes/\"%a(Theme name)\""),
+   ("Save IconSet", SHEXEC, "geticonset $HOME/GNUstep/Library/Tilemaker/IconSets/\"%a(IconSet name)\""),
+   ("Preferences Utility", EXEC, "/usr/bin/tprefs")
+   ),
+   ("Session",
+    ("Save Session", SAVE_SESSION),
+    ("Clear Session", CLEAR_SESSION),
+	("Restart tilemaker", RESTART),
+	("Exit", EXIT)
+   )
+)

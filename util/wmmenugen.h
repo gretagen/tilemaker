@@ -1,5 +1,5 @@
 /*
- * wmmenugen - Window Maker PropList menu generator
+ * wmmenugen - tilemaker PropList menu generator
  *
  * Copyright (c) 2010. Tamas Tevesz <ice@extreme.hu>
  *
@@ -32,7 +32,7 @@
 #define F_FREE_CMD_LINE		(1 << 4)
 
 
-/* a representation of a Window Maker menu entry. all menus are
+/* a representation of a tilemaker menu entry. all menus are
  * transformed into this form.
  */
 typedef struct {

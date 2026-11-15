@@ -29,7 +29,7 @@
 
 /*
  * These constant provide information on the kind of window move/resize when
- * it is initiated by the application instead of by WindowMaker. They are
+ * it is initiated by the application instead of by Tilemaker. They are
  * parameter for the client message _NET_WM_MOVERESIZE, as defined by the
  * FreeDesktop wm-spec standard:
  *   http://standards.freedesktop.org/wm-spec/1.5/ar01s04.html

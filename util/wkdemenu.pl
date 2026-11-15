@@ -4,7 +4,7 @@
 # kde2wmaker.pl:
 #
 #
-# This script, made for users of Window Maker (http://windowmaker.info) is to
+# This script, made for users of tilemaker (http://windowmaker.info) is to
 # be used along with KDE (http://www.kde.org).
 #
 #
@@ -24,7 +24,7 @@
 #                -f <output menufile>
 #                -t <X terminal application>
 #
-# When the script is run, it will write out a proper Window Maker "External
+# When the script is run, it will write out a proper tilemaker "External
 # Menu" entry, that can be included in the menu. When the External Menu has
 # been correctly configured, the root menu will display a sub-menu containing
 # all of the KDE related items found. The script only needs to be run when/if
@@ -36,11 +36,11 @@
 # 1) If /usr/bin/perl is not the location of the perl binary on your system,
 #    the first line should be changed to reflect upon it's location.
 # 2) Run the script.
-# 3) Configure Window Maker's menu by editing ~/GNUstep/Defaults/WMRootMenu
-#    This could be done with any text editor, or by using WPrefs. Insert
+# 3) Configure tilemaker's menu by editing ~/GNUstep/Defaults/WMRootMenu
+#    This could be done with any text editor, or by using tprefs. Insert
 #    the following line (if done with a text editor) into the WMRootMenu file.
 #      ("External Menu", OPEN_MENU, "$HOME/.kde2wmaker.menu"),
-#    If done using WPrefs, simply "Add External Menu" from the drop down menu,
+#    If done using tprefs, simply "Add External Menu" from the drop down menu,
 #    then type: $HOME/.kde2wmaker.menu   into the "Menu Path/Directory List"
 #    textbox.
 # 4) Some KDE entries, such as "Pine" will require a terminal to
@@ -86,7 +86,7 @@
 # a subroutine, process_dir() to carry out the task.
 #
 # wkdemenu.pl provides an excellent extension to the user interface in
-# Window Maker, working well with the "Generated Submenu" feature.
+# tilemaker, working well with the "Generated Submenu" feature.
 #
 #
 # Summary of New Features
@@ -102,7 +102,7 @@
 # internationalisation, where appropriate.
 #
 # Changed the double quotes to two single quotes in application names
-# so that they do not break the Menu parser in Window Maker.
+# so that they do not break the Menu parser in tilemaker.
 #
 # Stripped off the arguments to commands on the Exec= line, except in
 # a few KDE specific cases (e.g. kfmclient). The extra options are
@@ -265,7 +265,7 @@ if(-d $basedir) {
 
 
 # process_dir() works it's way through each file and directory in
-# the tree and generates the menu output to be used by Window Maker.
+# the tree and generates the menu output to be used by tilemaker.
 sub process_dir {
 
   my $OUT = @_[0];

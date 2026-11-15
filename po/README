@@ -59,9 +59,9 @@ your own good.
 
 Notes
 -----
-1. Multibyte character support must be enabled in WindowMaker.
+1. Multibyte character support must be enabled in Tilemaker.
 
-2. WindowMaker must also be started from a terminal program that can
+2. Tilemaker must also be started from a terminal program that can
 display the messages in that language, like xterm that supports Korean
 characters.
 

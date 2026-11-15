@@ -10,35 +10,35 @@ dist_man_MANS = \
 	setstyle.1 \
 	wdread.1 \
 	wdwrite.1 \
-	WindowMaker.1 \
+	tilemaker.1 \
 	wmagnify.1 \
 	wmgenmenu.1 \
 	wmiv.1 \
 	wmmenugen.1 \
-	WPrefs.1 \
+	tprefs.1 \
 	wxcopy.1 \
 	wxpaste.1
 
 man_MANS = \
-	wmaker.1 \
+	tilemaker.1 \
 	wmsetbg.1
 
-MOSTLYCLEANFILES = wmaker.1 wmsetbg.1
+MOSTLYCLEANFILES = tilemaker.1 wmsetbg.1
 
-EXTRA_DIST = wmaker.in wmsetbg.in
+EXTRA_DIST = tilemaker.in wmsetbg.in
 
 
 ################################################################################
 # Generation of man pages that need processing
 ################################################################################
 
-wmaker.1: wmaker.in Makefile $(top_builddir)/config.h
+tilemaker.1: tilemaker.in Makefile $(top_builddir)/config.h
 	$(AM_V_GEN)$(top_srcdir)/script/replace-ac-keywords.sh \
 		--header "$(top_builddir)/config.h" --filter "HAVE_INOTIFY" \
 		--filter "USE_ICCCM_WMREPLACE" \
 		-D"pkgdatadir=$(pkgdatadir)" --replace "pkgdatadir" \
 		-D"pkgconfdir=$(pkgconfdir)" --replace "pkgconfdir" \
-		-o "wmaker.1"  "$(srcdir)/wmaker.in"
+		-o "tilemaker.1"  "$(srcdir)/tilemaker.in"
 
 wmsetbg.1: wmsetbg.in Makefile $(top_builddir)/config.h
 	$(AM_V_GEN)$(top_srcdir)/script/replace-ac-keywords.sh \
@@ -56,16 +56,16 @@ am__v_CHKOPTS_  = $(am__v_CHKOPTS_$(AM_DEFAULT_VERBOSITY))
 am__v_CHKOPTS_0 = @echo "  CHK      $@" ;
 am__v_CHKOPTS_1 =
 
-check-local: wmaker-args WPrefs-args wmagnify-args geticonset-args getstyle-args seticons-args setstyle-args \
+check-local: tilemaker-args tprefs-args wmagnify-args geticonset-args getstyle-args seticons-args setstyle-args \
 	wdread-args wdwrite-args wmgenmenu-args wmiv-args wmmenugen-args wmsetbg-args wxcopy-args wxpaste-args
 
-wmaker-args:
+tilemaker-args:
 	$(AM_V_CHKOPTS)$(top_srcdir)/script/check-cmdline-options-doc.sh \
-		--program "$(top_builddir)/src/wmaker" --man-page "wmaker.1"
+		--program "$(top_builddir)/src/tilemaker" --man-page "tilemaker.1"
 
-WPrefs-args:
+tprefs-args:
 	$(AM_V_CHKOPTS)$(top_srcdir)/script/check-cmdline-options-doc.sh \
-		--program "$(top_builddir)/WPrefs.app/WPrefs" --man-page "$(top_srcdir)/doc/WPrefs.1"
+		--program "$(top_builddir)/tprefs.app/tprefs" --man-page "$(top_srcdir)/doc/tprefs.1"
 
 wmagnify-args:
 	$(AM_V_CHKOPTS)$(top_srcdir)/script/check-cmdline-options-doc.sh \
@@ -119,7 +119,7 @@ wxpaste-args:
 	$(AM_V_CHKOPTS)$(top_srcdir)/script/check-cmdline-options-doc.sh \
 		--program "$(top_builddir)/util/wxpaste" --man-page "$(top_srcdir)/doc/wxpaste.1"
 
-.PHONY: wmaker-args WPrefs-args wmagnify-args geticonset-args getstyle-args seticons-args setstyle-args \
+.PHONY: tilemaker-args tprefs-args wmagnify-args geticonset-args getstyle-args seticons-args setstyle-args \
 	wdread-args wdwrite-args wmgenmenu-args wmiv-args wmmenugen-args wmsetbg-args wxcopy-args wxpaste-args
 
 

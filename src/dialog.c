@@ -1306,7 +1306,7 @@ void wShowInfoPanel(WScreen *scr)
 		"Lucida Sans,Comic Sans MS,URW Gothic L,Trebuchet MS:italic:pixelsize=%d:antialias=true",
 		WMScaleY(24));
 	font = WMCreateFont(scr->wmscreen, buffer);
-	strbuf = "Window Maker";
+	strbuf = "tilemaker";
 	if (font) {
 		width = WMWidthOfString(font, strbuf, strlen(strbuf));
 		WMSetLabelFont(panel->name1L, font);
@@ -1578,11 +1578,11 @@ void wShowLegalPanel(WScreen *scr)
 	WMMoveWidget(panel->licenseL, WMScaleX(8), WMScaleY(8));
 	WMSetLabelTextAlignment(panel->licenseL, WALeft);
 	WMSetLabelText(panel->licenseL,
-		       _("    Window Maker is free software; you can redistribute it and/or "
+		       _("    tilemaker is free software; you can redistribute it and/or "
 			 "modify it under the terms of the GNU General Public License as "
 			 "published by the Free Software Foundation; either version 2 of the "
 			 "License, or (at your option) any later version.\n\n"
-			 "    Window Maker is distributed in the hope that it will be useful, "
+			 "    tilemaker is distributed in the hope that it will be useful, "
 			 "but WITHOUT ANY WARRANTY; without even the implied warranty "
 			 "of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. "
 			 "See the GNU General Public License for more details.\n\n"
@@ -1684,7 +1684,7 @@ static void setCrashAction(void *self, void *clientData)
 }
 
 /* Make this read the logo from a compiled in pixmap -Dan */
-static WMPixmap *getWindowMakerIconImage(WMScreen *scr)
+static WMPixmap *getTilemakerIconImage(WMScreen *scr)
 {
 	WMPixmap *pix = NULL;
 	char *path = NULL;
@@ -1740,7 +1740,7 @@ int wShowCrashingDialogPanel(int whatSig)
 	WMResizeWidget(panel->win, PWIDTH, PHEIGHT);
 	WMMoveWidget(panel->win, (scr_width - PWIDTH) / 2, (scr_height - PHEIGHT) / 2);
 
-	logo = getWindowMakerIconImage(scr);
+	logo = getTilemakerIconImage(scr);
 	if (logo) {
 		panel->iconL = WMCreateLabel(panel->win);
 		WMResizeWidget(panel->iconL, 64, 64);
@@ -1766,7 +1766,7 @@ int wShowCrashingDialogPanel(int whatSig)
 	WMResizeWidget(panel->noteL, PWIDTH - 20, 40);
 	WMMoveWidget(panel->noteL, 10, 90);
 	WMSetLabelTextAlignment(panel->noteL, WAJustified);
-	snprintf(buf, sizeof(buf), _("Window Maker received signal %i."), whatSig);
+	snprintf(buf, sizeof(buf), _("tilemaker received signal %i."), whatSig);
 	WMSetLabelText(panel->noteL, buf);
 
 	panel->note2L = WMCreateLabel(panel->win);
@@ -1791,7 +1791,7 @@ int wShowCrashingDialogPanel(int whatSig)
 	WMSetPopUpButtonPullsDown(panel->whatP, False);
 	WMSetPopUpButtonText(panel->whatP, _("Select action"));
 	WMAddPopUpButtonItem(panel->whatP, _("Abort and leave a core file"));
-	WMAddPopUpButtonItem(panel->whatP, _("Restart Window Maker"));
+	WMAddPopUpButtonItem(panel->whatP, _("Restart tilemaker"));
 	WMAddPopUpButtonItem(panel->whatP, _("Start alternate window manager"));
 	WMSetPopUpButtonAction(panel->whatP, setCrashAction, panel);
 	WMSetPopUpButtonSelectedItem(panel->whatP, WMRestart);

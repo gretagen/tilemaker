@@ -1,5 +1,5 @@
 /*
- * WindowMaker interface definitions
+ * Tilemaker interface definitions
  *
  * Copyright (C) 1997-2003 Alfredo K. Kojima
  *

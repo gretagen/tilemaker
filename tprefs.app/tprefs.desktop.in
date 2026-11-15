@@ -1,0 +1,9 @@
+[Desktop Entry]
+Version=1.5
+Type=Application
+Name=tprefs
+Comment=tilemaker Preferences
+TryExec=#tprefs_bindir#/tprefs
+Exec=tprefs
+Icon=#tprefs_datadir#/tprefs.xpm
+Categories=Settings;DesktopSettings;

@@ -1,7 +1,7 @@
 /* wmsetbg.c- sets root window background image and also works as
- * 		workspace background setting helper for wmaker
+ * 		workspace background setting helper for tilemaker
  *
- *  WindowMaker window manager
+ *  Tilemaker window manager
  *
  *  Copyright (c) 1998-2003 Alfredo K. Kojima
  *  Copyright (c) 1998-2003 Dan Pascu
@@ -941,7 +941,7 @@ static noreturn void helperLoop(RContext * rc)
 
 		/* get length of message */
 		if (readmsg(0, buffer, 4) < 0) {
-			werror("error reading message from Window Maker");
+			werror("error reading message from tilemaker");
 			errcount--;
 			if (errcount == 0) {
 				wfatal("quitting");
@@ -953,17 +953,17 @@ static noreturn void helperLoop(RContext * rc)
 		buf[4] = 0;
 		size = atoi(buf);
 		if (size < 0 || size > sizeof(buffer)) {
-			wfatal("received invalid size %d for message from WindowMaker", size);
+			wfatal("received invalid size %d for message from Tilemaker", size);
 			quit(1);
 		}
 		if (size == 0) {
-			werror("received 0-sized message from WindowMaker, trying to continue");
+			werror("received 0-sized message from Tilemaker, trying to continue");
 			continue;
 		}
 
 		/* get message */
 		if (readmsg(0, buffer, size) < 0) {
-			werror("error reading message from Window Maker");
+			werror("error reading message from tilemaker");
 			errcount--;
 			if (errcount == 0) {
 				wfatal("quitting");
@@ -1188,7 +1188,7 @@ static void print_help(void)
 {
 	printf("Usage: %s [options] [image]\n", prog_name);
 	puts("Sets the workspace background to the specified image or a texture and");
-	puts("optionally update Window Maker configuration");
+	puts("optionally update tilemaker configuration");
 	puts("");
 	puts(" -display <display>            display to use");
 	puts(" -d, --dither                  dither image");
@@ -1203,7 +1203,7 @@ static void print_help(void)
 	puts(" -s, --scale                   scale  image (default)");
 	puts(" -a, --maxscale                scale  image and keep aspect ratio");
 	puts(" -f, --fillscale               scale  image to fill screen and keep aspect ratio");
-	puts(" -u, --update-wmaker           update WindowMaker domain database");
+	puts(" -u, --update-tilemaker           update Tilemaker domain database");
 	puts(" -D, --update-domain <domain>  update <domain> database");
 	puts(" -c, --colors <cpc>            colors per channel to use");
 	puts(" -p, --parse <texture>         proplist style texture specification");
@@ -1224,7 +1224,7 @@ static void changeTextureForWorkspace(const char *domain, char *texture, int wor
 		return;
 	}
 
-	array = getValueForKey("WindowMaker", "WorkspaceSpecificBack");
+	array = getValueForKey("Tilemaker", "WorkspaceSpecificBack");
 
 	if (!array) {
 		array = WMCreatePLArray(NULL, NULL);
@@ -1262,7 +1262,7 @@ int main(int argc, char **argv)
 	char *style = "spixmap";
 	char *back_color = "gray20";
 	char *image_name = NULL;
-	char *domain = "WindowMaker";
+	char *domain = "Tilemaker";
 	int update = 0, cpc = 4, obey_user = 0;
 	RRenderingMode render_mode = RDitheredRendering;
 	char *texture = NULL;
@@ -1314,7 +1314,7 @@ int main(int argc, char **argv)
 		} else if (strcmp(argv[i], "-X") == 0 || strcmp(argv[i], "--xinerama") == 0) {
 			xineStretch = True;
 #endif
-		} else if (strcmp(argv[i], "-u") == 0 || strcmp(argv[i], "--update-wmaker") == 0) {
+		} else if (strcmp(argv[i], "-u") == 0 || strcmp(argv[i], "--update-tilemaker") == 0) {
 			update++;
 		} else if (strcmp(argv[i], "-D") == 0 || strcmp(argv[i], "--update-domain") == 0) {
 			update++;
@@ -1359,7 +1359,7 @@ int main(int argc, char **argv)
 				quit(1);
 			}
 		} else if (strcmp(argv[i], "-v") == 0 || strcmp(argv[i], "--version") == 0) {
-			printf("%s (Window Maker %s)\n", prog_name, VERSION);
+			printf("%s (tilemaker %s)\n", prog_name, VERSION);
 			quit(0);
 		} else if (strcmp(argv[i], "-h") == 0 || strcmp(argv[i], "--help") == 0) {
 			print_help();

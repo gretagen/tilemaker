@@ -1,5 +1,5 @@
 
-WindowMaker raster graphics library
+Tilemaker raster graphics library
 
 This library is used to manipulate images and convert them to
 a format that can be displayed through the X window system.

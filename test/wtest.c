@@ -99,7 +99,7 @@ static void newwin(int item)
 	classhint.res_class = "Test";
 	XSetClassHint(dpy, win, &classhint);
 
-	/* set WindowMaker hints */
+	/* set Tilemaker hints */
 	attr.flags = GSMiniaturizePixmapAttr | GSMiniaturizeMaskAttr;
 	attr.miniaturize_pixmap = XCreateBitmapFromData(dpy, DefaultRootWindow(dpy), bits, 10, 10);
 

@@ -575,7 +575,7 @@ void testText(WMScreen * scr)
 
 #define FNAME "Verdana,sans serif:pixelsize=12"
 #define MSG \
-    "Window Maker is the GNU window manager for the " \
+    "tilemaker is the GNU window manager for the " \
     "X Window System. It was designed to emulate the " \
     "look and feel of part of the NEXTSTEP(tm) GUI. It's " \
     "supposed to be relatively fast and small, feature " \

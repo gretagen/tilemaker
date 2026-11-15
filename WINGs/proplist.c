@@ -885,7 +885,7 @@ static WMPropList *getPropList(PLData * pldata)
 			COMPLAIN(pldata, _("was expecting a string, data, array or "
 					   "dictionary. If it's a string, try enclosing " "it with \"."));
 			if (c == '#' || c == '/') {
-				wwarning(_("Comments are not allowed inside WindowMaker owned" " domain files."));
+				wwarning(_("Comments are not allowed inside Tilemaker owned" " domain files."));
 			}
 			plist = NULL;
 		}

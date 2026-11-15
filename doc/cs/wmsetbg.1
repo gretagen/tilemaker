@@ -6,7 +6,7 @@ wmsetbg \- nastaví pozadí hlavního okna v X11
 .B wmsetbg
 [\-display] [\-\-version] [\-\-help] [{\-b|\-\-back\-color} \fIbarva\fP]
 [{\-t|\-\-tile}|{\-e|\-\-center}|{\-s|\-\-scale}|{\-a|\-\-maxscale} \fIobrázek\fP]
-[{\-d|\-\-dither}|{\-m|\-\-match}] [\-u|\-\-update\-wmaker]
+[{\-d|\-\-dither}|{\-m|\-\-match}] [\-u|\-\-update\-tilemaker]
 [{\-D|\-\-update\-domain} \fIdoména\fP] [{\-c|\-\-colors} \fIcpc\fP]
 [{\-p|\-\-parse} \fItextura\fP] [{\-w|\-\-workspace} \fIpracovní plocha\fP]
 .SH POPIS
@@ -14,7 +14,7 @@ wmsetbg \- nastaví pozadí hlavního okna v X11
 načítá daný
 .I obrázek
 (XPM, PNG, jpeg, Tiff, raw PPM) a vloží ho do hlavního okna. Obrázek je možné
-zvětšit, nebo ho opakovat aby vyplnil hlavní okno. Window Maker používa
+zvětšit, nebo ho opakovat aby vyplnil hlavní okno. tilemaker používa
 tento příkaz interně na nastavení pozadí při startu.
 .SH VOLBY
 .TP
@@ -36,8 +36,8 @@ rezervuje barvy
 .B \-m|\-\-match
 shodné barvy
 .TP
-.B \-u|\-\-update\-wmaker
-zapíše změnu do databáze nastavení Window Makera
+.B \-u|\-\-update\-tilemaker
+zapíše změnu do databáze nastavení tilemakera
 .TP
 .B \-D|\-\-update\-domain
 zapíše změnu do databáze \fIdomény\fP
@@ -57,9 +57,9 @@ vypíše nápovědu
 .B \-\-version
 vypíše číslo verze
 .SH PODÍVEJTE SE TAKÉ
-.BR wmaker (1)
+.BR tilemaker (1)
 .SH AUTOR
-Autorem Window Makera je Alfredo K. Kojima <kojima@windowmaker.info>.
+Autorem tilemakera je Alfredo K. Kojima <kojima@windowmaker.info>.
 wmsetbg napsal Dan Pascu <dan@windowmaker.info>
 .PP
 Tuto manuálovou stránku napsal Marcelo Magallon <mmagallo@debian.org>.

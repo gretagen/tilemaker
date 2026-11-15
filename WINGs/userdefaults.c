@@ -290,8 +290,8 @@ WMUserDefaults *WMGetStandardUserDefaults(void)
 	key = WMCreatePLString(WMGetApplicationName());
 	defaults->searchList[0] = key;
 
-	/* temporary kluge. wmaker handles synchronization itself */
-	if (strcmp(WMGetApplicationName(), "WindowMaker") == 0) {
+	/* temporary kluge. tilemaker handles synchronization itself */
+	if (strcmp(WMGetApplicationName(), "Tilemaker") == 0) {
 		defaults->dontSync = 1;
 	}
 

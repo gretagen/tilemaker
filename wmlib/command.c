@@ -1,6 +1,6 @@
-/* command.c - WindowMaker commands
+/* command.c - Tilemaker commands
  *
- * WMlib - WindowMaker application programming interface
+ * WMlib - Tilemaker application programming interface
  *
  * Copyright (C) 1997-2003 Alfredo K. Kojima
  *

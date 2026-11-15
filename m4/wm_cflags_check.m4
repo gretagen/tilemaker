@@ -96,7 +96,7 @@ AC_DEFUN([WM_CFLAGS_GCC_OPTION_UNUSEDMACROS],
    dnl Similar to AC_LANG_CONFTEST(C), except we do not include the 'confdefs.h'
    dnl directly in the source to avoid an "unused macro" error, but we include
    dnl it in the same way we will include the "config.h", so we get in the same
-   dnl condition as WindowMaker's source
+   dnl condition as Tilemaker's source
    cat <<_ACEOF >conftest.$ac_ext
 @%:@include "confdefs.h"
 

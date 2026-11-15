@@ -1,5 +1,5 @@
 /*
- * wmmenugen - Window Maker PropList menu generator
+ * wmmenugen - tilemaker PropList menu generator
  *
  * miscellaneous functions
  *

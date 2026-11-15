@@ -1,5 +1,5 @@
 
-			WindowMaker Bug Report Form
+			Tilemaker Bug Report Form
 			---------------------------
 
 
@@ -9,7 +9,7 @@ wmaker-dev@googlegroups.com Please, USE THIS FORM!!!
 0. Before reporting this bug I already:
 [ ] read the NEWS, README and INSTALL files
 [ ] read the list of already known bugs in the BUGS file
-[ ] downloaded and tried the latest version of WindowMaker
+[ ] downloaded and tried the latest version of Tilemaker
 
 1. What happened:
 [ ] could not compile
@@ -17,7 +17,7 @@ wmaker-dev@googlegroups.com Please, USE THIS FORM!!!
 [ ] configuration option does not work
 [ ] weird behavior
 [ ] cosmetic
-[ ] some problem with WPrefs
+[ ] some problem with tprefs
 [ ] others: ...................................
 
 2. Detailed description of what happened:
@@ -60,10 +60,10 @@ Your e-mail address: .................................................
 Operating System (run "uname -a"): .................. Version: .......
 Distribution (if applicable): ..................... Version:..........
 X Server Vendor: ...................... Color Depth: .................
-WindowMaker Version (run "wmaker -version"): .........................
+Tilemaker Version (run "tilemaker -version"): .........................
 
 
-11. backtrace if the bug made Window Maker crash. PLEASE SEND THE
+11. backtrace if the bug made tilemaker crash. PLEASE SEND THE
 BACKTRACE. Your bug report might be of not much use without one.
 strace/truss outputs are usually not useful for crashes, so you can
 skip it. The README file has instructions to make one.

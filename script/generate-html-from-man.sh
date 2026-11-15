@@ -1,7 +1,7 @@
 #!/bin/sh
 ###########################################################################
 #
-#  Window Maker window manager
+#  tilemaker window manager
 #
 #  Copyright (c) 2021 Christophe CURIS
 #  Copyright (c) 2021 Window Maker Team
@@ -23,7 +23,7 @@
 #
 # generate-html-from-man.sh:
 #   Convert a man page into HTML using Groff, then post-process it to make
-#   it fit the Window Maker site's theme and install it into the website
+#   it fit the tilemaker site's theme and install it into the website
 #   Git repository.
 #
 # The pages are generated as xhtml because that's the most convenient
@@ -292,7 +292,7 @@ awk_process_html='
   }
   print "  <div id=\"titlebar\">";
   print "    <div id=\"minimize\"></div>";
-  print "    <div id=\"titlebar-inner\">Window Maker Manual: " gensub(/\.(.*)$/, "(\\1)", 1, source_name) "</div>";
+  print "    <div id=\"titlebar-inner\">tilemaker Manual: " gensub(/\.(.*)$/, "(\\1)", 1, source_name) "</div>";
   print "    <div id=\"close\"></div>";
   print "  </div>";
   print "  <div id=\"resizebar\">";

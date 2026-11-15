@@ -1,10 +1,10 @@
-Changes since wmaker 0.96.0:
+Changes since tilemaker 0.96.0:
 ............................
 
 - added W_KeycodeToKeysym to replace XKeycodeToKeysym/XkbKeycodeToKeysym calls
 
 
-Changes since wmaker 0.92.0:
+Changes since tilemaker 0.92.0:
 ............................
 
 - updated the XDND code in to work with GDK based applications.
@@ -22,7 +22,7 @@ Changes since wmaker 0.92.0:
   filesystem for different systems/distributions.
 
 
-Changes since wmaker 0.80.1:
+Changes since tilemaker 0.80.1:
 ............................
 
 - Added WMSetConnectionShutdownOnClose()
@@ -80,7 +80,7 @@ Changes since wmaker 0.80.1:
 - Fixed and enhanced text wrapping.
 
 
-Changes since wmaker 0.80.0:
+Changes since tilemaker 0.80.0:
 ............................
 
 - fixed a bug in wfindfile() (rewrote wfindfile() with better logic).
@@ -104,7 +104,7 @@ Changes since wmaker 0.80.0:
 - Added WMGetTextFieldDelegate()
 
 
-Changes since wmaker 0.70.0:
+Changes since tilemaker 0.70.0:
 ............................
 
 - added an internal strcasecmp() (only on systems where is not present)
@@ -116,7 +116,7 @@ Changes since wmaker 0.70.0:
 - added WMSubtractPLDictionaries()
 
 
-Changes since wmaker 0.65.0:
+Changes since tilemaker 0.65.0:
 ............................
 
 - fixed problem with WINGs based apps exiting with a "X_RotateProperties"
@@ -130,7 +130,7 @@ Changes since wmaker 0.65.0:
 - Renamed WMGetUDAllKeys() to WMGetUDKeys()
 
 
-Changes since wmaker 0.64.0:
+Changes since tilemaker 0.64.0:
 ............................
 
 - made programmatic scroller changes send notifications
@@ -186,7 +186,7 @@ Changes since wmaker 0.64.0:
 - fixed scrolling direction with mouse wheel for horizontal scroller.
 
 
-changes since wmaker 0.63.1:
+changes since tilemaker 0.63.1:
 ............................
 - added WMRunModalLoop() and WMBreakModalLoop()
 - added WMSetBoxExpandsToParent()
@@ -200,7 +200,7 @@ changes since wmaker 0.63.1:
 - added WMOpenScreen()
 
 
-changes since wmaker 0.62.1:
+changes since tilemaker 0.62.1:
 ............................
 - added WRuler widget
 - added WText widget (rtf multiline text widget)
@@ -290,13 +290,13 @@ changes since wmaker 0.62.1:
   just the item key in WMResetHashTable() (possible source of SIGSEGVs)
 
 
-changes since wmaker 0.62.0:
+changes since tilemaker 0.62.0:
 ............................
 - added WMSetWidgetDefaultFont(), WMSetWidgetDefaultBoldFont()
 
 
 
-changes since wmaker 0.62.0:
+changes since tilemaker 0.62.0:
 ............................
 - added WM{S,G}etDataFormat()
 - added drag and drop
@@ -308,7 +308,7 @@ changes since wmaker 0.62.0:
 - added WMSetConnectionDefaultTimeout() and WMSetConnectionOpenTimeout();
 - added WMGetConnectionTimeoutState()
 
-changes since wmaker 0.61.1:
+changes since tilemaker 0.61.1:
 ............................
 
 - WARNING: semantic of bags has changed!
@@ -358,7 +358,7 @@ changes since wmaker 0.61.1:
 - fixed a big memory leak in the color panel code (from Pascal Hofstee).
 - added scrolling to tabview
 
-changes since wmaker 0.61.0:
+changes since tilemaker 0.61.0:
 ............................
 
 - added WMGetTextFieldFont()
@@ -369,7 +369,7 @@ changes since wmaker 0.61.0:
 - replaced WMAddSortedListItem() with WMSortListItems()
 - replaced WMAddSortedBrowserItem() with WMSortBrowserColumn()
 
-changes since wmaker 0.60.0:
+changes since tilemaker 0.60.0:
 ............................
 
 - added WMScreenWidth() and WMScreenHeight() functions.
@@ -427,7 +427,7 @@ changes since wmaker 0.60.0:
   for better naming conventions.
 
 
-changes since wmaker 0.53.0:
+changes since tilemaker 0.53.0:
 ............................
 
 - added balloon help
@@ -475,13 +475,13 @@ changes since wmaker 0.53.0:
 - added WMCreateFont() with different semantics
 
 
-changes since wmaker 0.52.0:
+changes since tilemaker 0.52.0:
 ............................
 
 - added int WMGetBrowserMaxVisibleColumns(WMBrowser *bPtr);
 
 
-changes since wmaker 0.51.2:
+changes since tilemaker 0.51.2:
 ............................
 
 - added WMColorWellDidChangeNotification
@@ -489,7 +489,7 @@ changes since wmaker 0.51.2:
 - fixed bug in window title setting
 	(MANOME Tomonori <manome@itlb.te.noda.sut.ac.jp>)
 
-changes since wmaker 0.51.1:
+changes since tilemaker 0.51.1:
 ............................
 
 - wusergnusteppath() will return a statically allocated string now.
@@ -497,7 +497,7 @@ changes since wmaker 0.51.1:
 
 
 
-changes since wmaker 0.51.0:
+changes since tilemaker 0.51.0:
 ............................
 
 - applied c++ compat header patch from Martynas Kunigelis <mkunigelis@alna.lt>
@@ -506,7 +506,7 @@ changes since wmaker 0.51.0:
 - added WMCreatePixmap()
 - changed WMSetTextFieldEnabled() to WMSetTextFieldEditable()
 
-changes since wmaker 0.50.1:
+changes since tilemaker 0.50.1:
 ............................
 
 - fixed various bugs
@@ -516,7 +516,7 @@ changes since wmaker 0.50.1:
 - added WMSetBrowserDoubleAction()
 - fixed list double click action
 
-changes since wmaker 0.50.2:
+changes since tilemaker 0.50.2:
 ............................
 
 - added wsetabort() - look WUtil.h
@@ -530,7 +530,7 @@ changes since wmaker 0.50.2:
 - added function to select text range, and to set cursor position in text
   fields programatically
 
-changes since wmaker 0.20.3:
+changes since tilemaker 0.20.3:
 ............................
 
 - added WMSetSliderImage(), WMSetSliderKnobThickness()
@@ -547,27 +547,27 @@ changes since wmaker 0.20.3:
 - added WMDrawPixmap()
 - WARNING: changed parameter list for WMListDrawProc
 
-changes since wmaker 0.20.2:
+changes since tilemaker 0.20.2:
 ............................
 
 - WMSetBrowserMaxVisibleColumns() - untested
 
 
 
-changes since wmaker 0.20.0:
+changes since tilemaker 0.20.0:
 ............................
 
 - added generic object field for WMListItem. This is for hanging generic
   clientdata
 
 
-changes since wmaker 0.20.0:
+changes since tilemaker 0.20.0:
 ............................
 
 - changed WMGetFilePanelFile() with WMGetFilePanelFileName()
 - made SavePanel
 
-changes since wmaker 0.19.3:
+changes since tilemaker 0.19.3:
 ............................
 
 - added WMCreatePanelForWindow()
@@ -577,13 +577,13 @@ changes since wmaker 0.19.3:
 - added WMAddInputHandler()
 - change range related function arguments (WMTextField) to use WMRange
 
-changes since wmaker 0.19.1:
+changes since tilemaker 0.19.1:
 ............................
 
 - added wstrappend()
 - fixed bug when changing selected radio button by hand
 
-changes since wmaker 0.18.1:
+changes since tilemaker 0.18.1:
 ............................
 
 - removed textHeight arg from W_PaintImageAndText
@@ -595,7 +595,7 @@ changes since wmaker 0.18.1:
 - added WMSetWindowMiniwindowTitle()
 - added WMSetWindowMiniwindowImage()
 
-changes since wmaker 0.18.0:
+changes since tilemaker 0.18.0:
 ............................
 
 - added functions to get RGB components and "#rrggbb" string from WMColor.
@@ -605,7 +605,7 @@ changes since wmaker 0.18.0:
   (like having to move the pointer over window to force the window to be
   painted)
 
-changes since wmaker 0.17.5:
+changes since tilemaker 0.17.5:
 ............................
 
 I don't remember everything, but here it goes:

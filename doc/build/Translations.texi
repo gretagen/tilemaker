@@ -1,7 +1,7 @@
 \input texinfo   @c -*-texinfo-*-
 @c %**start of header
 @setfilename wmaker_i18n.info
-@settitle Window Maker Internationalisation 1.0
+@settitle tilemaker Internationalisation 1.0
 @c %**end of header
 
 @c This documentation is written in Texinfo format:
@@ -38,7 +38,7 @@
 
 @copying
 @noindent
-This manual is for @sc{Window Maker} window manager, version @value{version}.
+This manual is for @sc{tilemaker} window manager, version @value{version}.
 
 @noindent Copyright @copyright{} 2015 The Window Maker Team.
 
@@ -59,9 +59,9 @@ with this program, see file COPYING for details.
 @end copying
 
 @titlepage
-@title Window Maker Internationalisation
+@title tilemaker Internationalisation
 @subtitle A guide to enable support for language translations
-@subtitle in @sc{Window Maker} and to the contributors
+@subtitle in @sc{tilemaker} and to the contributors
 @subtitle who want to help translating.
 @author Christophe CURIS
 
@@ -70,17 +70,17 @@ with this program, see file COPYING for details.
 @insertcopying
 
 @sp 1
-Published by The Window Maker team on @today{}.
+Published by The tilemaker team on @today{}.
 @end titlepage
 
 @c ---------------------------------------------------------------------------- Table of Content ---
 @node Top
 @ifnottex
-@top Window Maker Internationalisation
+@top tilemaker Internationalisation
 
 @ifclear cctexi2txt
 A guide to enable support for language translations
-in @sc{Window Maker} and to the contributors
+in @sc{tilemaker} and to the contributors
 who want to help translating.
 @end ifclear
 @end ifnottex
@@ -90,13 +90,13 @@ who want to help translating.
 @ifnottex
 @ifclear cctexi2txt
 @sp 1
-This manual is for Window Maker, version @value{version}.
+This manual is for tilemaker, version @value{version}.
 @end ifclear
 @end ifnottex
 
 @menu
-* Enabling Languages support::  How to compile Window Maker with i18n support
-* Choosing the Language::       When installed, how to run wmaker with your language
+* Enabling Languages support::  How to compile tilemaker with i18n support
+* Choosing the Language::       When installed, how to run tilemaker with your language
 * Troubleshooting::             Some points to check if you have problems
 * Contribute to Translations::  What to do if you want to help translating
 @end menu
@@ -107,7 +107,7 @@ This manual is for Window Maker, version @value{version}.
 @node Enabling Languages support
 @chapter Enabling Languages support
 
-@sc{Window Maker} has the possibility to be translated in many languages, but by default none of
+@sc{tilemaker} has the possibility to be translated in many languages, but by default none of
 them will be installed, and the support for translation will not be compiled.
 
 To enable the translation capabilities, you have to specify which language(s) you want to be
@@ -139,7 +139,7 @@ The naming convention for the languages follows the @cite{ISO 639-1} standard,
 for which you can find a summary list in the
 @uref{https://www.gnu.org/software/gettext/manual/html_node/Usual-Language-Codes.html, GNU gettext manual}.
 
-But as @sc{Window Maker} does not support all of them, the @command{configure} script will print a
+But as @sc{tilemaker} does not support all of them, the @command{configure} script will print a
 warning for each language you specify that it does not know, and sum up at the end the list of
 enabled languages that will be installed.
 
@@ -150,7 +150,7 @@ There is a non-standard possibility to set @env{LINGUAS} to @code{list}, in whic
 ./configure LINGUAS="list"
 @end example
 
-There is also another non-standard possibility to enable all the languages that @sc{Window Maker}
+There is also another non-standard possibility to enable all the languages that @sc{tilemaker}
 supports by setting @env{LINGUAS} to @code{*}.
 This is an internal trick implemented so the development team can have the command
 @command{make distcheck} include some checks on translations:
@@ -164,13 +164,13 @@ This is an internal trick implemented so the development team can have the comma
 @section Translations for Menus
 
 In order to propose an @emph{Application Menu} (also called @emph{Root Menu}) that is also
-translated in the language of the interface, @sc{Window Maker} implements two complementary
+translated in the language of the interface, @sc{tilemaker} implements two complementary
 mechanisms:
 
 The first, always enabled when i18n support is enabled, is to look for the menu file containing the
 name of the locale.
 For example, if the file is called @file{menu} and the language is set as @env{LANG=fr_FR.utf-8},
-then @sc{Window Maker} will search for, and use the first match found:
+then @sc{tilemaker} will search for, and use the first match found:
 
 @itemize
 @item @code{menu.fr_FR.utf-8}
@@ -193,8 +193,8 @@ at the standard location, the default path being
 @file{@emph{<prefix>}/share/locale/@emph{<lang>}/LC_MESSAGES/@emph{WMMenu}.mo}.
 
 If you do not enable the feature (the default behaviour, or with an explicit
-@option{--without-menu-textdomain}), then @sc{Window Maker} will @b{not} try to translate the
-strings, even using its own domain file (@file{WindowMaker.mo}).
+@option{--without-menu-textdomain}), then @sc{tilemaker} will @b{not} try to translate the
+strings, even using its own domain file (@file{Tilemaker.mo}).
 
 
 @c --------------------------------------------------------------------- LINGUAS at system level ---
@@ -219,9 +219,9 @@ value in that file.
 @node Choosing the Language
 @chapter Choosing the Language
 
-If you have compiled and installed @sc{Window Maker} with support for your language,
+If you have compiled and installed @sc{tilemaker} with support for your language,
 the effective translation is done is the very same way as any other application on an @sc{Unix}
-system, you just have to set the shell variable @env{LANG} to your language before @command{wmaker}
+system, you just have to set the shell variable @env{LANG} to your language before @command{tilemaker}
 is started.
 In @command{sh} type of shell (@sc{sh}, @sc{ksh}, @sc{bash}, ...), this is done for example with
 (@code{fr} is for French):
@@ -231,15 +231,15 @@ export LANG=fr
 @end example
 
 
-There is also a command line option @option{--locale} for @sc{Window Maker} which may be used to set
+There is also a command line option @option{--locale} for @sc{tilemaker} which may be used to set
 the language:
 
 @example
-wmaker --locale fr
+tilemaker --locale fr
 @end example
 
-When using this option, @sc{Window Maker} will use the locale you specified, redefining the
-@env{LANG} environment variable to this value so all program started from @sc{Window Maker} will
+When using this option, @sc{tilemaker} will use the locale you specified, redefining the
+@env{LANG} environment variable to this value so all program started from @sc{tilemaker} will
 inherit its value.
 
 
@@ -299,7 +299,7 @@ variable, like @code{ru_RU.KOI8-R}. Again, see
 
 @item
 the fonts you're using support your locale. if your font
-setting on @file{$HOME/GNUstep/Defaults/WindowMaker} is like...
+setting on @file{$HOME/GNUstep/Defaults/Tilemaker} is like...
 
 @example
    WindowTitleFont = "Trebuchet MS:bold:pixelsize=12";
@@ -332,7 +332,7 @@ all the fonts in the list in order, until it finds one that is
 available, even if it doesn't support your language.
 
 Also you need to change font settings in style files in
-the @file{$HOME/Library/WindowMaker/Style} directory.
+the @file{$HOME/Library/Tilemaker/Style} directory.
 
 @item
 the @env{LC_CTYPE} environment variable is unset or it has the correct
@@ -348,7 +348,7 @@ value. If you don't know what is the correct value, unset it.
 You may have noticed that many translations are not up to date, because the code has evolved but the
 persons who initially contributed may not have had the time to continue, so any help is welcome.
 
-Since @sc{Window Maker} 0.95.7 there are some targets to @command{make} that can help you in that
+Since @sc{tilemaker} 0.95.7 there are some targets to @command{make} that can help you in that
 task.
 
 
@@ -419,14 +419,14 @@ submit your contribution to the project:
 this is done with @command{git}.
 @end itemize
 
-In @sc{Window Maker}, you have actually 5 @code{po} files to take care of:
+In @sc{tilemaker}, you have actually 5 @code{po} files to take care of:
 
 @itemize @minus
-@item @file{po/@emph{<lang>}.po}: for @sc{Window Maker} itself
-@item @file{WPrefs.app/po/@emph{<lang>}.po}: for the Preference Editor program
+@item @file{po/@emph{<lang>}.po}: for @sc{tilemaker} itself
+@item @file{tprefs.app/po/@emph{<lang>}.po}: for the Preference Editor program
 @item @file{WINGs/po/@emph{<lang>}.po}: for the graphic toolkit library
 @item @file{wrlib/po/@emph{<lang>}.po}: for the image processing library
-@item @file{util/po/@emph{<lang>}.po}: for the command-line tools of @sc{Window Maker}
+@item @file{util/po/@emph{<lang>}.po}: for the command-line tools of @sc{tilemaker}
 @end itemize
 
 As stated previously, there is a @command{make} target that can help you to automatically generate
@@ -465,7 +465,7 @@ if you do not feel confident about it do not hesitate to ask on the project's ma
 
 Please note that although most man pages sources are directly in man page format
 (@emph{nroff}, the file extension being a number), a few of them are processed by a script
-(those with the @file{.in} extension, like @file{wmaker.in}).
+(those with the @file{.in} extension, like @file{tilemaker.in}).
 This is done because in some case we want the man page to reflect the actual compilation options.
 
 You may not want to bother with this hassle, in which case you can simply name your translation
@@ -477,7 +477,7 @@ If you are sure you want to keep that processing but do not feel confident about
 @c ------------------------------------------------------------------------- Checking the Result ---
 @section Checking the Result
 
-In the @sc{Window Maker} build tree you also have another target that can help you, it is
+In the @sc{tilemaker} build tree you also have another target that can help you, it is
 @command{make check}.
 
 At current time, it does not check much, but if during the @command{make update-lang} new @code{po}
@@ -486,7 +486,7 @@ variable @var{EXTRA_DIST} in the corresponding @file{Makefile}.
 
 If you do not feel confident about doing it, do not worry, just tell about it when you submit your
 work, and some developer on the mailing list will just be happy to do it for you when integrating
-your valuable contribution (we always like when someone helps making @sc{Window Maker} better).
+your valuable contribution (we always like when someone helps making @sc{tilemaker} better).
 
 
 @c ---------------------------------------------------------------- Submitting your Contribution ---

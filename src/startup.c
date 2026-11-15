@@ -459,14 +459,14 @@ void StartUp(Bool defaultScreenOnly)
 	w_global.atom.wm.colormap_windows = atom[7];
 	w_global.atom.wm.colormap_notify = atom[8];
 
-	w_global.atom.wmaker.menu = atom[9];
-	w_global.atom.wmaker.state = atom[10];
-	w_global.atom.wmaker.wm_protocols = atom[11];
-	w_global.atom.wmaker.wm_function = atom[12];
-	w_global.atom.wmaker.noticeboard = atom[13];
-	w_global.atom.wmaker.command = atom[14];
-	w_global.atom.wmaker.icon_size = atom[15];
-	w_global.atom.wmaker.icon_tile = atom[16];
+	w_global.atom.tilemaker.menu = atom[9];
+	w_global.atom.tilemaker.state = atom[10];
+	w_global.atom.tilemaker.wm_protocols = atom[11];
+	w_global.atom.tilemaker.wm_function = atom[12];
+	w_global.atom.tilemaker.noticeboard = atom[13];
+	w_global.atom.tilemaker.command = atom[14];
+	w_global.atom.tilemaker.icon_size = atom[15];
+	w_global.atom.tilemaker.icon_tile = atom[16];
 
 	w_global.atom.gnustep.wm_attr = atom[17];
 	w_global.atom.gnustep.wm_miniaturize_window = atom[18];
@@ -475,7 +475,7 @@ void StartUp(Bool defaultScreenOnly)
 	w_global.atom.desktop.gtk_object_path = atom[20];
 
 	w_global.atom.wm.ignore_focus_events = atom[21];
-	w_global.atom.wmaker.mark_key  = atom[22];
+	w_global.atom.tilemaker.mark_key  = atom[22];
 
 #ifdef USE_DOCK_XDND
 	wXDNDInitializeAtoms();
@@ -551,7 +551,7 @@ void StartUp(Bool defaultScreenOnly)
 	sigaction(SIGCHLD, &sig_action, NULL);
 
 	/* Now we unblock all signals, that may have been blocked by the parent
-	 * who exec()-ed us. This can happen for example if Window Maker crashes
+	 * who exec()-ed us. This can happen for example if tilemaker crashes
 	 * and restarts itself or another window manager from the signal handler.
 	 * In this case, the new process inherits the blocked signal mask and
 	 * will no longer react to that signal, until unblocked.
@@ -568,13 +568,13 @@ void StartUp(Bool defaultScreenOnly)
 	WMHookEventHandler(DispatchEvent);
 
 	/* initialize defaults stuff */
-	w_global.domain.wmaker = wDefaultsInitDomain("WindowMaker", True);
-	if (!w_global.domain.wmaker->dictionary)
-		wwarning(_("could not read domain \"%s\" from defaults database"), "WindowMaker");
+	w_global.domain.tilemaker = wDefaultsInitDomain("Tilemaker", True);
+	if (!w_global.domain.tilemaker->dictionary)
+		wwarning(_("could not read domain \"%s\" from defaults database"), "Tilemaker");
 
 	/* read defaults that don't change until a restart and are
 	 * screen independent */
-	wReadStaticDefaults(w_global.domain.wmaker ? w_global.domain.wmaker->dictionary : NULL);
+	wReadStaticDefaults(w_global.domain.tilemaker ? w_global.domain.tilemaker->dictionary : NULL);
 
 	/* check sanity of some values */
 	if (wPreferences.icon_size < 16) {

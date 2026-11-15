@@ -1,0 +1,6 @@
+[Desktop Entry]
+Name=tilemaker
+Comment=This session logs you into tilemaker
+Exec=tilemaker
+TryExec=tilemaker
+DesktopNames=Tilemaker

@@ -75,7 +75,7 @@ int main(int argc, char **argv)
 				print_help();
 				exit(0);
 			} else if (strcmp(argv[i], "-v") == 0 || strcmp(argv[i], "--version") == 0) {
-				printf("%s (Window Maker %s)\n", prog_name, VERSION);
+				printf("%s (tilemaker %s)\n", prog_name, VERSION);
 				exit(0);
 			} else if (strcmp(argv[i], "-cutbuffer") == 0 || strcmp(argv[i], "--cutbuffer") == 0) {
 				if (i < argc - 1) {

@@ -1,0 +1,6 @@
+[Desktop Entry]
+Name=Tilemaker
+Comment=A fast, feature rich Window Manager
+Exec=tilemaker
+Type=Application
+NoDisplay=true

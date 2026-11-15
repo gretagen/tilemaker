@@ -317,7 +317,7 @@ static WOptionEnumeration seDragMaximizedWindow[] = {
  * ALL entries in the tables below NEED to have a default value
  * defined, and this value needs to be correct.
  *
- * Also add the default key/value pair to WindowMaker/Defaults/WindowMaker.in
+ * Also add the default key/value pair to Tilemaker/Defaults/Tilemaker.in
  */
 
 /* these options will only affect the window manager on startup
@@ -1096,21 +1096,21 @@ void wDefaultsCheckDomains(void* arg)
 	/* Parameter not used, but tell the compiler that it is ok */
 	(void) arg;
 
-	if (stat(w_global.domain.wmaker->path, &stbuf) >= 0 && w_global.domain.wmaker->timestamp < stbuf.st_mtime) {
-		w_global.domain.wmaker->timestamp = stbuf.st_mtime;
+	if (stat(w_global.domain.tilemaker->path, &stbuf) >= 0 && w_global.domain.tilemaker->timestamp < stbuf.st_mtime) {
+		w_global.domain.tilemaker->timestamp = stbuf.st_mtime;
 
 		/* Global dictionary */
-		shared_dict = readGlobalDomain("WindowMaker", True);
+		shared_dict = readGlobalDomain("Tilemaker", True);
 
 		/* User dictionary */
-		dict = WMReadPropListFromFile(w_global.domain.wmaker->path);
+		dict = WMReadPropListFromFile(w_global.domain.tilemaker->path);
 
 		if (dict) {
 			if (!WMIsPLDictionary(dict)) {
 				WMReleasePropList(dict);
 				dict = NULL;
 				wwarning(_("Domain %s (%s) of defaults database is corrupted!"),
-					 "WindowMaker", w_global.domain.wmaker->path);
+					 "Tilemaker", w_global.domain.tilemaker->path);
 			} else {
 				if (shared_dict) {
 					WMMergePLDictionaries(shared_dict, dict, True);
@@ -1125,13 +1125,13 @@ void wDefaultsCheckDomains(void* arg)
 						wReadDefaults(scr, dict);
 				}
 
-				if (w_global.domain.wmaker->dictionary)
-					WMReleasePropList(w_global.domain.wmaker->dictionary);
+				if (w_global.domain.tilemaker->dictionary)
+					WMReleasePropList(w_global.domain.tilemaker->dictionary);
 
-				w_global.domain.wmaker->dictionary = dict;
+				w_global.domain.tilemaker->dictionary = dict;
 			}
 		} else {
-			wwarning(_("could not load domain %s from user defaults database"), "WindowMaker");
+			wwarning(_("could not load domain %s from user defaults database"), "Tilemaker");
 		}
 
 		if (shared_dict)
@@ -1224,7 +1224,7 @@ void wReadDefaults(WScreen * scr, WMPropList * new_dict)
 	int update_workspace_back = 0;	/* kluge :/ */
 	unsigned int needs_refresh;
 	void *tdata;
-	WMPropList *old_dict = (w_global.domain.wmaker->dictionary != new_dict ? w_global.domain.wmaker->dictionary : NULL);
+	WMPropList *old_dict = (w_global.domain.tilemaker->dictionary != new_dict ? w_global.domain.tilemaker->dictionary : NULL);
 
 	needs_refresh = 0;
 
@@ -2268,7 +2268,7 @@ getWSSpecificBackground(WScreen * scr, WDefaultEntry * entry, WMPropList * value
 #ifdef notworking
 	/*
 	 * Kluge to force wmsetbg helper to set the default background.
-	 * If the WorkspaceSpecificBack is changed once wmaker has started,
+	 * If the WorkspaceSpecificBack is changed once tilemaker has started,
 	 * the WorkspaceBack won't be sent to the helper, unless the user
 	 * changes its value too. So, we must force this by removing the
 	 * value from the defaults DB.
@@ -2276,7 +2276,7 @@ getWSSpecificBackground(WScreen * scr, WDefaultEntry * entry, WMPropList * value
 	if (!scr->flags.backimage_helper_launched && !scr->flags.startup) {
 		WMPropList *key = WMCreatePLString("WorkspaceBack");
 
-		WMRemoveFromPLDictionary(w_global.domain.wmaker->dictionary, key);
+		WMRemoveFromPLDictionary(w_global.domain.tilemaker->dictionary, key);
 
 		WMReleasePropList(key);
 	}

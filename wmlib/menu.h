@@ -1,6 +1,6 @@
 /* menu.h - private menu declarations
  *
- * WMlib - WindowMaker application programming interface
+ * WMlib - Tilemaker application programming interface
  *
  * Copyright (C) 1997-2003 Alfredo K. Kojima
  *

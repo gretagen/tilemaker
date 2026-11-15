@@ -493,8 +493,8 @@ char *Mandriva[MAX_NR_APPS][2] = {
 	{ NULL, NULL }
 };
 
-char *WindowMaker[MAX_NR_APPS][2] = {
-	{ N_("Docker"), "docker -wmaker" },
+char *Tilemaker[MAX_NR_APPS][2] = {
+	{ N_("Docker"), "docker -tilemaker" },
 	{ N_("Net"), "wmnet -d 100000 -Weth0" },
         { N_("Net Load"), "wmnetload" },
         { N_("Ping"), "wmping" },

@@ -715,7 +715,7 @@ void menu_parser_register_preset_macros(WMenuParser parser)
 	// w_create_macro(parser, "__DATE__", NULL);  [will be implemented only per user request]
 	// w_create_macro(parser, "__TIME__", NULL);  [will be implemented only per user request]
 
-	/* Historically defined by WindowMaker */
+	/* Historically defined by Tilemaker */
 	w_create_macro(parser, "HOST", mpm_get_hostname);
 	w_create_macro(parser, "UID", mpm_get_user_id);
 	w_create_macro(parser, "USER", mpm_get_user_name);

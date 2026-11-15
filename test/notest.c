@@ -92,7 +92,7 @@ int main(int argc, char **argv)
 	WMAppSetMainMenu(app, menu);
 	WMRealizeMenus(app);
 
-	/* Get some WindowMaker notifications */
+	/* Get some Tilemaker notifications */
 	WMNotifySet(app, WMN_APP_START, notify_print, (void *)"App start");
 	WMNotifySet(app, WMN_APP_EXIT, notify_print, (void *)"App end");
 	WMNotifySet(app, WMN_WIN_FOCUS, notify_print, (void *)"Focus in");

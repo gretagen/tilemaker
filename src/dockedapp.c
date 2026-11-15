@@ -280,7 +280,7 @@ void ShowDockAppSettingsPanel(WAppIcon * aicon)
 
 	panel->autoLaunchBtn = WMCreateSwitchButton(vbox);
 	WMAddBoxSubview(vbox, WMWidgetView(panel->autoLaunchBtn), False, True, WMScaleY(20), WMScaleY(20), WMScaleY(2));
-	WMSetButtonText(panel->autoLaunchBtn, _("Start when Window Maker is started"));
+	WMSetButtonText(panel->autoLaunchBtn, _("Start when tilemaker is started"));
 	WMSetButtonSelected(panel->autoLaunchBtn, aicon->auto_launch);
 
 	panel->lockBtn = WMCreateSwitchButton(vbox);

@@ -388,7 +388,7 @@ static void writeGNUstepWMAttr(WMScreen * scr, Window window, GNUstepWMAttribute
 			32, PropModeReplace, (unsigned char *)data, 9);
 }
 
-static void setWindowMakerHints(WMWindow * win)
+static void setTilemakerHints(WMWindow * win)
 {
 	GNUstepWMAttributes attribs;
 	WMScreen *scr = WMWidgetScreen(win);
@@ -453,7 +453,7 @@ static void realizeWindow(WMWindow * win)
 		XmbSetWMProperties(scr->display, win->view->window, win->title,
 				   win->miniTitle, NULL, 0, NULL, NULL, NULL);
 
-	setWindowMakerHints(win);
+	setTilemakerHints(win);
 
 	setSizeHints(win);
 
@@ -533,7 +533,7 @@ void WMSetWindowLevel(WMWindow * win, int level)
 {
 	win->level = level;
 	if (win->view->flags.realized)
-		setWindowMakerHints(win);
+		setTilemakerHints(win);
 }
 
 void WMSetWindowDocumentEdited(WMWindow * win, Bool flag)
@@ -542,7 +542,7 @@ void WMSetWindowDocumentEdited(WMWindow * win, Bool flag)
 	if (win->flags.documentEdited != flag) {
 		win->flags.documentEdited = flag;
 		if (win->view->flags.realized)
-			setWindowMakerHints(win);
+			setTilemakerHints(win);
 	}
 }
 
@@ -635,7 +635,7 @@ static void handleEvents(XEvent * event, void *clientData)
 		 * was causing windows to ignore commands like closeWindow
 		 * after the windows is iconized/restored or a workspace change
 		 * if this is really needed, put the MapNotify portion too and
-		 * fix the restack bug in wmaker
+		 * fix the restack bug in tilemaker
 		 case UnmapNotify:
 		 WMUnmapWidget(win);
 		 break;

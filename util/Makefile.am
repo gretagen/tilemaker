@@ -7,9 +7,9 @@ pkgdatadir  = $(datadir)/@PACKAGE@
 bin_PROGRAMS = wxcopy wxpaste wdwrite wdread getstyle setstyle convertfonts \
 	seticons geticonset wmsetbg wmagnify wmgenmenu wmmenugen wmiv
 
-bin_SCRIPTS = wmaker.inst wm-oldmenu2new wkdemenu.pl
+bin_SCRIPTS = tilemaker.inst wm-oldmenu2new wkdemenu.pl
 
-EXTRA_DIST = wmaker.inst.in bughint wm-oldmenu2new wkdemenu.pl
+EXTRA_DIST = tilemaker.inst.in bughint wm-oldmenu2new wkdemenu.pl
 
 AM_CPPFLAGS = \
 	 $(DFLAGS) -I$(top_srcdir)/WINGs -I$(top_builddir)/wrlib \
@@ -81,12 +81,12 @@ wmiv_LDADD = \
 
 wmiv_SOURCES = wmiv.c wmiv.h xdnd.c xdnd.h
 
-CLEANFILES = wmaker.inst
+CLEANFILES = tilemaker.inst
 
-wmaker.inst: $(srcdir)/wmaker.inst.in ./Makefile
+tilemaker.inst: $(srcdir)/tilemaker.inst.in ./Makefile
 	$(AM_V_GEN)sed -e "s|#pkgdatadir#|$(pkgdatadir)|" \
-		-e "s|#sysconfdir#|$(sysconfdir)/WindowMaker|" \
+		-e "s|#sysconfdir#|$(sysconfdir)/Tilemaker|" \
 		-e "s|#version#|$(VERSION)|" \
 		-e "s|#bindir#|$(bindir)|" \
-			$(srcdir)/wmaker.inst.in >wmaker.inst ; \
-	chmod 755 wmaker.inst
+			$(srcdir)/tilemaker.inst.in >tilemaker.inst ; \
+	chmod 755 tilemaker.inst

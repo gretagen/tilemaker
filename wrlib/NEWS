@@ -1,6 +1,6 @@
 ** API and ABI modifications
 ----------------------------------------------------
-Since wmaker 0.96.0
+Since tilemaker 0.96.0
 
 Sat 25 Feb 2023
 
@@ -11,7 +11,7 @@ RSaveTitledImage: Added
 Image title can be set on the image to be saved
 
 ----------------------------------------------------
-Since wmaker 0.92.0
+Since tilemaker 0.92.0
 
 RLightImage: ADDED
 

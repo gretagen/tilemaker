@@ -1,7 +1,7 @@
 #!/bin/sh
 ###########################################################################
 #
-#  Window Maker window manager
+#  tilemaker window manager
 #
 #  Copyright (c) 2015 Christophe CURIS
 #  Copyright (c) 2015 Window Maker Team

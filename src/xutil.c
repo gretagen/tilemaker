@@ -1,5 +1,5 @@
 /*
- *  WindowMaker miscellaneous functions
+ *  Tilemaker miscellaneous functions
  *
  *  Copyright (c) 1997-2003 Alfredo K. Kojima
  *

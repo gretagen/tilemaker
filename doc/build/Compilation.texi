@@ -1,7 +1,7 @@
 \input texinfo   @c -*-texinfo-*-
 @c %**start of header
 @setfilename wmaker_install.info
-@settitle Window Maker Compilation and Installation 1.0
+@settitle tilemaker Compilation and Installation 1.0
 @c %**end of header
 
 @c This documentation is written in Texinfo format:
@@ -38,7 +38,7 @@
 
 @copying
 @noindent
-This manual is for @sc{Window Maker} window manager, version @value{version}.
+This manual is for @sc{tilemaker} window manager, version @value{version}.
 
 @noindent Copyright @copyright{} 2015 The Window Maker Team.
 
@@ -59,27 +59,27 @@ with this program, see file COPYING for details.
 @end copying
 
 @titlepage
-@title Window Maker Compilation and Installation
+@title tilemaker Compilation and Installation
 @subtitle A guide to configure, compile and install
-@subtitle @sc{Window Maker} from sources.
-@author The Window Maker Team
+@subtitle @sc{tilemaker} from sources.
+@author The tilemaker Team
 
 @page
 @vskip 0pt plus 1filll
 @insertcopying
 
 @sp 1
-Published by The Window Maker team on @today{}.
+Published by The tilemaker team on @today{}.
 @end titlepage
 
 @c ---------------------------------------------------------------------------- Table of Content ---
 @node Top
 @ifnottex
-@top Window Maker Compilation and Installation
+@top tilemaker Compilation and Installation
 
 @ifclear cctexi2txt
 A guide to configure, compile and install
-@sc{Window Maker} from sources.
+@sc{tilemaker} from sources.
 @end ifclear
 @end ifnottex
 
@@ -88,13 +88,13 @@ A guide to configure, compile and install
 @ifnottex
 @ifclear cctexi2txt
 @sp 1
-This manual is for Window Maker, version @value{version}.
+This manual is for tilemaker, version @value{version}.
 @end ifclear
 @end ifnottex
 
 @menu
-* Prerequisites::         What you will need to build Window Maker
-* Building Window Maker:: How to build Window Maker
+* Prerequisites::         What you will need to build tilemaker
+* Building tilemaker:: How to build tilemaker
 * Miscellaneous::         Misc. information you may want to know
 * Troubleshooting::       Help on a few rare build problems
 @end menu
@@ -118,18 +118,18 @@ Patches to make it work on other platforms are welcome.
 @section Software Dependencies
 @anchor{Software Dependencies}
 
-The following software is required to use @sc{Window Maker}:
+The following software is required to use @sc{tilemaker}:
 @itemize -
 @item X11R6.x
 
-Window Maker can be compiled in older versions of @emph{X}, like @emph{X11R5} (@emph{Solaris})
+tilemaker can be compiled in older versions of @emph{X}, like @emph{X11R5} (@emph{Solaris})
 or @emph{X11R4} (@emph{OpenWindows}) but it will not work 100% correctly.
 In such servers there will not be application icons and you'll have trouble using the dock.
 Upgrading the client libraries (@emph{Xlib}, @emph{Xt}, etc.) will help if you can't upgrade
 the server.
 @end itemize
 
-@noindent The following is required to build @sc{Window Maker}:
+@noindent The following is required to build @sc{tilemaker}:
 @itemize -
 @item Basic obvious stuff
 
@@ -148,7 +148,7 @@ Sources are available at: @uref{http://www.freedesktop.org/wiki/Software/Xft/}
 @end itemize
 
 @noindent @b{Note}:
-@sc{Window Maker} is known to compile with @emph{gcc} and @emph{clang};
+@sc{tilemaker} is known to compile with @emph{gcc} and @emph{clang};
 the code source is mostly ANSI C (also known as C89 and C90) but is uses very few of the C99
 novelties;
 it also uses a few attributes introduced in the C11 standard but those are detected automatically,
@@ -172,7 +172,7 @@ package, you will also need:
 @section Optional Dependencies
 @anchor{Optional Dependencies}
 
-These libraries are not required to make @sc{Window Maker} work, but they are supported in case you
+These libraries are not required to make @sc{tilemaker} work, but they are supported in case you
 want to use them. Version numbers are indicative, but other versions might work too.
 
 @itemize -
@@ -237,12 +237,12 @@ You can get it from @uref{http://www.pango.org/Download}
 This library can be used by the @emph{WINGs} utility library to make use of @command{strlcat} and
 @command{strlcpy} instead of using built-in functions if your system does not provide them in its
 core @emph{libc}.
-You should let @sc{Window Maker}'s @command{configure} detect this for you.
+You should let @sc{tilemaker}'s @command{configure} detect this for you.
 You can get it from @uref{http://libbsd.freedesktop.org/wiki/}
 
 @item @emph{Inotify}
 
-If you have Linux's @emph{inotify} support, @sc{Window Maker} will use it to check for configuration
+If you have Linux's @emph{inotify} support, @sc{tilemaker} will use it to check for configuration
 updates instead of polling regularly the file.
 The needed header comes with the kernel, typical packages names include:
 @itemize
@@ -255,7 +255,7 @@ The needed header comes with the kernel, typical packages names include:
 @item @emph{MagickWand} 6.8.9-9 or newer
 
 If found, then the library @emph{WRaster} can use the @emph{ImageMagick} library to let
-@sc{Window Maker} support more image formats, like @emph{SVG}, @emph{BMP}, @emph{TGA}, ...
+@sc{tilemaker} support more image formats, like @emph{SVG}, @emph{BMP}, @emph{TGA}, ...
 You can get it from @uref{http://www.imagemagick.org/}
 
 @item @emph{Boehm GC}
@@ -269,13 +269,13 @@ You can get it from @uref{http://www.hboehm.info/gc/}
 @end itemize
 
 
-@c ----------------------------------------------------------------------- Building Window Maker ---
-@node Building Window Maker
-@chapter Building @sc{Window Maker}
+@c ----------------------------------------------------------------------- Building tilemaker ---
+@node Building tilemaker
+@chapter Building @sc{tilemaker}
 
 @section Getting the Sources
 
-The latest version of @sc{Window Maker} (@t{-crm}) can be downloaded from
+The latest version of @sc{tilemaker} (@t{-crm}) can be downloaded from
 @uref{http://www.windowmaker.org/}
 
 Alternatively, the development branch, called @t{#next} is in the @emph{git} repository at
@@ -317,7 +317,7 @@ make install-strip
 ldconfig
 @end example
 
-@noindent This will build and install @sc{Window Maker} with default parameters.
+@noindent This will build and install @sc{tilemaker} with default parameters.
 
 If you want to customise some compile-time options, you can do the following:
 
@@ -350,7 +350,7 @@ make
 
 @item
 Login as root (if you can't do that, read the @ref{No Root Password, , I don't have the @emph{root} password})
-and install @sc{Window Maker} in your system:
+and install @sc{tilemaker} in your system:
 @example
 su root
 make install
@@ -361,38 +361,38 @@ make install
 
 @section User specific configuration
 
-These instructions do not need to be followed when upgrading @sc{Window Maker}
+These instructions do not need to be followed when upgrading @sc{tilemaker}
 from an older version, unless stated differently in the @cite{NEWS} file.
 
-Every user on your system that wishes to run @sc{Window Maker} must do the
+Every user on your system that wishes to run @sc{tilemaker} must do the
 following:
 
 @enumerate
 @item
-Install Window Maker configuration files in your home directory.
+Install tilemaker configuration files in your home directory.
 Type:
 @example
-wmaker.inst
+tilemaker.inst
 @end example
 
-@command{wmaker.inst} will install @sc{Window Maker} configuration files and will
-setup X to automatically launch @sc{Window Maker} at startup.
+@command{tilemaker.inst} will install @sc{tilemaker} configuration files and will
+setup X to automatically launch @sc{tilemaker} at startup.
 
 @end enumerate
 
 That's it!
 
-You can type @command{man wmaker} to get some general help for configuration
+You can type @command{man tilemaker} to get some general help for configuration
 and other stuff.
 
-Read the @cite{User Guide} for a more in-depth explanation of @sc{Window Maker}.
+Read the @cite{User Guide} for a more in-depth explanation of @sc{tilemaker}.
 
 You might want to take a look at the @cite{FAQ} too.
 
 
 @section Locales/Internationalisation
 
-@sc{Window Maker} has national language support. The procedure to enable national
+@sc{tilemaker} has national language support. The procedure to enable national
 language support is described in the dedicated
 @ref{Enabling Languages support,,,wmaker_i18n,@file{README.i18n}}.
 
@@ -401,11 +401,11 @@ language support is described in the dedicated
 @anchor{Configure Options}
 
 These options can be passed to the configure script to enable/disable
-some @sc{Window Maker} features. Example:
+some @sc{tilemaker} features. Example:
 @example
 ./configure --enable-modelock --disable-gif
 @end example
-will configure @sc{Window Maker} with @emph{modelock} supported and disable @emph{gif} support.
+will configure @sc{tilemaker} with @emph{modelock} supported and disable @emph{gif} support.
 Normally, you won't need any of them.
 
 To get the list of all options, run @command{./configure --help}
@@ -441,23 +441,23 @@ you probably want to read @ref{Installation Names,,,INSTALL,@file{INSTALL}}.
 @itemx --dvidir=@i{DIR}
 @itemx --pdfdir=@i{DIR}
 @itemx --psdir=@i{DIR}
-More standard options from @emph{autoconf}, today these are not used by @sc{Window Maker};
+More standard options from @emph{autoconf}, today these are not used by @sc{tilemaker};
 they are provided automatically by @emph{autoconf} for consistency.
 
 @item --with-gnustepdir=@i{PATH}
-Specific to @sc{Window Maker}, defines the directory where @file{WPrefs.app} will be installed,
+Specific to @sc{tilemaker}, defines the directory where @file{tprefs.app} will be installed,
 if you want to install it like a @emph{GNUstep} applications.
 If not specified, it will be installed like usual programs.
 
 @item --with-pixmapdir=@i{DIR}
-Specific to @sc{Window Maker}, this option defines an additional path where @emph{pixmaps} will be
+Specific to @sc{tilemaker}, this option defines an additional path where @emph{pixmaps} will be
 searched. Nothing will be installed there; the default path taken is @file{@emph{DATADIR}/pixmaps},
 where @var{DATADIR} is the path defined from @option{--datadir}.
 
 @item --with-pkgconfdir=@i{DIR}
-Specific to @sc{Window Maker}, defines the directory where system configuration
-files, e.g., @file{WindowMaker}, @file{WMRootMenu}, etc., are installed.  The
-default value is @file{@emph{SYSCONFDIR}/WindowMaker}, where @var{SYSCONFDIR} is
+Specific to @sc{tilemaker}, defines the directory where system configuration
+files, e.g., @file{Tilemaker}, @file{WMRootMenu}, etc., are installed.  The
+default value is @file{@emph{SYSCONFDIR}/Tilemaker}, where @var{SYSCONFDIR} is
 the path defined from @option{--sysconfdir}.
 
 @end table
@@ -575,7 +575,7 @@ The @emph{RandR} extension provides feedback when changing the multiple-monitor 
 and allows to re-configure how screens are organised.
 
 At current time, it is not enabled by default because it is NOT recommended (buggy);
-@sc{Window Maker} only restart itself when the configuration change, to take into account the new
+@sc{tilemaker} only restart itself when the configuration change, to take into account the new
 screen size.
 
 @end table
@@ -585,8 +585,8 @@ screen size.
 
 @table @option
 @item --disable-animations
-Disable animations permanently, by not compiling the corresponding code into @sc{Window Maker}.
-When enabled (the default), you still have a run-time configuration option in @emph{WPrefs}.
+Disable animations permanently, by not compiling the corresponding code into @sc{tilemaker}.
+When enabled (the default), you still have a run-time configuration option in @emph{tprefs}.
 
 @item --disable-mwm-hints
 Disable support for Motif's MWM Window Manager hints.
@@ -656,7 +656,7 @@ Enable native CPU optimizations by adding @option{-march=native} to the compiler
 generated code for the build machine at the expense of portability.
 
 @item --with-web-repo=@i{PATH}
-Enable generation of HTML documentation to be uploaded to @sc{Window Maker}'s website.
+Enable generation of HTML documentation to be uploaded to @sc{tilemaker}'s website.
 The @file{@i{PATH}} is the directory where you have cloned the homepage's repository.
 
 When enabled, the command @command{make website} generates a few HTML pages
@@ -677,16 +677,16 @@ You should not do that, it is handled by the development team.
 
 Make sure you have @file{/usr/local/lib} in @file{/etc/ld.so.conf} and that you
 run @command{ldconfig} after installing.
-Uninstall any packaged version of @sc{Window Maker} before installing a new version.
+Uninstall any packaged version of @sc{tilemaker} before installing a new version.
 
 @item @emph{RedHat GNU/Linux}
 
 @emph{RedHat} systems have several annoying problems.
-If you use it, be sure to follow the steps below or @sc{Window Maker} will not work:
+If you use it, be sure to follow the steps below or @sc{tilemaker} will not work:
 
 @itemize
 @item
-if you installed the @sc{Window Maker} that comes with @emph{RedHat}, uninstall it before upgrading;
+if you installed the @sc{tilemaker} that comes with @emph{RedHat}, uninstall it before upgrading;
 
 @item
 make sure you have @file{/usr/local/bin} in your @env{PATH} environment variable;
@@ -707,8 +707,8 @@ and @file{libjpeg-dev} installed.
 
 @item @emph{SuSE GNU/Linux}
 
-If you installed the @sc{Window Maker} package from @emph{SuSE}, uninstall it before trying to
-compile @emph{Window Maker} or you might have problems.
+If you installed the @sc{tilemaker} package from @emph{SuSE}, uninstall it before trying to
+compile @emph{tilemaker} or you might have problems.
 
 @item @emph{MetroX} (unknown version)
 
@@ -722,12 +722,12 @@ Or use a different X server.
 @section I don't have the @emph{root} password :(
 @anchor{No Root Password}
 
-If you can't get superuser privileges (can't be @i{root}) you can install @emph{Window Maker} in your own
+If you can't get superuser privileges (can't be @i{root}) you can install @emph{tilemaker} in your own
 home directory.
 For that, supply the @option{--prefix} option when running configure in step 2 of building
-@sc{Window Maker}.
+@sc{tilemaker}.
 You will also need to supply the @option{--with-gnustepdir} option, to specify the path for
-@command{WPrefs.app}.
+@command{tprefs.app}.
 Example:
 
 @example
@@ -735,18 +735,18 @@ Example:
 @end example
 
 Then make @file{/home/jshmoe/bin} be included in your search @env{PATH}, add @file{/home/jshmoe/lib}
-to your @env{LD_LIBRARY_PATH} environment variable and run @command{bin/wmaker.inst}
+to your @env{LD_LIBRARY_PATH} environment variable and run @command{bin/tilemaker.inst}
 
 Of course, @file{/home/jshmoe} is supposed to be replaced by your actual home directory path.
 
 
 @section Upgrading
 
-If you are upgrading from an older version of @sc{Window Maker}:
+If you are upgrading from an older version of @sc{tilemaker}:
 
 @enumerate
-@item Configure and build @sc{Window Maker} as always
-@item Install @sc{Window Maker} (but do not run @command{wmaker.inst})
+@item Configure and build @sc{tilemaker} as always
+@item Install @sc{tilemaker} (but do not run @command{tilemaker.inst})
 @item Read the @cite{NEWS} file and update your configuration files if necessary.
 @end enumerate
 
@@ -793,11 +793,11 @@ Check if you have a symbolic link from @file{libXpm.so.4.9} to @file{libXpm.so}
 @itemize
 @item Check if the version of @emph{libXPM} you have is at least 4.7
 
-@item Check if you have an updated version of @file{~/GNUstep/Defaults/WindowMaker}
+@item Check if you have an updated version of @file{~/GNUstep/Defaults/Tilemaker}
 @end itemize
 
 If you're not sure, try renaming @file{~/GNUstep} to @file{~/GNUtmp}
-and then run @command{wmaker.inst}
+and then run @command{tilemaker.inst}
 
 
 @section "...: your machine is misconfigured. gethostname() returned (none)"
@@ -808,8 +808,8 @@ Do a @command{man hostname} for info about how to set it.
 
 @section The root menu contains only 2 entries. ("XTerm" and "Exit...")
 
-@sc{Window Maker} could not read your menu definition file.
-You should check the output of @command{wmaker} for an error, it may be visible in the console or in the
+@sc{tilemaker} could not read your menu definition file.
+You should check the output of @command{tilemaker} for an error, it may be visible in the console or in the
 @file{.xsession-errors} file.
 
 

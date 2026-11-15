@@ -1,6 +1,6 @@
-/* getstyle.c - outputs style related options from WindowMaker to stdout
+/* getstyle.c - outputs style related options from Tilemaker to stdout
  *
- *  WindowMaker window manager
+ *  Tilemaker window manager
  *
  *  Copyright (c) 1997-2003 Alfredo K. Kojima
  *
@@ -305,7 +305,7 @@ int main(int argc, char **argv)
 	while ((ch = getopt_long(argc, argv, "ptvh", longopts, NULL)) != -1)
 		switch(ch) {
 			case 'v':
-				printf("%s (Window Maker %s)\n", prog_name, VERSION);
+				printf("%s (tilemaker %s)\n", prog_name, VERSION);
 				return 0;
 				/* NOTREACHED */
 			case 'h':
@@ -338,16 +338,16 @@ int main(int argc, char **argv)
 
 	WMPLSetCaseSensitive(False);
 
-	path = wdefaultspathfordomain("WindowMaker");
+	path = wdefaultspathfordomain("Tilemaker");
 
 	prop = WMReadPropListFromFile(path);
 	if (!prop) {
-		printf("%s: could not load WindowMaker configuration file \"%s\".\n", prog_name, path);
+		printf("%s: could not load Tilemaker configuration file \"%s\".\n", prog_name, path);
 		return 1;
 	}
 
 	/* get global value */
-	path = wglobaldefaultspathfordomain("WindowMaker");
+	path = wglobaldefaultspathfordomain("Tilemaker");
 
 	val = WMReadPropListFromFile(path);
 	if (val) {

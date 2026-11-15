@@ -8,7 +8,7 @@ man_MANS = \
 	seticons.1 \
 	setstyle.1 \
 	wdwrite.1 \
-	wmaker.1 \
+	tilemaker.1 \
 	wmsetbg.1 \
 	wxcopy.1 \
 	wxpaste.1

@@ -1,7 +1,7 @@
 #!/bin/sh
 ###########################################################################
 #
-#  Window Maker window manager
+#  tilemaker window manager
 #
 #  Copyright (c) 2014 Christophe CURIS
 #  Copyright (c) 2014-2015 Window Maker Team
@@ -35,7 +35,7 @@
 #
 # Please note that this script is writen in sh+awk on purpose: this script
 # is gonna be run on the machine of the person who is trying to compile
-# WindowMaker, and as such we cannot be sure to find any scripting language
+# Tilemaker, and as such we cannot be sure to find any scripting language
 # in a known version and that works (python/ruby/tcl/perl/php/you-name-it).
 #
 # So for portability, we stick to the same sh+awk constraint as Autotools

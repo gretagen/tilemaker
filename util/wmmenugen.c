@@ -1,5 +1,5 @@
 /*
- * wmmenugen - Window Maker PropList menu generator
+ * wmmenugen - tilemaker PropList menu generator
  *
  * Copyright (c) 2010. Tamas Tevesz <ice@extreme.hu>
  *
@@ -57,7 +57,7 @@ char *env_lang, *env_ctry, *env_enc, *env_mod;
 static void print_help(void)
 {
 	printf("Usage: %s -parser:<parser> fspec [fspec...]\n", prog_name);
-	puts("Dynamically generate a menu in Property List format for Window Maker");
+	puts("Dynamically generate a menu in Property List format for tilemaker");
 	puts("");
 	puts("  -h, --help\t\tdisplay this help and exit");
 	puts("  -parser=<name>\tspecify the format of the input, see below");
@@ -136,7 +136,7 @@ int main(int argc, char **argv)
 		}
 
 		if (strcmp(argv[i], "--version") == 0) {
-			printf("%s (Window Maker %s)\n", prog_name, VERSION);
+			printf("%s (tilemaker %s)\n", prog_name, VERSION);
 			return 0;
 		}
 
@@ -289,11 +289,11 @@ static void assemblePLMenuFunc(WMTreeNode *aNode, void *data)
 			WMAddToPLArray(pl, WMCreatePLArray(tmp1, tmp2, tmp3, NULL));
 			WMReleasePropList(tmp3);
 		} else if (wm->Flags & F_RESTART_SELF) {/* RESTART */
-			tmp1 = WMCreatePLString(_("Restart Window Maker"));
+			tmp1 = WMCreatePLString(_("Restart tilemaker"));
 			tmp2 = WMCreatePLString("RESTART");
 			WMAddToPLArray(pl, WMCreatePLArray(tmp1, tmp2, NULL));
 		} else if (wm->Flags & F_QUIT) {	/* EXIT */
-			tmp1 = WMCreatePLString(_("Exit Window Maker"));
+			tmp1 = WMCreatePLString(_("Exit tilemaker"));
 			tmp2 = WMCreatePLString("EXIT");
 			WMAddToPLArray(pl, WMCreatePLArray(tmp1, tmp2, NULL));
 		} else {				/* plain simple command */

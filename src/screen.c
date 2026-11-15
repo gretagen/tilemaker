@@ -755,7 +755,7 @@ WScreen *wScreenInit(int screen_number)
 	allocGCs(scr);
 
 	/* read defaults for this screen */
-	wReadDefaults(scr, w_global.domain.wmaker->dictionary);
+	wReadDefaults(scr, w_global.domain.tilemaker->dictionary);
 
 	{
 		XColor xcol;
@@ -787,13 +787,13 @@ WScreen *wScreenInit(int screen_number)
 	icon_size[0].height_inc = 1;
 	XSetIconSizes(dpy, scr->root_win, icon_size, 1);
 
-	/* setup WindowMaker protocols property in the root window */
+	/* setup Tilemaker protocols property in the root window */
 	PropSetWMakerProtocols(scr->root_win);
 
 	/* setup our noticeboard */
-	XChangeProperty(dpy, scr->info_window, w_global.atom.wmaker.noticeboard,
+	XChangeProperty(dpy, scr->info_window, w_global.atom.tilemaker.noticeboard,
 			XA_WINDOW, 32, PropModeReplace, (unsigned char *)&scr->info_window, 1);
-	XChangeProperty(dpy, scr->root_win, w_global.atom.wmaker.noticeboard,
+	XChangeProperty(dpy, scr->root_win, w_global.atom.tilemaker.noticeboard,
 			XA_WINDOW, 32, PropModeReplace, (unsigned char *)&scr->info_window, 1);
 
 #ifdef BALLOON_TEXT
@@ -1277,7 +1277,7 @@ void ScreenCapture(WScreen *scr, int mode)
 		return;
 	}
 
-	screenshot_dir = wstrconcat(wusergnusteppath(), "/Library/WindowMaker/Screenshots/");
+	screenshot_dir = wstrconcat(wusergnusteppath(), "/Library/Tilemaker/Screenshots/");
 	if (-1 == mkdir(screenshot_dir, 0700) && errno != EEXIST) {
 		wfree(screenshot_dir);
 		werror(_("Unable to create screenshot directory: %s"), strerror(errno));
@@ -1370,7 +1370,7 @@ void ScreenCapture(WScreen *scr, int mode)
 	}
 
 	if (img) {
-		if (RSaveTitledImage(img, filepath, (char *)(filetype + 1), "Screenshot from Window Maker")) {
+		if (RSaveTitledImage(img, filepath, (char *)(filetype + 1), "Screenshot from tilemaker")) {
 			scale_img = RSmoothScaleImage(img, scr->scr_width / 10, scr->scr_height / 10);
 			showMiniScreenshot(scr, scale_img);
 			RReleaseImage(scale_img);

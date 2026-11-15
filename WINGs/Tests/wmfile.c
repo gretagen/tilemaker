@@ -38,7 +38,7 @@ _Noreturn void usage(void)
 		"  -t <str>\tQuery window title (default none)\n"
 		"\n"
 		"information:\n"
-		"\t%s pops up a WindowMaker style file selection panel.\n"
+		"\t%s pops up a Tilemaker style file selection panel.\n"
 		"\n" "version:\n" "\t%s\n", ProgName, ProgName, __DATE__);
 	exit(0);
 }

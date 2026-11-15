@@ -26,7 +26,7 @@ DISTCLEANFILES = $(pkgconfig_DATA)
 wmlib.pc: Makefile
 	@echo "Generating $@"
 	@echo 'Name: wmlib' > $@
-	@echo 'Description: Window Maker interface definitions' >> $@
+	@echo 'Description: tilemaker interface definitions' >> $@
 	@echo 'Version: $(VERSION)' >> $@
 	@echo 'Requires: x11' >> $@
 	@echo 'Libs: $(lib_search_path) -lWMaker' >> $@

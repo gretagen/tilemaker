@@ -1,5 +1,5 @@
 
-WindowMaker FAQ
+Tilemaker FAQ
 ====================================================================
 Last modified: Tue Apr 20 20:15:17 EST 1999
 
@@ -11,10 +11,10 @@ http://wm.current.nu/wmfaq/
 Summary of Contents:
 
 1 - Introduction
-     1.1 What is Window Maker?
-     1.2 Where can I get Window Maker?
+     1.1 What is tilemaker?
+     1.2 Where can I get tilemaker?
      1.3 Where are the mailing list archives?
-     1.4 Where is more documentation on configuring Window Maker?
+     1.4 Where is more documentation on configuring tilemaker?
      1.5 What is an appicon?
      1.6 How can I get a question added to the FAQ?
      1.7 How do I report bugs?
@@ -22,26 +22,26 @@ Summary of Contents:
 
 2 - Installation
      2.1 Where can I get proplist.h?
-     2.2 Why do no icons show up after installing Window Maker 0.15.0
+     2.2 Why do no icons show up after installing tilemaker 0.15.0
          when I've followed all the directions?
      2.3 How do I get libtiff to work?
      2.4 How do I get libjpeg to work?
      2.5 How do I get libpng to work?
      2.6 How do I get libgif (or libungif) to work?
      2.7 Does wmsound work with 0.1x.x?
-     2.8 Can I use WindowMaker with KDE or GNOME or CDE?
-     2.9 How do I get Window Maker working with xdm in Redhat 5.[01]?
-     2.10 Do I need to rerun wmaker.inst with every new version of
-          Window Maker?
-     2.11 When I install Window Maker, I've used wmaker.inst correctly
+     2.8 Can I use Tilemaker with KDE or GNOME or CDE?
+     2.9 How do I get tilemaker working with xdm in Redhat 5.[01]?
+     2.10 Do I need to rerun tilemaker.inst with every new version of
+          tilemaker?
+     2.11 When I install tilemaker, I've used tilemaker.inst correctly
           and I only get a root menu with xterm and exit. How do I fix this?
-     2.12 How do I get Window Maker to use more than 16 colors on my
+     2.12 How do I get tilemaker to use more than 16 colors on my
           SGI Indy Workstation?
-     2.13 Using WindowMaker with Solaris 2.6 CDE
-     2.14 How do I switch CDE's window manager to use Window Maker?
-     2.15 When I run wmaker it quits complaining about something
+     2.13 Using Tilemaker with Solaris 2.6 CDE
+     2.14 How do I switch CDE's window manager to use tilemaker?
+     2.15 When I run tilemaker it quits complaining about something
           "__register_frame_info".
-     2.16 When I run wmaker it complains about something like library is
+     2.16 When I run tilemaker it complains about something like library is
      	  62, caller expects 61
 
 3 - Usage
@@ -49,14 +49,14 @@ Summary of Contents:
          right side of the screen by default)
      3.2 What is the difference between the Exit and Exit Session Option?
      3.3 How do I "dock" AppIcons on the Clip?
-     3.4 Why do none of my Key Bindings work in Window Maker 0.1x.x
+     3.4 Why do none of my Key Bindings work in tilemaker 0.1x.x
      3.5 How do I rename workspaces?
      3.6 How can I resize a window if the window is larger than my current
          desktop?
      3.7 How do I "undock" AppIcons?
      3.8 I docked an application but when I run it the button is permanently
 	 shaded and I can't run new instances.
-     3.9 When I run wmaker it complains about not being able to load any
+     3.9 When I run tilemaker it complains about not being able to load any
      	 fonts.
      3.10 When I set the root background with wmsetbg by hand it works,
           but when I do that from the configuration files it doesn't!
@@ -72,7 +72,7 @@ Summary of Contents:
      4.6 How do I get a pixmap background for my appicons (those things
          in the dock)?
      4.7 How do you dock <insert program here> that doesn't have an
-         appicon in the new version of Window Maker?
+         appicon in the new version of tilemaker?
      4.8 How do I get x11amp to not have a title bar? (or any other
          program for that matter?)
      4.9 How do I set a pixmap background?
@@ -100,7 +100,7 @@ Summary of Contents:
      5.9 How do I launch multiple instances of XTerm from one appicon?
      5.10 How do I allow Alt+# to work in an rxvt session? (with irc for
           example)
-     5.11 Window Maker breaks scilab
+     5.11 tilemaker breaks scilab
      5.12 Netscape icons show up in black and white
      5.13 Snow flakes from xsnow don't accumulate on title bars!
      5.14 I'm using RedHat 6.0 and Netscape dies without reason.
@@ -112,7 +112,7 @@ Summary of Contents:
      6.4 Where can I get more information about WINGs?
 
 7 - Miscellaneous Questions
-     7.1 Is there a pager for Window Maker?
+     7.1 Is there a pager for tilemaker?
      7.2 Can I have folders like in AfterStep?
      7.3 How do I use getstyle and setstyle?
      7.4 Why don't you distribute {normal diff, xdelta} patches?
@@ -132,21 +132,21 @@ Summary of Contents:
 Introduction:
 -=-=-=-=-=-=-
 
-1.1 What is Window Maker?
+1.1 What is tilemaker?
 ----------------------------------
-Window Maker is an elegant X11 window manager that emulates the
+tilemaker is an elegant X11 window manager that emulates the
 OpenStep desktop with some noticeable enhancements. Look at
 http://wm.current.nu/themes/my-themes.html and
 http://wm.current.nu/themes/screenshots.html
 here for example screenshots.
 
 
-1.2 Where can I get Window Maker?
+1.2 Where can I get tilemaker?
 ----------------------------------
 The official site to get new developmental versions from is
 http://windowmaker.org/pub/source/beta/
 
-The mercurial repository is available at https://hg.windowmaker.org/wmaker
+The mercurial repository is available at https://hg.windowmaker.org/tilemaker
 
 The development versions are usually very stable themselves, so if you
 want to have all the newest features, you can rather safely go with the
@@ -163,7 +163,7 @@ for information on how to subscribe, the posting guidelines, and how to access
 the web archives.
 
 
-1.4 Where is more documentation on configuring Window Maker?
+1.4 Where is more documentation on configuring tilemaker?
 ----------------------------------
 Besides the mailing list archives, there are nice documents in
 http://windowmaker.org/documentation.php
@@ -181,25 +181,25 @@ notice the icon in the corner.
 ----------------------------------
 Ask on the mailing list, or send your request to faqs@windowmaker.org
 
-Other avenues are the Window Maker wiki
-  http://bugs.windowmaker.org/projects/wmaker/wiki
+Other avenues are the tilemaker wiki
+  http://bugs.windowmaker.org/projects/tilemaker/wiki
 and the forums
-  http://bugs.windowmaker.org/projects/wmaker/boards
+  http://bugs.windowmaker.org/projects/tilemaker/boards
 
 
 1.7. How do I report bugs?
 ----------------------------------
-You can look at the BUGFORM file in your tarball of Window Maker.
-Alternatively, you can use the Window Maker Bugtracker at
-http://bugs.windowmaker.org/projects/wmaker/issues
+You can look at the BUGFORM file in your tarball of tilemaker.
+Alternatively, you can use the tilemaker Bugtracker at
+http://bugs.windowmaker.org/projects/tilemaker/issues
 
 
 1.8. Is there a public source code repository?
 ----------------------------------
 Yes there is. To check out from mercurial use:
-  hg clone http://hg.windowmaker.org/wmaker wmaker
+  hg clone http://hg.windowmaker.org/tilemaker tilemaker
 
-To update your source tree, cd to the wmaker directory and type
+To update your source tree, cd to the tilemaker directory and type
   hg pull
 
 
@@ -210,23 +210,23 @@ Installation:
 
 2.1 Where can I get libPropList/proplist.h?
 -------------------------------------------
-starting with Window Maker 0.70.0, libPropList is no longer needed.
+starting with tilemaker 0.70.0, libPropList is no longer needed.
 It was obsoleted by adding property list handling code to the WINGs library.
 
 
 
-2.2 Why do no icons show up after installing Window Maker >= 0.15.x
+2.2 Why do no icons show up after installing tilemaker >= 0.15.x
     when I've followed all the directions?
 -------------------------------------------------------------------
-Under normal circumstances, this should not happen because Window Maker
+Under normal circumstances, this should not happen because tilemaker
 should detect if libtiff is going to be compiled in and then it will make the
 default theme use .tiff or .xpm icons, depending if TIFF support is compiled
 in or not.
 
-As of Window Maker version 0.15.0, the default setup includes .tiff icons
-which require you to have compiled Window Maker with libtiff support, if you
+As of tilemaker version 0.15.0, the default setup includes .tiff icons
+which require you to have compiled tilemaker with libtiff support, if you
 want them to be used. If you are happy with the .xpm icons, then you don't
-need libtiff. Window Maker will detect that TIFF support is not available and
+need libtiff. tilemaker will detect that TIFF support is not available and
 use .xpm icons instead. For some help on compiling with libtiff, look at the
 libtiff section of this FAQ.
 
@@ -244,7 +244,7 @@ tiff-v3.4beta037 is actually newer than tiff-v3.4.
 Make sure to rm config.cache and rerun ./configure before attempting to
 compile again.
 
-Also, make sure to use gnu-make for the Window Maker compile.
+Also, make sure to use gnu-make for the tilemaker compile.
 
 
 2.4 How do I get libjpeg to work?
@@ -280,7 +280,7 @@ link it against the new library. :)
 Make sure to rm config.cache and rerun ./configure before attempting to
 compile again.
 
-Also, make sure to use gnu-make for the Window Maker compile.
+Also, make sure to use gnu-make for the tilemaker compile.
 
 
 2.5 How do I get libpng to work?
@@ -302,7 +302,7 @@ and configure and make again.
 Make sure to rm config.cache and rerun ./configure before attempting to
 compile again.
 
-Also, make sure to use gnu-make for the Window Maker compile.
+Also, make sure to use gnu-make for the tilemaker compile.
 
 
 2.6 How do I get libgif (or libungif) to work?
@@ -314,7 +314,7 @@ The newest libungif is available at
 ftp://sunsite.unc.edu/pub/Linux/libs/graphics/.
 
 I had a few problems with libgif... it seems that the install process didn't
-install the header file libgif.h, so although the Window Maker configure found
+install the header file libgif.h, so although the tilemaker configure found
 the lib (libgif.so.x), when you actually try to compile, it fails when it looks for
 the header to include the make. I simply copied it from the libgif source
 directory to the system include directory. (/usr/local/include/ on my system).
@@ -322,49 +322,49 @@ directory to the system include directory. (/usr/local/include/ on my system).
 Make sure to rm config.cache and rerun ./configure before attempting to
 compile again.
 
-Also, make sure to use gnu-make for the Window Maker compile.
+Also, make sure to use gnu-make for the tilemaker compile.
 
 
 2.7 Does wmsound work with 0.1x.x?
 ----------------------------------
-As of Window Maker 0.15.x, sound is now included by default but requires
+As of tilemaker 0.15.x, sound is now included by default but requires
 the authors sound server. For more information, read the NEWS file in the
-Window Maker distribution.
+tilemaker distribution.
 
 The author Anthony Quinn <southgat@frontiernet.net> has released a
-version that works with Window Maker >= 0.15.x. It is available from
+version that works with tilemaker >= 0.15.x. It is available from
 its home page at http://www.frontiernet.net/~southgat/wmsound/
 or on Largo's site at http://wm.current.nu/files.html#wmsound
 for your convenience.
 
 
-2.8 Can I use WindowMaker with KDE or GNOME or CDE?
+2.8 Can I use Tilemaker with KDE or GNOME or CDE?
 ---------------------------------------------------
 Contrary to what a lot of people think, KDE is NOT a window manager. KDE is
 a suite of various applications that includes a custom window manager (kwm).
 The same is true for CDE.
 
-Now, answering the question: Yes, you can use WindowMaker in these
-environments. To use Window Maker with GNOME, you don't need to do
+Now, answering the question: Yes, you can use Tilemaker in these
+environments. To use tilemaker with GNOME, you don't need to do
 anything special, although you may want to look at the "When I run
 GNOME application they have no title bar" below.
 
 To use it with CDE, read the answer for "How do I switch
-CDE's window manager to use Window Maker?"
+CDE's window manager to use tilemaker?"
 
 To use it with KDE, read its documentation to get rid of kwm (and possibly
-kpanel) and replace it with wmaker. Then, start WPrefs.app, go to "Mouse
+kpanel) and replace it with tilemaker. Then, start tprefs.app, go to "Mouse
 Preferences" and set the "Disable mouse actions" check box. You will
-need to restart Window Maker to make this change take effect. The
+need to restart tilemaker to make this change take effect. The
 "Disable mouse actions" change is needed to allow you to use krootwm,
 which enables you to use kfm's desktop icons, but will prevent you from
-accessing Window Maker's Applications and Window List menus with the
+accessing tilemaker's Applications and Window List menus with the
 mouse.
 
 
-2.9 How do I get Window Maker working with xdm in Redhat 5.[01]?
+2.9 How do I get tilemaker working with xdm in Redhat 5.[01]?
 ----------------------------------------------------------------
-After running wmaker.inst and letting it write to .xinitrc,
+After running tilemaker.inst and letting it write to .xinitrc,
 cp .xinitrc .xsession
 and make sure that /usr/local/bin is in your $PATH for the Xserver. You can
 make sure of this by including a statement like
@@ -399,31 +399,31 @@ You could also have a .Xclients file as was mentioned in previous revisions
 of this question.
 
 
-2.10 Do I need to rerun wmaker.inst with every new version of
-     Window Maker?
+2.10 Do I need to rerun tilemaker.inst with every new version of
+     tilemaker?
 ----------------------------------
 There is no need to do this. You can do it, but keep in mind, that all your
 preferences will be lost, overwritten by the defaults. You can update the
 files and add the changes yourself if you need to, but else in most cases is
-sufficient to rely on WPrefs and it will update for you the new missing
+sufficient to rely on tprefs and it will update for you the new missing
 options if they differ from the default ones.
 
 The way domain files are read beginning from 0.15.0 makes the need for update
 almost redundant. The user config files are merged with the global ones in
-/usr/local/share/WindowMaker/Defaults.
+/usr/local/share/Tilemaker/Defaults.
 So even if new options are added, they will be reflected in the user
 configuration.
 Only if user wishes to change the default behavior, he needs to add that
 option to the config file.
 
-If there ever happens to be a need for all users to rerun wmaker.inst in a
+If there ever happens to be a need for all users to rerun tilemaker.inst in a
 future version, this will be noted in the NEWS file.
 
 
-2.11 When I install Window Maker, I've used wmaker.inst correctly
+2.11 When I install tilemaker, I've used tilemaker.inst correctly
      and I only get a root menu with xterm and exit. How do I fix this?
 ----------------------------------
-Most likely, the problem is that Window Maker can not find a copy of the C
+Most likely, the problem is that tilemaker can not find a copy of the C
 pre processor in a directory such as /lib. The file /lib/cpp should be a
 symbolic link to whatever c compiler's cpp you are using. Mine reads as:
 
@@ -435,7 +435,7 @@ behavior. If you find another solution that matches this question please
 email <sprout@dok.org> or <largo@current.nu>.
 
 
-2.12 How do I get Window Maker to use more than 16 colors on my
+2.12 How do I get tilemaker to use more than 16 colors on my
      SGI Indy Workstation?
 ----------------------------------
 Thanks to Peter H. Chou <pchou@leland.Stanford.EDU> for this answer:
@@ -450,40 +450,40 @@ Change it to read:
 
 
 
-2.13 Using WindowMaker with Solaris 2.6 CDE
+2.13 Using Tilemaker with Solaris 2.6 CDE
 ----------------------------------
 (thanks to Rob Funk, Unix God of osu.edu)
 
-Assuming you installed Window Maker according to the README's that
-come with the source, all you need to run Window Maker on a Solaris box
+Assuming you installed tilemaker according to the README's that
+come with the source, all you need to run tilemaker on a Solaris box
 is an entry in the .xinitrc. Only 0.17 - 0.19 versions have been tested, but
 when you run the configure script, let it make changes to the .xinitrc file. It
 should look something like this:
 
             #!/bin/sh
-            # Window Maker Default .xinitrc
-            exec /usr/local/bin/wmaker
+            # tilemaker Default .xinitrc
+            exec /usr/local/bin/tilemaker
 
 
-Believe it or not, that's all that it takes. This, in fact, runs WindowMaker
-instead of OpenWindows. In order to choose WindowMaker, you simply
+Believe it or not, that's all that it takes. This, in fact, runs Tilemaker
+instead of OpenWindows. In order to choose Tilemaker, you simply
 choose "OpenWindows Desktop" in the "Options - Session" Menus.
 Choose "CDE Desktop" if you want CDE.
 
-The Color schemes and settings for Window Maker are separate from
+The Color schemes and settings for tilemaker are separate from
 CDE. Tested on a SPARC 10, Solaris x86 should work also. (better,
 hopefully)
 
 
-2.14 How do I switch CDE's window-manager to use Window Maker?
+2.14 How do I switch CDE's window-manager to use tilemaker?
 ----------------------------------
 Method 1:
 
 Peter Ilberg <peter.ilberg@natinst.com> gives us this answer:
 
-Install WM wherever you want it, mine is in /opt/WindowMaker-0.16.0
-(eg. use ./configure --prefix=/opt/WindowMaker-0.16.0).
-Run the install script wmaker.inst in your home directory.
+Install WM wherever you want it, mine is in /opt/Tilemaker-0.16.0
+(eg. use ./configure --prefix=/opt/Tilemaker-0.16.0).
+Run the install script tilemaker.inst in your home directory.
 
 Add the following two lines to .dtprofile in your home directory:
 
@@ -493,7 +493,7 @@ PATH=:/usr/contrib/bin/X11:$PATH:.; export PATH
 This tells CDE to go looking for an .xinitrc/.xsession instead of using the
 default environment.
 
-Make your .xsession/.xinitrc executable (VERY IMPORTANT, wmaker.inst did
+Make your .xsession/.xinitrc executable (VERY IMPORTANT, tilemaker.inst did
 NOT do this automatically for me) using eg.
 
 chmod ugo+x .xsession
@@ -502,19 +502,19 @@ Your .xsession/.xinitrc should look something like this:
 
 #!/bin/sh
 <some other init stuff that you want/need>
-exec wmaker
+exec tilemaker
 
 Things to try if it doesn't work: (somewhat fuzzy and random)
 
 This should do it although I did have problems sometimes initially which I
-fixed by randomly trying absolute paths for wmaker in .xsession/.xinitrc and/or
+fixed by randomly trying absolute paths for tilemaker in .xsession/.xinitrc and/or
 making the dtprofile/.xinitrc/etc executable. It helps logging in on the console
 (select from CDE login screen) and start X manually using 'X'.
 If it works that way it should work when logging into the CDE environment.
 Remember to Check your paths!
 
 If it doesn't work, you can also substitute some other window manager for
-wmaker in the .xinitrc and see if that works. If it does you know at least that
+tilemaker in the .xinitrc and see if that works. If it does you know at least that
 .xinitrc is getting called/executed, so your WM path is wrong or not set.
 
 
@@ -527,10 +527,10 @@ can install and run WM just fine from your home directory. That's what I'm
 doing, since I don't have root access at work :(. Then, in your .Xdefaults file in
 your home directory, add the following line:
 
-Dtsession*wmStartupCommand: <path to Window Maker executable>
+Dtsession*wmStartupCommand: <path to tilemaker executable>
 
 Then, log out, and log back in, and, unless I've forgotten a step (or this is a
-custom Nortel thing), you should be in Window Maker heaven ;).
+custom Nortel thing), you should be in tilemaker heaven ;).
 
 Difference between the methods: (according to Thomas)
 
@@ -539,16 +539,16 @@ method is that if you override the window manager with the resource, you
 still get the CDE resources read into the resource database (so you still
 have your color settings & such from CDE), whereas with Peter's, the CDE
 resource don't get read into the database. I don't know if this is true or not,
-however. Also, another thing to note with Window Maker and HP-UX 10.20
--- if you select "Exit Session" from the WM root menu, Window Maker and
+however. Also, another thing to note with tilemaker and HP-UX 10.20
+-- if you select "Exit Session" from the WM root menu, tilemaker and
 all of your applications are killed, but you may not be logged out. Again, this
 might be an artifact from my work environment, or the way I start Window
 Maker.
 
 Owen Stenseth <iplenergy.com> adds:
 
-When using this method it is possible to exit Window Maker cleanly by
-using the dtaction command. I use the following in my Window Maker menu:
+When using this method it is possible to exit tilemaker cleanly by
+using the dtaction command. I use the following in my tilemaker menu:
 
 "Exit Session"      EXEC dtaction ExitSession
 
@@ -557,35 +557,35 @@ asclock running when I log in again.
 
 You can also use the normal "Exit Session" command from the WM root
 menu and place additional commands required to shutdown CDE in
-~/GNUstep/Library/WindowMaker/exitscript
+~/GNUstep/Library/Tilemaker/exitscript
 
 So, if you add "dtaction ExitSession" in that file, the command to shutdown
-CDE will be automatically executed when you exit WindowMaker.
+CDE will be automatically executed when you exit Tilemaker.
 
 
-2.15 When I run wmaker it quits complaining about something
+2.15 When I run tilemaker it quits complaining about something
      __register_frame_info.
 ----------------------------------
-This is due to using gcc >= 2.8.0 or egcs to compile Window Maker or a
+This is due to using gcc >= 2.8.0 or egcs to compile tilemaker or a
 library it uses, then running these precompiled binaries on a system using
 libraries compiled with gcc 2.7.2.x
 
-You will have to compile Window Maker yourself on this system.  Please read
+You will have to compile tilemaker yourself on this system.  Please read
 the INSTALL file for the instructions on how to do so.
 
 
-2.16 When I run wmaker it complains about something like expected
+2.16 When I run tilemaker it complains about something like expected
      libjpeg 61 got 62.
 ----------------------------------
-Upgrade your libjpeg library and/or recompile Window Maker.
+Upgrade your libjpeg library and/or recompile tilemaker.
 
 
 2.17 How do I fix an error such as "libwraster.so.1: cannot open shared
 	 object file" ?
 ----------------------------------
-Like most software using GNU autoconf, Window Maker by default will install
+Like most software using GNU autoconf, tilemaker by default will install
 under the /usr/local prefix.  This has the repercussion on many systems that
-the libraries that are part of Window Maker will be installed in
+the libraries that are part of tilemaker will be installed in
 /usr/local/lib, which is usually not in the default system LD_LIBRARY_PATH.
 This is why the library cannot be found.
 
@@ -616,15 +616,15 @@ Launch an application. If there is a little icon that pops up in the bottom
 corner of the screen, drag it over to the dock icon(s). You should see a
 whitish square indicating when it is close enough to dock, and where it will
 be placed. To make sure this application will be there next time you start up
-WindowMaker, exit WindowMaker with the "exit session" option.
+Tilemaker, exit Tilemaker with the "exit session" option.
 
 
 3.2 What is the difference between the 'Exit' and 'Exit Session' Options?
 ----------------------------------
-'Exit' exits wmaker, but leaves the other apps running, and if wmaker was
+'Exit' exits tilemaker, but leaves the other apps running, and if tilemaker was
 not the last app launched in the .xinitrc the X server is not closed, until
 the last app started by .xinitrc is closed.
-'Exit session' will exit wmaker, but also will close all running apps, thus
+'Exit session' will exit tilemaker, but also will close all running apps, thus
 the X server will be closed, and your session will end.
 
 
@@ -635,11 +635,11 @@ the clip near the dock, you may have problems docking appicons in either.
 Move the clip away first.
 
 
-3.4 Why do none of my Key Bindings (ie: Alt+#) work in Window Maker 0.1x.x
+3.4 Why do none of my Key Bindings (ie: Alt+#) work in tilemaker 0.1x.x
 ----------------------------------
 If you are using XFree86, make sure scroll lock and numlock are off or no
 bindings will work (XFree bug). You can try using the XFree86 Numlock
-Hack by editing the line #undef NUMLOCK_HACK in $WindowMakerdir/src/wconfig.h
+Hack by editing the line #undef NUMLOCK_HACK in $Tilemakerdir/src/wconfig.h
 and changing it to #define NUMLOCK_HACK.
 As of 0.18.0, this hack functions properly.
 
@@ -701,10 +701,10 @@ xterm, rxvt and other programs.
 
 
 
-3.9 When I run wmaker it complains about not being able to load any fonts.
+3.9 When I run tilemaker it complains about not being able to load any fonts.
 ----------------------------------
 Check if the locale settings are correct. If you're not sure what to
-do, unset the LANG environment variable before running wmaker.
+do, unset the LANG environment variable before running tilemaker.
 
 TODO: give complete explanation
 
@@ -716,15 +716,15 @@ TODO: give complete explanation
 
 DOH! If you set the root background with wmsetbg by hand, it will obviously
 find the image, since you have explicitly specified it by hand. But if you
-simply put it in ~/GNUstep/Defaults/WindowMaker in some option like
-WorkspaceBack, it will not find the image because Window Maker can't read
+simply put it in ~/GNUstep/Defaults/Tilemaker in some option like
+WorkspaceBack, it will not find the image because tilemaker can't read
 your mind to figure where you put the image. So, to fix it, you have to
 either place the full path for the image in the texture specification or put
 the path for the directory you put your background images in the PixmapPath
 option. You can also put all your background images in places like
-~/GNUstep/Library/WindowMaker/Backgrounds or
-/usr/local/share/WindowMaker/Backgrounds
-These directories will be listed under the "Search Path" section of WPrefs.
+~/GNUstep/Library/Tilemaker/Backgrounds or
+/usr/local/share/Tilemaker/Backgrounds
+These directories will be listed under the "Search Path" section of tprefs.
 
 
 
@@ -732,17 +732,17 @@ These directories will be listed under the "Search Path" section of WPrefs.
 ----------------------------------
 
 The GNOME toolkit decided to behave in its own way, so it draws its own title bar
-with buttons, and asks Window Maker to not draw anything (title bar, resize bar,
+with buttons, and asks tilemaker to not draw anything (title bar, resize bar,
 close and miniaturise button, ...).
 
-The workaround is, for each application, to ask for Window Maker's window menu
+The workaround is, for each application, to ask for tilemaker's window menu
 (that is likely <Ctrl>+<Escape> if you did not change it), get the Attributes,
 and click on the greyed "Disable titlebar" until it is white (the same can be
 done for other decoration attributes).
 
-If you use a lot of GNOME applications, you may want to ask Window Maker to just
+If you use a lot of GNOME applications, you may want to ask tilemaker to just
 ignore the no-titlebar-and-all for all windows at once, which is done from
-WPrefs by going to the "Expert" panel and checking the "Ignore decoration hints
+tprefs by going to the "Expert" panel and checking the "Ignore decoration hints
 for GTK applications" button.
 
 
@@ -753,13 +753,13 @@ Configuration:
 
 4.1 What are those files inside my ~/GNUstep directory?
 ----------------------------------
-~/GNUstep/WindowMaker/WindowMaker
+~/GNUstep/Tilemaker/Tilemaker
 
      The main config file. This file controls options such as key bindings,
      fonts, pixmaps, and focus modes.
 
 
-~/GNUstep/WindowMaker/WMWindowAttributes
+~/GNUstep/Tilemaker/WMWindowAttributes
 
      The Controls "attributes" for individual applications and appicons.
      Options such as what icon to use are set here. For the most part, this
@@ -775,40 +775,40 @@ Configuration:
 
 ~/GNUstep/Defaults/WMRootMenu
 
-     This file specifies what file to use as the root menu.  In Window Maker
+     This file specifies what file to use as the root menu.  In tilemaker
 	 0.19.0 and higher, you can replace this file with the one called plmenu
-	 in ~/GNUstep/Defaults/WindowMaker, and you can then use WPrefs to edit
+	 in ~/GNUstep/Defaults/Tilemaker, and you can then use tprefs to edit
 	 the menu.
 
 
-~/GNUstep/Library/WindowMaker/menu
+~/GNUstep/Library/Tilemaker/menu
 
      This is the file to edit to change your root menu.
 
-~/GNUstep/Library/WindowMaker/plmenu
+~/GNUstep/Library/Tilemaker/plmenu
 
-	 This is the same menu file, in property list format - WPrefs needs a
-	 menu in this format if you wish to edit it using WPrefs.
+	 This is the same menu file, in property list format - tprefs needs a
+	 menu in this format if you wish to edit it using tprefs.
 
 
 
 
 4.2 How do I enable the normal X sloppy focus mode?
 ----------------------------------
-In the ~/GNUstep/Defaults/WindowMaker, change the following:
+In the ~/GNUstep/Defaults/Tilemaker, change the following:
 
 FocusMode = sloppy;
 
 
 4.3 How do I get my auto-arrange icons to work?
 ----------------------------------
-In ~/GNUstep/Defaults/WindowMaker set AutoArrangeIcons=Yes; and the icons
+In ~/GNUstep/Defaults/Tilemaker set AutoArrangeIcons=Yes; and the icons
 should now auto-arrange.
 
 
 4.4 How do I get my Meta-Tab to cycle through windows correctly?
 ----------------------------------
-Make sure that these settings are true in your ~/GNUstep/Defaults/WindowMaker
+Make sure that these settings are true in your ~/GNUstep/Defaults/Tilemaker
 file:
 
 CirculateRaise = Yes;
@@ -818,7 +818,7 @@ This will not give you MS Windows(tm) style application switching where
 alt-tab is changes context.
 
 Paul Warren <<pdw@ferret.lmh.ox.ac.uk>> has released a patch that will
-give this style of Context Switching to Window Maker.
+give this style of Context Switching to tilemaker.
 
 It is available from http://ferret.lmh.ox.ac.uk/~pdw/patches/
 
@@ -841,7 +841,7 @@ AlwaysUserIcon=Yes;
 4.6 How do I get a Tile background for my appicons (those things in
     the dock)?
 ----------------------------------
-You need to change 1 line to your ~/GNUstep/Defaults/WindowMaker file.
+You need to change 1 line to your ~/GNUstep/Defaults/Tilemaker file.
 
 IconBack = (spixmap, tile.black.xpm, white);
 or
@@ -856,7 +856,7 @@ IconBack takes other options too, search the NEWS file.
 
 
 4.7 How do you dock <insert program here> that doesn't have an
-    appicon in the new version of Window Maker?
+    appicon in the new version of tilemaker?
 ----------------------------------
 There is now an option available to emulate appicons so that Window
 Maker can dock just about anything now.
@@ -869,7 +869,7 @@ Application Icon'' Option then Save, Apply and close the dialog.
 This should allow you do dock the program normally.
 
 Emulate AppIcon does exactly the same thing as dockit, a small app
-distributed with ancient versions of Window Maker before the Attribute
+distributed with ancient versions of tilemaker before the Attribute
 Editor existed (now deprecated for the obvious reason). If Emulate AppIcon
 does not work, dockit will not work either.  Such applications violate the
 ICCCM (Inter-Client Communication Conventions Manual) and are considered
@@ -912,7 +912,7 @@ options:
 -s
               scale image (default)
 -u
-              update Window Maker domain database
+              update tilemaker domain database
 -D <domain>
               update <domain> database
 -c <cpc>
@@ -931,37 +931,37 @@ wmsetbg which will detect if dithering is needed and use it.
 
 -u
    will update the WorkspaceBack in the default database
-   domain file in ~/GNUstep/Defaults/WindowMaker, and let Window
+   domain file in ~/GNUstep/Defaults/Tilemaker, and let Window
    Maker refresh the screen. Please note that this option only
-   works under Window Maker, and will have no effect under
-   other window managers, since it rely on Window Maker to
+   works under tilemaker, and will have no effect under
+   other window managers, since it rely on tilemaker to
    update the image after it reads the updated defaults
    database.
 
 -D
    <domain> is same as above, but will update the domain
-   <domain> instead of the default Window Maker domain.
+   <domain> instead of the default tilemaker domain.
 
 -c
    <cpc> will set the color per channel to use. Only needed for
-   PseudoColor visuals. Window Maker will automatically pass
-   the value read from the Window Maker domain database.
+   PseudoColor visuals. tilemaker will automatically pass
+   the value read from the tilemaker domain database.
 
 
 
-The following line is straight from your WindowMaker-0.15.x
-~/GNUstep/Library/WindowMaker/menu file and should all be on one line.
+The following line is straight from your Tilemaker-0.15.x
+~/GNUstep/Library/Tilemaker/menu file and should all be on one line.
 
 "Images" OPEN_MENU BACKGROUNDS_DIR
-~/GNUstep/Library/WindowMaker/Backgrounds WITH wmsetbg -u -t
+~/GNUstep/Library/Tilemaker/Backgrounds WITH wmsetbg -u -t
 
 This should give you an idea on how to add other entries for different image
 directories. See the help info at the top of the
-~/GNUstep/Library/WindowMaker/menu file for more information.
+~/GNUstep/Library/Tilemaker/menu file for more information.
 
 If you for some reason would like to set your background image with XV, for
 instance to use an image format not yet supported by wmsetbg or to use one
-of XV's special modes, edit the file ~/GNUstep/Library/WindowMaker/autostart
+of XV's special modes, edit the file ~/GNUstep/Library/Tilemaker/autostart
 and insert the line
 
 xv -root -quit -maxpect ~/background.jpg
@@ -975,7 +975,7 @@ you can also try variations of this to get different tiling and other effects
 If you would like xv functionality in your menu, here's a nice little tip from
 Alfredo:
 
-Add the following line to your ~/GNUstep/Library/WindowMaker/menu file. (all on
+Add the following line to your ~/GNUstep/Library/Tilemaker/menu file. (all on
 one line)
 
 "More Backgrounds" OPEN_MENU /home/whoever/backgrounds xv -root -maxpect -quit
@@ -983,12 +983,12 @@ one line)
 
 4.10 Can I put pixmaps in my root menu and title bars?
 ----------------------------------
-With the release of WindowMaker-0.14.1, you can now put pixmaps
+With the release of Tilemaker-0.14.1, you can now put pixmaps
 anywhere you would have either a gradient or a color. This means now that
 
 MenuTextBack=(tpixmap, foo.xpm, acolor);
 
-in ~/GNUstep/Defaults/WindowMaker will put the correct pixmap tiled in your
+in ~/GNUstep/Defaults/Tilemaker will put the correct pixmap tiled in your
 menu.
 
 FTitleBack = (spixmap, foo.xpm, black);
@@ -996,7 +996,7 @@ FTitleBack = (spixmap, foo.xpm, black);
 Would have the effect of stretching a pixmap to fit the title bar of the active
 window.
 You can use png, gif, ppm, tiff, jpeg and xpm images interchangeably in
-Window Maker if you have compiled in support for those formats.
+tilemaker if you have compiled in support for those formats.
 
 
 4.11 How do I get my Minimize Icon to look like the triangle I see in
@@ -1013,14 +1013,14 @@ http://wm.current.nu/themes/images/screenshots/Midnight3.jpg
 ----------------------------------
 Add Superfluous=YES; to your ~/GNUstep/Defaults/Windowmaker file.
 
-This option was added as a run-time option in Window Maker >= 0.16.1.
+This option was added as a run-time option in tilemaker >= 0.16.1.
 
 
 4.13 How do I get the classic NeXT(tm)-like style back?
 ----------------------------------
 Add NewStyle=NO; to your ~/GNUstep/Defaults/Windowmaker file.
 
-This option was added as a run-time option in Window Maker >= 0.16.1
+This option was added as a run-time option in tilemaker >= 0.16.1
 
 
 4.14 How do I get the window menu with only a two button mouse?
@@ -1038,29 +1038,29 @@ and
             WindowListMouseButton = Right;
 
 
-in ~/GNUstep/Defaults/WindowMaker ought to allow the left button to
+in ~/GNUstep/Defaults/Tilemaker ought to allow the left button to
 activate the root menu, and the right button (as MB2) to activate the
 windows menu.
 
 
 4.15 How do I edit my root menu?
 ----------------------------------
-You can now use WPrefs.app
+You can now use tprefs.app
 (see http://wm.current.nu/features/configuration.html for more info)
 if you have the new PropList style menu, or you can manually edit the
 old style menu file
 
-            ~/GNUstep/Library/WindowMaker/menu
+            ~/GNUstep/Library/Tilemaker/menu
 
 (or you can also manually edit the new style menu file)
 
             ~/GNUstep/Defaults/WMRootMenu
 
-and save your changes. Window Maker should detect the change and
+and save your changes. tilemaker should detect the change and
 automatically update. If you are having a problem getting it to reload the
 menu, try
 
-            touch ~/GNUstep/Library/WindowMaker/menu
+            touch ~/GNUstep/Library/Tilemaker/menu
 
             (or 'touch ~/GNUstep/Defaults/WMRootMenu' for the new style menu)
 
@@ -1082,7 +1082,7 @@ This question was officially answered as follows:
     be. Double click is used for a reason, is not just some weird idea
     we got in a morning when we wake up too early.
 
-Regardless of that, there is now an option in WPrefs, under "Expert
+Regardless of that, there is now an option in tprefs, under "Expert
 User Preferences," which allows you to set "Launch applications and
 restore windows with a single click."  (See the files contrib/README
 and contrib/single_click.diff in the source package for details.)
@@ -1098,7 +1098,7 @@ keep-on-top options for the dock and clip.
 4.18 How do I restore the configuration app to the dock?
 ----------------------------------]
 You should start it from a terminal using its full path name, which is
-/usr/local/GNUstep/Applications/WPrefs.app/WPrefs
+/usr/local/GNUstep/Applications/tprefs.app/tprefs
 by default.
 
 
@@ -1121,7 +1121,7 @@ Other Applications:
 
 5.1 How do I assign gimp an appicon?
 ----------------------------------
-Window Maker now can assign Icons from within the window manager, to
+tilemaker now can assign Icons from within the window manager, to
 do so, right click on the title bar of an app or hit F10 while the desired app
 is focused, choose "Attributes...", click on the "4" Button, enter the icon file
 name (make sure this is in your pixmap path, or you can type in the full path
@@ -1129,7 +1129,7 @@ without using ~/ type path names), click "Update", "Apply", "Save" and then
 close the Attributes Editor.
 
 You can also enter the following line in
-~/GNUstep/Library/WindowMaker/WMWindowAttributes:
+~/GNUstep/Library/Tilemaker/WMWindowAttributes:
 
 gimp={Icon="gimp.xpm";};
 
@@ -1152,7 +1152,7 @@ appicon when running and you can easily dock it.
 Its called asclock. It was included with each version of Window
 Maker until version 0.17.5, and was no longer included in
 0.18.0 and above.
-You could find it in ./WindowMaker-0.xx.x/misc/asclock.tgz and it was
+You could find it in ./Tilemaker-0.xx.x/misc/asclock.tgz and it was
 pre-patched to be able to dock. Some other (older) versions you might find
 on the net don't dock.
 
@@ -1188,10 +1188,10 @@ Several Nice applications are available:
      http://www.geocities.com/SiliconValley/Vista/2471/linux.htm#xapps
 
      ascd, WMRack, asmixer, asmodem, and others
-     ftp://ftp.windowmaker.info/pub/wmaker/contrib/srcs/apps/
+     ftp://ftp.windowmaker.info/pub/tilemaker/contrib/srcs/apps/
 
      wmavgload, wmmount, and wmload
-     ftp://ftp.windowmaker.info/pub/wmaker/contrib/srcs/utils/
+     ftp://ftp.windowmaker.info/pub/tilemaker/contrib/srcs/utils/
 
      wmppp-wmifs, wmtime, wmmon and other nifty apps
      http://windowmaker.mezaway.org/
@@ -1213,7 +1213,7 @@ ftp://ftp.coe.uga.edu/users/jae/windowmaker/
 
 For your convenience, I have rxvt-2.4.7.tar.gz at
 http://wm.current.nu/files/rxvt-2.4.7.tar.gz for download. As of
-version 2.4.7, rxvt includes Window Maker support as well as John
+version 2.4.7, rxvt includes tilemaker support as well as John
 Eikenberry's NeXT scrollbar hack.
 
 
@@ -1232,7 +1232,7 @@ for the mail rxvt:
 rxvt -name "mail" -e "pine"
 
 This would result in each rxvt now having the instance and class of irc.Xterm
-and mail.Xterm respectively, so that Window Maker can now set Attributes
+and mail.Xterm respectively, so that tilemaker can now set Attributes
 for them individually.
 
 
@@ -1272,18 +1272,18 @@ Click 'Save' and 'Apply' and you should be able to run your session without
 the shortcuts.
 
 
-5.11 Window Maker breaks scilab
+5.11 tilemaker breaks scilab
 ----------------------------------
 
 If you refer to the problem of the "graphics" window of scilab not showing
-up in Window Maker, this is caused by a bug in scilab. You can see the
+up in tilemaker, this is caused by a bug in scilab. You can see the
 cause of the problem by yourself, by running xprop on the graphic window:
 WM_NORMAL_HINTS(WM_SIZE_HINTS):
                 user specified location: 136679205, 1074468360
                 user specified size: 400 by 300
                 program specified minimum size: 400 by 300
 
-Now, when scilab opens its window, Window Maker nicely does exactly what it
+Now, when scilab opens its window, tilemaker nicely does exactly what it
 is told, that is, map the window at position 136679205, 1074468360 which
 obviously falls outside the screen no matter how big is your monitor ;)
 
@@ -1317,13 +1317,13 @@ color depth (32bpp). That is a Netscape bug. Therefore, bug Netscape.
 Because of the way xsnow is coded, it seems that it can't "see"
 windows with the SaveUnder attribute turned on. So, if snow
 accumulation on windows is vital for you, disable SaveUnders in
-WPrefs, in the advanced options section.
+tprefs, in the advanced options section.
 
 
 5.14 I'm using RedHat 6.0 and Netscape dies without reason.
 ----------------------------------
 
-Er... well, I don't know why you're looking in this Window Maker FAQ
+Er... well, I don't know why you're looking in this tilemaker FAQ
 for a RedHat/Netscape problem, but anyway, the answer is in:
 
 http://www.redhat.com/cgi-bin/support?solution&11-990511-0082&100-926468988&14-0&15-0&25-&3-&30-
@@ -1342,7 +1342,7 @@ but if you use plain Xlib you must set them by hand.
 
 Also you must make a call to XSetCommand(dpy, leader, argv, argc);
 
-Take a look at Window Maker-0.1x.x/test/test.c that is an example for
+Take a look at tilemaker-0.1x.x/test/test.c that is an example for
 writing such an app (which also have an app menu).
 
 
@@ -1371,7 +1371,7 @@ be added for each 'toplevel .child' call.
 ----------------------------------
 WINGs Is Not GNUstep. ;)
 
-It is the Widget Library written for the widgets in Window Maker.
+It is the Widget Library written for the widgets in tilemaker.
 
 It is currently under heavy development but several people have started
 writing applications in it. Its goal is to emulate the NeXT(tm)-style widgets.
@@ -1396,7 +1396,7 @@ _BODY_ of the message to: <wings-request@postilion.org>.
 Miscellaneous Questions:
 -=-=-=-=-=-=-=-=-=-=-=-=-
 
-7.1 Is there a pager for Window Maker?
+7.1 Is there a pager for tilemaker?
 ----------------------------------
 Not at the moment because there is not a pressing need for a pager. The
 concept of multiple desktops does exist and there are currently 3 ways to
@@ -1411,21 +1411,21 @@ either drag it to an edge of the desktop onto the next workspace or you can
 right click on the title bar, choose "Move to..." and choose the appropriate
 workspace.
 
-BUT, Window Maker does support KDE and GNOME protocols, including the
-workspace management stuff, so you can use Window Maker in these
+BUT, tilemaker does support KDE and GNOME protocols, including the
+workspace management stuff, so you can use tilemaker in these
 environments and use their pagers.
 
 
 
 7.2 Can I have folders like in AfterStep?
 ----------------------------------
-No. Window Maker does however support the collapsible Clip per desktop
+No. tilemaker does however support the collapsible Clip per desktop
 for a similar functionality.
 
 
 7.3 How do I use getstyle and setstyle?
 ----------------------------------
-To capture the current Window Maker style, use the command
+To capture the current tilemaker style, use the command
 
             getstyle > current.style
 
@@ -1475,7 +1475,7 @@ Themes:
 
 8.1 What exactly are themes?
 ----------------------------------
-Themes are a great aspect of Window Maker allowing a user to simply
+Themes are a great aspect of tilemaker allowing a user to simply
 save the entire 'look' of their desktop in an archive to distribute freely among
 friends, fellow users and/or the whole net in general. :)
 
@@ -1486,9 +1486,9 @@ for an in-depth walk-through on making a Theme archive.
 8.2 How do I install a Theme?
 ----------------------------------
 This should be as simple as untarring the Theme.tar.gz into one of two
-places. You can untar it to the global /usr/local/share/WindowMaker/* directory,
+places. You can untar it to the global /usr/local/share/Tilemaker/* directory,
 and have it be accessible to all users, or you can untar it to your own
-~/GNUstep/Library/WindowMaker/ directory for your own personal use.
+~/GNUstep/Library/Tilemaker/ directory for your own personal use.
 
 Use your favorite variation of the following:
 

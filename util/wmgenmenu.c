@@ -58,7 +58,7 @@ int main(int argc, char *argv[])
 	while ((ch = getopt_long(argc, argv, "hv", longopts, NULL)) != -1)
 		switch (ch) {
 		case 'v':
-			printf("%s (Window Maker %s)\n", prog_name, VERSION);
+			printf("%s (tilemaker %s)\n", prog_name, VERSION);
 			return 0;
 			/* NOTREACHED */
 		case 'h':
@@ -93,7 +93,7 @@ int main(int argc, char *argv[])
 	 * top level (RMenu) is only used to hold the others (a single
 	 * PLString, which will be the title of the root menu)
 	 *
-	 * RMenu                Window Maker
+	 * RMenu                tilemaker
 	 *   L1Menu               Applications
 	 *     L2Menu               Terminals
 	 *       L3Menu               XTerm
@@ -106,12 +106,12 @@ int main(int argc, char *argv[])
 	 *     L2Menu               Background
 	 *       L3Menu               Solid
 	 *         L4Menu               Indigo
-	 *   L1Menu               Configure Window Maker
+	 *   L1Menu               Configure tilemaker
 	 *
 	 */
 
 	/* Root */
-	RMenu = WMCreatePLArray(WMCreatePLString("Window Maker"), NULL);
+	RMenu = WMCreatePLArray(WMCreatePLString("tilemaker"), NULL);
 
 	/* Root -> Applications */
 	L1Menu = WMCreatePLArray(WMCreatePLString(_("Applications")), NULL);
@@ -126,7 +126,7 @@ int main(int argc, char *argv[])
 	find_and_write(_("Multimedia"), Multimedia, 0);
 	find_and_write(_("Editors"), Editors, 0);
 	find_and_write(_("Development"), Development, 0);
-	find_and_write("Window Maker", WindowMaker, 0);
+	find_and_write("tilemaker", Tilemaker, 0);
 	find_and_write(_("Office"), Office, 0);
 	find_and_write(_("Astronomy"), Astronomy, 0);
 	find_and_write(_("Sound"), Sound, 0);
@@ -192,7 +192,7 @@ int main(int argc, char *argv[])
 	L4Menu = WMCreatePLArray(									\
 		WMCreatePLString(label),								\
 		WMCreatePLString("EXEC"),								\
-		WMCreatePLString("wdwrite WindowMaker WorkspaceBack '(solid, \"" colorspec "\")'"),	\
+		WMCreatePLString("wdwrite Tilemaker WorkspaceBack '(solid, \"" colorspec "\")'"),	\
 		NULL											\
 	);												\
 	WMAddToPLArray(L3Menu, L4Menu)
@@ -216,7 +216,7 @@ int main(int argc, char *argv[])
 	L4Menu = WMCreatePLArray(									\
 		WMCreatePLString(label),								\
 		WMCreatePLString("EXEC"),								\
-		WMCreatePLString("wdwrite WindowMaker WorkspaceBack '(vgradient, \"" 			\
+		WMCreatePLString("wdwrite Tilemaker WorkspaceBack '(vgradient, \"" 			\
 		    fcolorspec "\", \"" tcolorspec "\")'"),						\
 		NULL											\
 	);												\
@@ -226,7 +226,7 @@ int main(int argc, char *argv[])
 	L4Menu = WMCreatePLArray(
 		WMCreatePLString(_("Sunset")),
 		WMCreatePLString("EXEC"),
-		WMCreatePLString("wdwrite WindowMaker WorkspaceBack "
+		WMCreatePLString("wdwrite Tilemaker WorkspaceBack "
 		    "'(mvgradient, deepskyblue4, black, deepskyblue4, tomato4)'"),
 		NULL
 	);
@@ -330,11 +330,11 @@ int main(int argc, char *argv[])
 	WMAddToPLArray(L1Menu, L2Menu);
 	WMAddToPLArray(RMenu, L1Menu);
 
-	/* Root -> Configure Window Maker */
+	/* Root -> Configure tilemaker */
 	L1Menu = WMCreatePLArray(
-		WMCreatePLString(_("Configure Window Maker")),
+		WMCreatePLString(_("Configure tilemaker")),
 		WMCreatePLString("EXEC"),
-		WMCreatePLString("WPrefs"),
+		WMCreatePLString("tprefs"),
 		NULL
 	);
 	WMAddToPLArray(RMenu, L1Menu);
@@ -347,9 +347,9 @@ int main(int argc, char *argv[])
 	);
 	WMAddToPLArray(RMenu, L1Menu);
 
-	/* Root -> Restart Window Maker */
+	/* Root -> Restart tilemaker */
 	L1Menu = WMCreatePLArray(
-		WMCreatePLString(_("Restart Window Maker")),
+		WMCreatePLString(_("Restart tilemaker")),
 		WMCreatePLString("RESTART"),
 		NULL
 	);
@@ -371,9 +371,9 @@ int main(int argc, char *argv[])
 		wfree(t);
 	}
 
-	/* Root -> Exit Window Maker */
+	/* Root -> Exit tilemaker */
 	L1Menu = WMCreatePLArray(
-		WMCreatePLString(_("Exit Window Maker")),
+		WMCreatePLString(_("Exit tilemaker")),
 		WMCreatePLString("EXIT"),
 		NULL
 	);

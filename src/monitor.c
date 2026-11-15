@@ -1,4 +1,4 @@
-/* monitor.c - monitors the wmaker process
+/* monitor.c - monitors the tilemaker process
  *
  *  Window Maker window manager
  *
@@ -90,21 +90,21 @@ int MonitorLoop(int argc, char **argv)
 	for (;;) {
 		last_start = time(NULL);
 
-		/* Start Window Maker */
+		/* Start tilemaker */
 		pid = fork();
 		if (pid == 0) {
 			execvp(child_argv[0], child_argv);
-			werror(_("Error respawning Window Maker"));
+			werror(_("Error respawning tilemaker"));
 			exit(1);
 		} else if (pid < 0) {
-			werror(_("Error respawning Window Maker"));
+			werror(_("Error respawning tilemaker"));
 			exit(1);
 		}
 
 		do {
 			exited = waitpid(-1, &status, 0);
 			if (exited < 0) {
-				werror(_("Error during monitoring of Window Maker process."));
+				werror(_("Error during monitoring of tilemaker process."));
 				error = True;
 				break;
 			}
@@ -115,7 +115,7 @@ int MonitorLoop(int argc, char **argv)
 
 		child_argv[argc] = "--for-real-";
 
-		/* Check if the wmaker process exited due to a crash */
+		/* Check if the tilemaker process exited due to a crash */
 		if (WIFSIGNALED(status) &&
 		    (WTERMSIG(status) == SIGSEGV ||
 		     WTERMSIG(status) == SIGBUS ||
@@ -129,7 +129,7 @@ int MonitorLoop(int argc, char **argv)
 					return 1;
 				}
 			}
-			wwarning(_("Window Maker exited due to a crash (signal %i) and will be restarted."),
+			wwarning(_("tilemaker exited due to a crash (signal %i) and will be restarted."),
 				 WTERMSIG(status));
 		} else
 			break;

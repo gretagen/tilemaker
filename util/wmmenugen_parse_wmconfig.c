@@ -1,5 +1,5 @@
 /*
- * wmmenugen - Window Maker PropList menu generator
+ * wmmenugen - tilemaker PropList menu generator
  *
  * Wmconfig <http://www.arrishq.net/> parser functions
  *

@@ -2,11 +2,11 @@ AUTOMAKE_OPTIONS =
 
 BUILT_SOURCES = wconfig.h
 
-bin_PROGRAMS = wmaker
+bin_PROGRAMS = tilemaker
 
 EXTRA_DIST =
 
-wmaker_SOURCES = 	\
+tilemaker_SOURCES = 	\
 	GNUstep.h \
 	WindowMaker.h \
 	actions.c \
@@ -112,33 +112,33 @@ wmaker_SOURCES = 	\
 	wsmap.h
 
 if USE_DOCK_XDND
-wmaker_SOURCES += xdnd.c
+tilemaker_SOURCES += xdnd.c
 endif
 if USE_MWM_HINTS
-wmaker_SOURCES += motif.h motif.c
+tilemaker_SOURCES += motif.h motif.c
 endif
 
 if WM_OSDEP_BSD
-wmaker_SOURCES += osdep_bsd.c
+tilemaker_SOURCES += osdep_bsd.c
 endif
 if WM_OSDEP_DARWIN
-wmaker_SOURCES += osdep_darwin.c
+tilemaker_SOURCES += osdep_darwin.c
 endif
 if WM_OSDEP_LINUX
-wmaker_SOURCES += osdep_linux.c
+tilemaker_SOURCES += osdep_linux.c
 endif
 if WM_OSDEP_GENERIC
-wmaker_SOURCES += osdep_stub.c
+tilemaker_SOURCES += osdep_stub.c
 endif
 
 if USE_NESTED_FUNC
-wmaker_SOURCES += misc.c \
+tilemaker_SOURCES += misc.c \
 	xmodifier.c
 else
-nodist_wmaker_SOURCES = misc.hack_nf.c \
+nodist_tilemaker_SOURCES = misc.hack_nf.c \
 	xmodifier.hack_nf.c
 
-CLEANFILES = $(nodist_wmaker_SOURCES)
+CLEANFILES = $(nodist_tilemaker_SOURCES)
 
 misc.hack_nf.c: misc.c $(top_srcdir)/script/nested-func-to-macro.sh
 	$(AM_V_GEN)$(top_srcdir)/script/nested-func-to-macro.sh \
@@ -160,7 +160,7 @@ AM_CPPFLAGS = $(DFLAGS) \
 	@HEADER_SEARCH_PATH@
 
 
-wmaker_LDADD = \
+tilemaker_LDADD = \
 	$(top_builddir)/WINGs/libWINGs.la\
 	$(top_builddir)/WINGs/libWUtil.la\
 	$(top_builddir)/wrlib/libwraster.la\
@@ -185,7 +185,7 @@ check-local: defaults-callbacks-static defaults-callbacks-dynamic
 # Check that the callback functions used to load the configuration match
 # the type of the variable where the value will be stored
 defaults-callbacks-static:
-	$(AM_V_CHKOPTS)$(top_srcdir)/script/check-wmaker-loaddef-callbacks.sh  \
+	$(AM_V_CHKOPTS)$(top_srcdir)/script/check-tilemaker-loaddef-callbacks.sh  \
 		--source "$(srcdir)/defaults.c" --structure "staticOptionList"  \
 		--field-value-ptr 4 --field-callback 5  \
 		--struct-def "wPreferences=$(srcdir)/WindowMaker.h"  \
@@ -193,7 +193,7 @@ defaults-callbacks-static:
 		--callback "getModMask=int"
 
 defaults-callbacks-dynamic:
-	$(AM_V_CHKOPTS)$(top_srcdir)/script/check-wmaker-loaddef-callbacks.sh  \
+	$(AM_V_CHKOPTS)$(top_srcdir)/script/check-tilemaker-loaddef-callbacks.sh  \
 		--source "$(srcdir)/defaults.c" --structure "optionList"  \
 		--field-value-ptr 4 --field-callback 5  \
 		--struct-def "wPreferences=$(srcdir)/WindowMaker.h"  \

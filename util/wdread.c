@@ -1,6 +1,6 @@
 /* wdread.c - read value from defaults database
  *
- *  WindowMaker window manager
+ *  Tilemaker window manager
  *
  *  Copyright (c) 1997-2003 Alfredo K. Kojima
  *  (cowardly remade from wdwrite.c; by judas@hell on Jan 26 2001)
@@ -24,7 +24,7 @@
 #endif
 
 /*
- * WindowMaker defaults DB reader
+ * Tilemaker defaults DB reader
  */
 #include "config.h"
 
@@ -73,7 +73,7 @@ int main(int argc, char **argv)
 	while ((ch = getopt_long(argc, argv, "hv", longopts, NULL)) != -1)
 		switch(ch) {
 			case 'v':
-				printf("%s (Window Maker %s)\n", prog_name, VERSION);
+				printf("%s (tilemaker %s)\n", prog_name, VERSION);
 				return 0;
 				/* NOTREACHED */
 			case 'h':

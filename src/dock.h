@@ -1,4 +1,4 @@
-/* dock.h- built-in Dock module for WindowMaker
+/* dock.h- built-in Dock module for Tilemaker
  *
  *  Window Maker window manager
  *

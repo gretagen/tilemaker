@@ -10,7 +10,7 @@
 echo gathering information for bug tracking...
 
 uname -a > sysinfo.txt
-wmaker --version >> sysinfo.txt
+tilemaker --version >> sysinfo.txt
 echo "=============== xdpyinfo ================" >> sysinfo.txt
 xdpyinfo >> sysinfo.txt
 echo "=============== env ================" >> sysinfo.txt
@@ -28,7 +28,7 @@ cat config.cache Version >> sysinfo.txt 2> /dev/null
 echo "=============== configuration dir ===========" >> sysinfo.txt
 WDIR=$HOME/GNUstep/Defaults
 if [ -d $WDIR ]; then
-	for i in WMGLOBAL WMRootMenu WMState WMWindowAttributes WindowMaker; do
+	for i in WMGLOBAL WMRootMenu WMState WMWindowAttributes Tilemaker; do
 		if [ -f $WDIR/$i ]; then
 			echo "============== $i ========" >> sysinfo.txt
 			cat $WDIR/$i >> sysinfo.txt

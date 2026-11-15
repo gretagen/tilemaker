@@ -765,7 +765,7 @@ void ExecuteExitCommand(WScreen *scr, long quickmode)
 
 		oldSaveSessionFlag = wPreferences.save_session_on_exit;
 		r = wExitDialog(scr, _("Exit"),
-				_("Are you sure you want to quit Window Maker?"), _("Exit"), _("Cancel"), NULL);
+				_("Are you sure you want to quit tilemaker?"), _("Exit"), _("Cancel"), NULL);
 
 		if (r == WAPRDefault) {
 			result = R_EXIT;

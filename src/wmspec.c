@@ -332,7 +332,7 @@ static void setSupportedHints(WScreen *scr)
 			32, PropModeReplace, (unsigned char *)&scr->info_window, 1);
 
 	/* set _NET_WM_NAME on supporting window */
-	snprintf(wm_name, sizeof(wm_name), "WindowMaker %s", VERSION);
+	snprintf(wm_name, sizeof(wm_name), "Tilemaker %s", VERSION);
 	XChangeProperty(dpy, scr->info_window, net_wm_name, utf8_string, 8,
 					PropModeReplace, (unsigned char *)wm_name, strlen(wm_name));
 
@@ -344,8 +344,8 @@ static void setSupportedHints(WScreen *scr)
 	/* set WM_CLASS on supporting window */
 	class_hint = XAllocClassHint();
 	if (class_hint) {
-			class_hint->res_name = "wmaker";
-			class_hint->res_class = "WindowMaker";
+			class_hint->res_name = "tilemaker";
+			class_hint->res_class = "Tilemaker";
 			XSetClassHint(dpy, scr->info_window, class_hint);
 			XFree(class_hint);
 	}
@@ -421,7 +421,7 @@ static RImage *makeRImageFromARGBData(unsigned long *data)
 	return image;
 }
 
-/* Find the best icon to be used by Window Maker for appicon/miniwindows. */
+/* Find the best icon to be used by tilemaker for appicon/miniwindows. */
 static RImage *findBestIcon(unsigned long *data, unsigned long items)
 {
 	int wanted;

@@ -857,7 +857,7 @@ WWindow *wManageWindow(WScreen *scr, Window window)
 	if (wwin->main_window) {
 		XTextProperty text_prop;
 
-		if (XGetTextProperty(dpy, wwin->main_window, &text_prop, w_global.atom.wmaker.menu))
+		if (XGetTextProperty(dpy, wwin->main_window, &text_prop, w_global.atom.tilemaker.menu))
 			wwin->client_flags.shared_appicon = 0;
 	}
 
@@ -1366,12 +1366,12 @@ WWindow *wManageWindow(WScreen *scr, Window window)
 		     * have trouble with this because:
 		     *
 		     * 1. window is created and mapped by the client
-		     * 2. window is mapped by wmaker in small size
+		     * 2. window is mapped by tilemaker in small size
 		     * 3. window is animated to grow to normal size
 		     * 4. this function returns to normal event loop
 		     * 5. eventually, the EnterNotify event that would trigger
 		     * the window focusing (if the mouse is over that window)
-		     * will be processed by wmaker.
+		     * will be processed by tilemaker.
 		     * But since this event will be rather delayed
 		     * (step 3 has a large delay) the time when the event occurred
 		     * and when it is processed, the client that owns that window
@@ -2558,16 +2558,16 @@ void wWindowSaveState(WWindow *wwin)
 			data[9] |= 1 << i;
 	}
 
-	XChangeProperty(dpy, wwin->client_win, w_global.atom.wmaker.state,
-			w_global.atom.wmaker.state, 32, PropModeReplace, (unsigned char *)data, 10);
+	XChangeProperty(dpy, wwin->client_win, w_global.atom.tilemaker.state,
+			w_global.atom.tilemaker.state, 32, PropModeReplace, (unsigned char *)data, 10);
 
 	if (wwin->mark_key_label != NULL)
-		XChangeProperty(dpy, wwin->client_win, w_global.atom.wmaker.mark_key,
+		XChangeProperty(dpy, wwin->client_win, w_global.atom.tilemaker.mark_key,
 					XA_STRING, 8, PropModeReplace,
 					(unsigned char *)wwin->mark_key_label,
 					strlen(wwin->mark_key_label));
 	else
-		XDeleteProperty(dpy, wwin->client_win, w_global.atom.wmaker.mark_key);
+		XDeleteProperty(dpy, wwin->client_win, w_global.atom.tilemaker.mark_key);
 }
 
 static int getSavedState(Window window, WSavedState ** state)
@@ -2579,13 +2579,13 @@ static int getSavedState(Window window, WSavedState ** state)
 	long *data;
 	unsigned char *mk_data = NULL;
 
-	if (XGetWindowProperty(dpy, window, w_global.atom.wmaker.state, 0, 10,
-			       True, w_global.atom.wmaker.state,
+	if (XGetWindowProperty(dpy, window, w_global.atom.tilemaker.state, 0, 10,
+			       True, w_global.atom.tilemaker.state,
 			       &type_ret, &fmt_ret, &nitems_ret, &bytes_after_ret,
 			       (unsigned char **)&data) != Success || !data || nitems_ret < 10)
 		return 0;
 
-	if (type_ret != w_global.atom.wmaker.state) {
+	if (type_ret != w_global.atom.tilemaker.state) {
 		XFree(data);
 		return 0;
 	}
@@ -2606,7 +2606,7 @@ static int getSavedState(Window window, WSavedState ** state)
 	XFree(data);
 
 	(*state)->mark_key = NULL;
-	if (XGetWindowProperty(dpy, window, w_global.atom.wmaker.mark_key, 0, 256,
+	if (XGetWindowProperty(dpy, window, w_global.atom.tilemaker.mark_key, 0, 256,
 							True, XA_STRING, &type_ret, &fmt_ret, &nitems_ret, &bytes_after_ret,
 							&mk_data) == Success && mk_data && nitems_ret > 0 && type_ret == XA_STRING)
 		(*state)->mark_key = wstrdup((char *)mk_data);

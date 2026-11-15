@@ -1,5 +1,5 @@
 /*
- * Command-line utilities for WindowMaker
+ * Command-line utilities for Tilemaker
  *
  * Copyright (c) 1997-2003 Alfredo K. Kojima
  * Copyright (c) 2004 Dan Pascu

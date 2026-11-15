@@ -114,7 +114,7 @@ static const struct {
 
 }, advanced_option[] = {
 	{ "NoKeyBindings", { .no_bind_keys = 1 }, N_("Do not bind keyboard shortcuts"),
-	  N_("Do not bind keyboard shortcuts from Window Maker\n"
+	  N_("Do not bind keyboard shortcuts from tilemaker\n"
 	     "when this window is focused. This will allow the\n"
 	     "window to receive all key combinations regardless\n"
 	     "of your shortcut configuration.") },
@@ -145,16 +145,16 @@ static const struct {
 	{ "DontSaveSession", { .dont_save_session = 1 }, N_("Ignore 'Save Session'"),
 	  N_("Do not save the associated application in the\n"
 	     "session's state, so that it won't be restarted\n"
-	     "together with other applications when Window Maker\n"
+	     "together with other applications when tilemaker\n"
 	     "starts.") },
 
 	{ "EmulateAppIcon", { .emulate_appicon = 1 }, N_("Emulate application icon"),
 	  N_("Make this window act as an application that provides\n"
-	     "enough information to Window Maker for a dockable\n"
+	     "enough information to tilemaker for a dockable\n"
 	     "application icon to be created.") },
 
 	{ "FocusAcrossWorkspace", { .focus_across_wksp = 1 }, N_("Focus across workspaces"),
-	  N_("Allow Window Maker to switch workspace to satisfy\n"
+	  N_("Allow tilemaker to switch workspace to satisfy\n"
 	     "a focus request (annoying).") },
 
 	{ "NoMiniaturizable", { .no_miniaturizable = 1 }, N_("Do not let it be minimized"),

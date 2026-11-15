@@ -268,7 +268,7 @@ typedef struct W_Screen {
     unsigned ignoreNextDoubleClick:1;
 
     /*
-     * New stuff in Window Maker 0.95.7
+     * New stuff in tilemaker 0.95.7
      * Added at the end of the structure to avoid breaking binary compatibility
      * with previous versions of the toolkit
      */

@@ -1,6 +1,6 @@
 dnl ============================================================================
 dnl
-dnl Window Maker autoconf input
+dnl tilemaker autoconf input
 dnl
 AC_COPYRIGHT([Copyright (c) 2001-2023 The Window Maker Team])
 dnl
@@ -34,7 +34,7 @@ AC_PREREQ([2.69])
 
 dnl Configuration for Autoconf and Automake
 dnl =======================================
-AC_INIT([WindowMaker],[0.96.0],[wmaker-dev@googlegroups.com],[WindowMaker],[http://www.windowmaker.org/])
+AC_INIT([Tilemaker],[0.96.0],[wmaker-dev@googlegroups.com],[Tilemaker],[http://www.windowmaker.org/])
 AC_CONFIG_MACRO_DIR([m4])
 AC_CONFIG_HEADERS([config.h])
 
@@ -453,7 +453,7 @@ AS_IF([test "x$WM_OSDEP" = "xbsd"],
 
 dnl Check for inotify
 dnl =================
-dnl It is used by WindowMaker to reload automatically the configuration when the
+dnl It is used by Tilemaker to reload automatically the configuration when the
 dnl user changed it using WPref or wdwrite
 AC_CHECK_HEADERS([sys/inotify.h],
     [AC_DEFINE([HAVE_INOTIFY], [1], [Check for inotify])])
@@ -918,7 +918,7 @@ AS_IF([test "x$with_pixmapdir" != "x"],
 AC_SUBST([pixmapdir])dnl
 
 
-dnl Support for GNUSTEP_LOCAL_ROOT, for WPrefs.app
+dnl Support for GNUSTEP_LOCAL_ROOT, for tprefs.app
 dnl ==============================================
 m4_divert_push([INIT_PREPARE])dnl
 AC_ARG_WITH([gnustepdir],
@@ -934,22 +934,22 @@ m4_divert_pop([INIT_PREPARE])dnl
 
 AS_IF([test "x$with_gnustepdir" = "x"],
     [dnl No path specified, use default
-     wprefs_base_dir=${prefix}
-     wprefs_datadir="${datadir}/WPrefs"
-     wprefs_bindir="${bindir}"],
+     tprefs_base_dir=${prefix}
+     tprefs_datadir="${datadir}/tprefs"
+     tprefs_bindir="${bindir}"],
     [dnl User specified base path
-     wprefs_base_dir="$with_gnustepdir/Applications"
-     wprefs_datadir="$wprefs_base_dir/WPrefs.app"
-     wprefs_bindir="$wprefs_base_dir/WPrefs.app"])
-AC_SUBST([wprefs_datadir])dnl
-AC_SUBST([wprefs_bindir])dnl
+     tprefs_base_dir="$with_gnustepdir/Applications"
+     tprefs_datadir="$tprefs_base_dir/tprefs.app"
+     tprefs_bindir="$tprefs_base_dir/tprefs.app"])
+AC_SUBST([tprefs_datadir])dnl
+AC_SUBST([tprefs_bindir])dnl
 
 
 dnl Support for PKGCONFDIR option
 dnl =============================
 m4_divert_push([INIT_PREPARE])dnl
 AC_ARG_WITH([pkgconfdir],
-    [AS_HELP_STRING([--with-pkgconfdir=PATH], [specify where global defaults are located [SYSCONFDIR/WindowMaker]])],
+    [AS_HELP_STRING([--with-pkgconfdir=PATH], [specify where global defaults are located [SYSCONFDIR/Tilemaker]])],
     [AS_CASE([$withval],
         [yes|no], [AC_MSG_ERROR([bad value '$withval' for --with-pkgconfdir, expected a path]) ],
         [/*],  [], dnl Absolute path, ok
@@ -988,7 +988,22 @@ AS_IF([test "x$enable_usermenu" = "xyes"],
 
 dnl Support for removing non-public symbols from a library
 dnl ======================================================
-gl_LD_VERSION_SCRIPT
+dnl Upstream called gnulib's gl_LD_VERSION_SCRIPT macro here, but the macro
+dnl definition was never part of this tree (the shipped wrlib/Makefile.in hid
+dnl the problem). Perform the linker check here so automake can regenerate
+dnl wrlib/Makefile.in reliably.
+AC_CACHE_CHECK([whether the linker accepts --version-script],
+    [wm_cv_ld_version_script],
+    [printf 'global: *;\n' > conftest.ver
+     wm_save_LDFLAGS="$LDFLAGS"
+     LDFLAGS="$LDFLAGS -Wl,--version-script=conftest.ver"
+     AC_LINK_IFELSE([AC_LANG_PROGRAM([], [])],
+                    [wm_cv_ld_version_script=yes],
+                    [wm_cv_ld_version_script=no])
+     LDFLAGS="$wm_save_LDFLAGS"
+     rm -f conftest.ver])
+AM_CONDITIONAL([HAVE_LD_VERSION_SCRIPT],
+    [test "x$wm_cv_ld_version_script" = xyes])
 
 
 dnl Add the post-poned compilation options
@@ -1014,18 +1029,18 @@ AC_CONFIG_FILES(
     WINGs/Documentation/Makefile WINGs/Resources/Makefile WINGs/Extras/Makefile
     WINGs/Examples/Makefile WINGs/Tests/Makefile
 
-    dnl Window Maker's core
+    dnl tilemaker's core
     src/Makefile src/wconfig.h po/Makefile
     doc/Makefile doc/build/Makefile
     doc/sk/Makefile doc/cs/Makefile doc/ru/Makefile
-    WindowMaker/Makefile WindowMaker/Backgrounds/Makefile
-    WindowMaker/Defaults/Makefile WindowMaker/IconSets/Makefile
-    WindowMaker/Icons/Makefile WindowMaker/Pixmaps/Makefile
-    WindowMaker/Styles/Makefile WindowMaker/Themes/Makefile
+    Tilemaker/Makefile Tilemaker/Backgrounds/Makefile
+    Tilemaker/Defaults/Makefile Tilemaker/IconSets/Makefile
+    Tilemaker/Icons/Makefile Tilemaker/Pixmaps/Makefile
+    Tilemaker/Styles/Makefile Tilemaker/Themes/Makefile
 
     dnl Preference GUI
-    WPrefs.app/Makefile WPrefs.app/po/Makefile
-    WPrefs.app/tiff/Makefile WPrefs.app/xpm/Makefile
+    tprefs.app/Makefile tprefs.app/po/Makefile
+    tprefs.app/tiff/Makefile tprefs.app/xpm/Makefile
 
     dnl Command-line utilities
     util/Makefile util/po/Makefile
@@ -1041,12 +1056,12 @@ AC_OUTPUT
 dnl Provide a summary of the config
 dnl ===============================
 echo
-echo "Window Maker was configured as follows:"
+echo "tilemaker was configured as follows:"
 echo
 echo "Installation path prefix            : $prefix"
 echo "Installation path for binaries      : $_bindir"
 echo "Installation path for libraries     : $_libdir"
-echo "Installation path for WPrefs.app    : $wprefs_base_dir" | sed -e 's|\${prefix}|'"$prefix|"
+echo "Installation path for tprefs.app    : $tprefs_base_dir" | sed -e 's|\${prefix}|'"$prefix|"
 echo "Supported core features:            :$supported_core"
 echo "Supported X extensions:             :$supported_xext"
 echo "Supported graphic format libraries  :$supported_gfx"

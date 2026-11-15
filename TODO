@@ -7,17 +7,17 @@ Do ASAP:
 - fix RemakeStackList() to account for transient windows
 - blink border of clients with UrgencyHint set between red and black
 - finish session stuff
-- remove colors_per_channel stuff from wmaker after?
-+ finish the ability to browse for files/dirs in the WPrefs menu editor
+- remove colors_per_channel stuff from tilemaker after?
++ finish the ability to browse for files/dirs in the tprefs menu editor
 - check whether window states are being saved/restored properly via netwm
   on restart/crash-restart (grep for XXX/TODO)
 
 Need to do:
 ===========
-- figure out a better gnustep path for wprefs.app installation
+- figure out a better gnustep path for tprefs.app installation
 - impelment a generic pixmap type, which receives attributes
   (scaled/maxscaled/centered/tiled, smoothed, size/position, ...)
-- allow user to select/restore default root menu from wprefs
+- allow user to select/restore default root menu from tprefs
 - support for X11R6.4 extension for getting extra visual info in wrlib's
   automatic best context guessing
 - docklet to control AccessX (keyboard accessibility) functions
@@ -26,7 +26,7 @@ Need to do:
   functionality provided by the image libraries to load a minimal
   amount of data.
 - rewrite defaults/wdefaults stuff to use WINGs UD stuff. Search list:
-  ~/G/D/WindowMaker /u/l/s/W/D/WindowMaker built-in-defaults
+  ~/G/D/Tilemaker /u/l/s/W/D/Tilemaker built-in-defaults
 - remake internal string processing to use wchar? unicode?
 - add new file for stuff like default commands and dnd commands for
   docked apps, balloons for the dock etc

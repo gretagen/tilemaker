@@ -224,7 +224,7 @@ void Restart(char *manager, Bool abortOnFailure)
 	}
 	if (!prog) {
 		execvp(Arguments[0], Arguments);
-		wfatal(_("failed to restart Window Maker."));
+		wfatal(_("failed to restart tilemaker."));
 	} else {
 		execvp(prog, argv);
 		werror(_("could not exec %s"), prog);
@@ -439,7 +439,7 @@ noreturn void wAbort(Bool dumpCore)
 static void print_help(void)
 {
 	printf(_("Usage: %s [options]\n"), ProgName);
-	puts(_("The Window Maker window manager for the X window system"));
+	puts(_("The tilemaker window manager for the X window system"));
 	puts("");
 	puts(_(" -display host:dpy	display to use"));
 #ifdef USE_ICCCM_WMREPLACE
@@ -467,14 +467,14 @@ static void check_defaults(void)
 {
 	char *path;
 
-	path = wdefaultspathfordomain("WindowMaker");
+	path = wdefaultspathfordomain("Tilemaker");
 
 	if (access(path, R_OK) != 0) {
 		wwarning(_("could not find user GNUstep directory (%s)."), path);
 
-		if (system("wmaker.inst --batch") != 0) {
+		if (system("tilemaker.inst --batch") != 0) {
 			wwarning(_("There was an error while creating GNUstep directory, please "
-				   "make sure you have installed Window Maker correctly and run wmaker.inst"));
+				   "make sure you have installed tilemaker correctly and run tilemaker.inst"));
 		} else {
 			wwarning(_("%s directory created with default configuration."), path);
 		}
@@ -566,13 +566,13 @@ int main(int argc, char **argv)
 	w_global.ignore_workspace_change = False;
 	w_global.shortcut.modifiers_mask = 0xff;
 
-	/* setup common stuff for the monitor and wmaker itself */
-	WMInitializeApplication("WindowMaker", &argc, argv);
+	/* setup common stuff for the monitor and tilemaker itself */
+	WMInitializeApplication("Tilemaker", &argc, argv);
 
 	memset(&wPreferences, 0, sizeof(wPreferences));
 
 	wPreferences.fallbackWMs = WMCreateArray(8);
-	alt = getenv("WINDOWMAKER_ALT_WM");
+	alt = getenv("TILEMAKER_ALT_WM");
 	if (alt != NULL)
 		WMAddToArray(wPreferences.fallbackWMs, wstrdup(alt));
 
@@ -621,7 +621,7 @@ static int real_main(int argc, char **argv)
 	setlocale(LC_ALL, "");
 	wsetabort(wAbort);
 
-	/* for telling WPrefs what's the name of the wmaker binary being ran */
+	/* for telling tprefs what's the name of the tilemaker binary being ran */
 	setenv("WMAKER_BIN_NAME", argv[0], 1);
 
 	ArgCount = argc;
@@ -629,7 +629,7 @@ static int real_main(int argc, char **argv)
 	for (i = 0; i < argc; i++) {
 		Arguments[i] = argv[i];
 	}
-	/* add the extra option to signal that we're just restarting wmaker */
+	/* add the extra option to signal that we're just restarting tilemaker */
 	Arguments[argc - 1] = "--for-real=";
 	Arguments[argc] = NULL;
 
@@ -666,7 +666,7 @@ static int real_main(int argc, char **argv)
 				wPreferences.flags.replace = 1;
 #endif
 			} else if (strcmp(argv[i], "-version") == 0 || strcmp(argv[i], "--version") == 0) {
-				printf("Window Maker %s\n", VERSION);
+				printf("tilemaker %s\n", VERSION);
 				exit(0);
 			} else if (strcmp(argv[i], "--global_defaults_path") == 0) {
 				printf("%s\n", PKGCONFDIR);
@@ -701,7 +701,7 @@ static int real_main(int argc, char **argv)
 #ifndef HAVE_INOTIFY
 				wPreferences.flags.noupdates = 1;
 #else
-				wmessage(_("your version of Window Maker was compiled with INotify support, so \"--no-polling\" has no effect"));
+				wmessage(_("your version of tilemaker was compiled with INotify support, so \"--no-polling\" has no effect"));
 #endif
 			} else if (strcmp(argv[i], "--help") == 0) {
 				print_help();
@@ -734,21 +734,21 @@ static int real_main(int argc, char **argv)
 		w_global.locale = NULL;
 #ifdef I18N
 	if (getenv("NLSPATH")) {
-		bindtextdomain("WindowMaker", getenv("NLSPATH"));
+		bindtextdomain("Tilemaker", getenv("NLSPATH"));
 #if defined(MENU_TEXTDOMAIN)
 		bindtextdomain(MENU_TEXTDOMAIN, getenv("NLSPATH"));
 #endif
 	} else {
-		bindtextdomain("WindowMaker", LOCALEDIR);
+		bindtextdomain("Tilemaker", LOCALEDIR);
 #if defined(MENU_TEXTDOMAIN)
 		bindtextdomain(MENU_TEXTDOMAIN, LOCALEDIR);
 #endif
 	}
-	bind_textdomain_codeset("WindowMaker", "UTF-8");
+	bind_textdomain_codeset("Tilemaker", "UTF-8");
 #if defined(MENU_TEXTDOMAIN)
 	bind_textdomain_codeset(MENU_TEXTDOMAIN, "UTF-8");
 #endif
-	textdomain("WindowMaker");
+	textdomain("Tilemaker");
 
 	if (!XSupportsLocale()) {
 		wwarning(_("X server does not support locale"));

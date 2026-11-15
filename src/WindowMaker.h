@@ -274,7 +274,7 @@ typedef enum {
 }
 
 
-/* Flags for the Window Maker state when restarting/crash situations */
+/* Flags for the tilemaker state when restarting/crash situations */
 #define WFLAGS_NONE       (0)
 #define WFLAGS_CRASHED    (1<<0)
 
@@ -537,7 +537,7 @@ extern struct wmaker_global_variables {
 	/* Global Domains, for storing dictionaries */
 	struct {
 		/* Note: you must #include <defaults.h> if you want to use them */
-		struct WDDomain *wmaker;
+		struct WDDomain *tilemaker;
 		struct WDDomain *window_attr;
 		struct WDDomain *root_menu;
 	} domain;
@@ -596,7 +596,7 @@ extern struct wmaker_global_variables {
 			Atom gtk_object_path;
 		} desktop;
 
-		/* WindowMaker specific */
+		/* Tilemaker specific */
 		struct {
 			Atom menu;
 			Atom wm_protocols;
@@ -609,7 +609,7 @@ extern struct wmaker_global_variables {
 			Atom icon_size;
 			Atom icon_tile;
 			Atom mark_key;
-		} wmaker;
+		} tilemaker;
 
 	} atom;
 

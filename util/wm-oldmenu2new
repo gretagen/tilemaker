@@ -1,6 +1,6 @@
 #!/bin/sh
 #
-# wm-oldmenu2new: script to convert from old-style WindowMaker
+# wm-oldmenu2new: script to convert from old-style Tilemaker
 # menu file to the new PropertyList style of the WMRootMenu.
 #
 # Note: ex in all the Linux systems I've used is badly
@@ -15,7 +15,7 @@
 # Copyright waived; no warranty provided.
 #
 
-GLW=GNUstep/Library/WindowMaker
+GLW=GNUstep/Library/Tilemaker
 GD=GNUstep/Defaults
 WLW=$HOME/$GLW
 WD=$HOME/$GD

@@ -1,7 +1,7 @@
 .\" Hey, Emacs!  This is an -*- nroff -*- source file.
 .TH setstyle 1 "January 1999"
 .SH "НАИМЕНОВАНИЕ"
-setstyle \- устанавливает опции связанные со стилем Window Maker или загружает
+setstyle \- устанавливает опции связанные со стилем tilemaker или загружает
 тему оформления.
 .SH "СИНТАКСИС"
 .B setstyle
@@ -11,8 +11,8 @@ setstyle \- устанавливает опции связанные со сти
 .B setstyle
 читает
 .I файл
-и записывает его содержимое в домен WindowMaker, эффективно устанавливая
-тему оформления Window Maker. Если указанный путь является директорией, то
+и записывает его содержимое в домен Tilemaker, эффективно устанавливая
+тему оформления tilemaker. Если указанный путь является директорией, то
 он будет обработан как тема оформления и загружен соответственно.
 Если установлен флаг \fB\-\-no\-fonts\fP, то настройки, связанные со шрифтами
 (\fIIconTitleFont\fP, \fIClipTitleFont\fP,
@@ -46,13 +46,13 @@ setstyle \- устанавливает опции связанные со сти
 переменной, чтобы определить настоящее расположение данных. Если переменная не
 установлена, то её значение: "~/GNUstep".
 .SH "ФАЙЛЫ"
-.IP WMAKER_USER_ROOT/Defaults/WindowMaker
+.IP WMAKER_USER_ROOT/Defaults/Tilemaker
 Это файл с которым идёт взаимодействие.
 .SH "СМОТРИ ТАКЖЕ"
 .BR getstyle (1),
-.BR wmaker (1)
+.BR tilemaker (1)
 .SH "АВТОРЫ"
-Window Maker написан Alfredo K. Kojima <kojima@windowmaker.info>,
+tilemaker написан Alfredo K. Kojima <kojima@windowmaker.info>,
 Dan Pascu <dan@windowmaker.org> и дополнен вкладом многих людей по всему
 интернету.
 .PP

@@ -1,6 +1,6 @@
-/* seticons.c - sets icon configuration in WindowMaker
+/* seticons.c - sets icon configuration in Tilemaker
  *
- *  WindowMaker window manager
+ *  Tilemaker window manager
  *
  *  Copyright (c) 1997-2003 Alfredo K. Kojima
  *
@@ -43,7 +43,7 @@ static noreturn void print_help(int print_usage, int exitval)
 {
 	printf("Usage: %s [-h] [-v] file\n", prog_name);
 	if (print_usage) {
-		puts("Reads icon configuration from FILE and updates Window Maker.");
+		puts("Reads icon configuration from FILE and updates tilemaker.");
 		puts("");
 		puts("  -h, --help     display this help and exit");
 		puts("  -v, --version  output version information and exit");
@@ -68,7 +68,7 @@ int main(int argc, char **argv)
 	while ((ch = getopt_long(argc, argv, "hv", longopts, NULL)) != -1)
 		switch(ch) {
 			case 'v':
-				printf("%s (Window Maker %s)\n", prog_name, VERSION);
+				printf("%s (tilemaker %s)\n", prog_name, VERSION);
 				return 0;
 				/* NOTREACHED */
 			case 'h':
@@ -91,7 +91,7 @@ int main(int argc, char **argv)
 
 	all_windows = WMReadPropListFromFile(path);
 	if (!all_windows) {
-		printf("%s: could not load WindowMaker configuration file \"%s\".\n", prog_name, path);
+		printf("%s: could not load Tilemaker configuration file \"%s\".\n", prog_name, path);
 		return 1;
 	}
 

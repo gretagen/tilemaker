@@ -135,7 +135,7 @@ static Shortcut *shortcutList = NULL;
  *		  workspace the user is on. All will be restored on every
  *		  start of windowmaker until another SAVE_SESSION or
  *		  CLEAR_SESSION is used. If SaveSessionOnExit = Yes; in
- *		  WindowMaker domain file, then saving is automatically
+ *		  Tilemaker domain file, then saving is automatically
  *		  done on every windowmaker exit, overwriting any
  *		  SAVE_SESSION or CLEAR_SESSION (see below). Also save
  *		  dock state now.
@@ -1219,10 +1219,10 @@ static void menu_parser_register_macros(WMenuParser parser)
 	Visual *visual;
 	char buf[32];
 
-	// Used to return CPP verion, now returns wmaker's version
+	// Used to return CPP verion, now returns tilemaker's version
 	WMenuParserRegisterSimpleMacro(parser, "__VERSION__", VERSION);
 
-	// All macros below were historically defined by WindowMaker
+	// All macros below were historically defined by Tilemaker
 	visual = DefaultVisual(dpy, DefaultScreen(dpy));
 	snprintf(buf, sizeof(buf), "%d", visual->class);
 	WMenuParserRegisterSimpleMacro(parser, "VISUAL", buf);

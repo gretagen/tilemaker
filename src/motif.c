@@ -70,7 +70,7 @@ static void setupMWMHints(WWindow *wwin, MWMHints *mwm_hints)
 {
 	/*
 	 * We will ignore all decoration hints that have an equivalent as
-	 * functions, because wmaker does not distinguish decoration hints
+	 * functions, because tilemaker does not distinguish decoration hints
 	 */
 
 	if (mwm_hints->flags & MWM_HINTS_DECORATIONS) {
@@ -106,7 +106,7 @@ static void setupMWMHints(WWindow *wwin, MWMHints *mwm_hints)
 
 		if (mwm_hints->decorations & MWM_DECOR_MENU) {
 			/*
-			 * WindowMaker does not include a button to display the menu
+			 * Tilemaker does not include a button to display the menu
 			 * for windows, this is done using right mouse button on the
 			 * title bar. As a consequence, we ignore this flag because we
 			 * have nothing to hide.
@@ -120,7 +120,7 @@ static void setupMWMHints(WWindow *wwin, MWMHints *mwm_hints)
 
 		if (mwm_hints->decorations & MWM_DECOR_MAXIMIZE) {
 			/*
-			 * WindowMaker does not display a button to maximize windows,
+			 * Tilemaker does not display a button to maximize windows,
 			 * so we don't need to hide anything more for that flag
 			 */
 		}
@@ -141,7 +141,7 @@ static void setupMWMHints(WWindow *wwin, MWMHints *mwm_hints)
 
 		if (mwm_hints->functions & MWM_FUNC_MOVE) {
 			/*
-			 * WindowMaker does not allow a window to not be moved, and this
+			 * Tilemaker does not allow a window to not be moved, and this
 			 * is a good thing, so we explicitly ignore this flag.
 			 */
 		}

@@ -46,7 +46,7 @@ static const unsigned long eventMasks[] = {
 	0,			/* Mapping Notify */
 };
 
-/* hook for other toolkits or wmaker process their events */
+/* hook for other toolkits or tilemaker process their events */
 static WMEventHook *extraEventHandler = NULL;
 
 /*

@@ -524,7 +524,7 @@ found_end_define_fname:
 	}
 	fh = fopen(fullfilename, "rb");
 
-	/* Not found? Search in wmaker's known places */
+	/* Not found? Search in tilemaker's known places */
 	if (fh == NULL) {
 		if (req_filename[0] != '/') {
 			const char *src;

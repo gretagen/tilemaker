@@ -39,17 +39,17 @@ ACLOCAL_AMFLAGS = -I m4
 AM_DISTCHECK_CONFIGURE_FLAGS = --enable-silent-rules LINGUAS='*'
 
 
-SUBDIRS = wrlib WINGs src util po WindowMaker wmlib WPrefs.app doc
+SUBDIRS = wrlib WINGs src util po Tilemaker wmlib tprefs.app doc
 DIST_SUBDIRS = $(SUBDIRS) test
 
 EXTRA_DIST = TODO BUGS BUGFORM FAQ INSTALL \
-	INSTALL-WMAKER README.i18n README.definable-cursor \
+	INSTALL-TILEMAKER README.i18n README.definable-cursor \
 	The-perfect-Window-Maker-patch.txt \
 	README COPYING.WTFPL autogen.sh \
 	email-clients.txt checkpatch.pl update-changelog.pl \
 	script/check-cmdline-options-doc.sh \
 	script/check-translation-sources.sh \
-	script/check-wmaker-loaddef-callbacks.sh \
+	script/check-tilemaker-loaddef-callbacks.sh \
 	script/generate-html-from-man.sh \
 	script/generate-mapfile-from-header.sh \
 	script/generate-po-from-template.sh \
@@ -95,7 +95,7 @@ if HAVE_XGETTEXT
 	  ($(am__cd) $$subdir && $(MAKE) $(AM_MAKEFLAGS) update-lang || exit $$?); \
 	done
 
-SUBDIRS_PO = wrlib/po WINGs/po po util/po WPrefs.app/po
+SUBDIRS_PO = wrlib/po WINGs/po po util/po tprefs.app/po
 else
 	@echo "Error: the program 'xgettext' was not found by configure, it is mandatory for this operation" >&2 ; exit 1
 endif
@@ -133,7 +133,7 @@ check-local: configure-documentation
 
 configure-documentation:
 	$(AM_V_CHKOPTS)$(top_srcdir)/script/check-cmdline-options-doc.sh \
-		--program "$(top_srcdir)/configure" --text-doc "$(top_srcdir)/INSTALL-WMAKER" \
+		--program "$(top_srcdir)/configure" --text-doc "$(top_srcdir)/INSTALL-TILEMAKER" \
 		--ignore-prg 'with-PACKAGE,without-PACKAGE # only template names from Autoconf' \
 		--ignore-prg 'program-prefix,program-suffix,program-transform-name # in INSTALL' \
 		--ignore-prg 'version,quiet,srcdir,build,host,cache-file,no-create # in INSTALL' \

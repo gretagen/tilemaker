@@ -1,10 +1,10 @@
 Newly added
-- after a crash, wmaker will forget the hidden state of the apps and just
+- after a crash, tilemaker will forget the hidden state of the apps and just
   show their windows minimized. normal restart is unaffected
-- after a crash, wmaker will completely mess the window's saved geometries
+- after a crash, tilemaker will completely mess the window's saved geometries
   and maximizing will have weird results. restart is unaffected
 
-- wmaker will not stop managing a screen even if another window manager
+- tilemaker will not stop managing a screen even if another window manager
   requests that, through the ICCCM 2.0 manager selection stuff
 - stacking code is buggy (or XFree is buggy)
 - save session doesnt work on some platforms (Alpha and Sparc)

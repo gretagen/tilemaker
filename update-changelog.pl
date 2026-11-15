@@ -1,6 +1,6 @@
 #!/usr/bin/perl
 
-# Update Window Maker ChangeLog from git log
+# Update tilemaker ChangeLog from git log
 # Copyright (C) 2014 Window Maker Developers Team
 #
 # This program is free software; you can redistribute it and/or
@@ -42,7 +42,7 @@ my $initial_author = '';
 
 # start a new entry
 if ($r->run('describe', $initial_commit) eq $initial_tag) {
-	my ($version) = $initial_tag =~ /wmaker-(.+)/;
+	my ($version) = $initial_tag =~ /tilemaker-(.+)/;
 	$current_entry .= "Changes since version $version:\n";
 	for (my $i = 0; $i < 23 + length($version); $i++) {
 		$current_entry .= '.';
@@ -88,7 +88,7 @@ while ( my $log = $iter->next ) {
 		$previous_author = '';
 		prepend_file('ChangeLog', $current_entry, binmode => ':raw' );
 		$current_entry = '';
-		my ($version) = $current_tag =~ /wmaker-(.+)/;
+		my ($version) = $current_tag =~ /tilemaker-(.+)/;
 		$current_entry .= "Changes since version $version:\n";
 		for (my $i = 0; $i < 23 + length($version); $i++) {
 			$current_entry .= '.';

@@ -5,7 +5,7 @@ wmsetbg \- sets the background on the X11 display
 .SH SYNOPSIS
 .B wmsetbg
 .RI [ \-display " display]"
-.RI [ \-\-update-domain " domain|" \-\-update-wmaker ]
+.RI [ \-\-update-domain " domain|" \-\-update-tilemaker ]
 .RI [ options ]
 .RI [ image ]
 .SH DESCRIPTION
@@ -16,13 +16,13 @@ reads the specified
 .I WRaster
 library) and puts it on the root window. It can
 either scale the image or tile it to make it fit the root
-window. Window Maker uses this command internally to set the root
+window. tilemaker uses this command internally to set the root
 window image on start up.
 .SH OPTIONS
 .TP
 .BR \-\-back\-color | \-b " \fIcolor\fP"
 the specified \fIcolor\fP is used as the background color for the
-\fItexture\fP.  Window Maker temporary sets the background to this
+\fItexture\fP.  tilemaker temporary sets the background to this
 color while loading and processing the texture.  You can specify colors
 using their X11 names or as an RGB triplet (either as "rgb:RR/GG/BB" or
 "#RRGGBB") (reference to appropriate manpage should be here).  In the
@@ -67,11 +67,11 @@ tiles the specified \fIimage\fP
 .BR \-\-update\-domain | \-D " \fIdomain\fP"
 updates the specified \fIdomain\fP database
 .TP
-.BR \-\-update\-wmaker | \-u
-updates the Window Maker defaults database
+.BR \-\-update\-tilemaker | \-u
+updates the tilemaker defaults database
 .TP
 .BR \-\-version | \-v
-print the version of Window Maker from which the program comes
+print the version of tilemaker from which the program comes
 .TP
 .BR \-\-workspace | \-w " \fIworkspace\fP"
 update background only for the specified \fIworkspace\fP
@@ -94,7 +94,7 @@ this is the fastest algorithm but may lead to less good-looking result.
 Use a more complex algorithm which modify surrounding pixels to get a closer-looking color on average;
 this is slower but provides better looking images.
 .LP
-If none is specified, then it is Window Maker's configuration choice that will be used.
+If none is specified, then it is tilemaker's configuration choice that will be used.
 
 You can also use the option \fB\-\-colors\fP to reduce the total number of colors from the \fIimage\fP
 before the algorithm is applied.
@@ -102,9 +102,9 @@ The value specified with the option defines the number of possible values for ea
 (red, green and blue), for example \fI8\fP would reduce the image to use only 8*8*8=512 colors before
 applying the conversion algorithm.
 .SH SEE ALSO
-.BR wmaker (1)
+.BR tilemaker (1)
 .SH AUTHOR
 This man page was written by Marcelo Magallon <mmagallo@debian.org>.
 .PP
-Window Maker was written by Alfredo K. Kojima <kojima@windowmaker.info>.
+tilemaker was written by Alfredo K. Kojima <kojima@windowmaker.info>.
 wmsetbg was written by Dan Pascu <dan@windowmaker.info>

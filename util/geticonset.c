@@ -1,4 +1,4 @@
-/* geticonset.c - outputs icon configuration from WindowMaker to stdout
+/* geticonset.c - outputs icon configuration from Tilemaker to stdout
  *
  *  Window Maker window manager
  *
@@ -68,7 +68,7 @@ int main(int argc, char **argv)
 	while ((ch = getopt_long(argc, argv, "hv", longopts, NULL)) != -1)
 		switch(ch) {
 			case 'v':
-				printf("%s (Window Maker %s)\n", prog_name, VERSION);
+				printf("%s (tilemaker %s)\n", prog_name, VERSION);
 				return 0;
 				/* NOTREACHED */
 			case 'h':
@@ -88,7 +88,7 @@ int main(int argc, char **argv)
 
 	all_windows = WMReadPropListFromFile(path);
 	if (!all_windows) {
-		printf("%s: could not load WindowMaker configuration file \"%s\".\n", prog_name, path);
+		printf("%s: could not load Tilemaker configuration file \"%s\".\n", prog_name, path);
 		return 1;
 	}
 

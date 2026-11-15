@@ -1,7 +1,7 @@
 .\" Hey, Emacs!  This is an -*- nroff -*- source file.
 .TH setstyle 1 "April 2015"
 .SH NAME
-setstyle \- set style related options for Window Maker or loads a theme
+setstyle \- set style related options for tilemaker or loads a theme
 .SH SYNOPSIS
 .B setstyle
 .RI [ options ]
@@ -11,8 +11,8 @@ setstyle \- set style related options for Window Maker or loads a theme
 reads the file
 .I stylefile
 and writes its contents to the
-.I WMWindowMaker
-domain, effectively setting the Window Maker style.
+.I WMTilemaker
+domain, effectively setting the tilemaker style.
 If the supplied path is a directory
 .RI ( themepack ),
 it will be treated as a theme pack and it will be loaded appropriately.
@@ -41,19 +41,19 @@ ignore font related options from the style file
 .IR MenuTitleFont ", " WindowTitleFont ).
 .TP
 .B \-\-version
-print the version of Window Maker from which the program comes.
+print the version of tilemaker from which the program comes.
 .SH ENVIRONMENT
 .IP WMAKER_USER_ROOT
 specifies the initial path for the Defaults directory. "Defaults/" is
 appended to this variable to determine the actual location of the
 databases. If the variable is not set, it defaults to "~/GNUstep"
 .SH FILES
-.IP WMAKER_USER_ROOT/Defaults/WindowMaker
+.IP WMAKER_USER_ROOT/Defaults/Tilemaker
 This is the actual file that's written.
 .SH SEE ALSO
 .BR getstyle (1),
-.BR wmaker (1)
+.BR tilemaker (1)
 .SH AUTHOR
 This man page was written by Marcelo Magallon <mmagallo@debian.org>.
 .PP
-Window Maker was written by Alfredo K. Kojima <kojima@windowmaker.info>.
+tilemaker was written by Alfredo K. Kojima <kojima@windowmaker.info>.

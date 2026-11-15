@@ -1,6 +1,6 @@
 
 
-Definable Mouse Cursors for Window Maker
+Definable Mouse Cursors for tilemaker
 ----------------------------------------
 
 The definable-cursor feature allows user-definable mouse cursors; the
@@ -13,7 +13,7 @@ Defining Your Own Cursors
 -------------------------
 
 A cursor specification takes one of the following forms in the
-~/GNUstep/Defaults/WindowMaker file:
+~/GNUstep/Defaults/Tilemaker file:
 
     (none)
     (builtin, <cursor-name>)
@@ -32,7 +32,7 @@ They have the following meanings:
     bitmap   Use the bitmap in <bitmap-filename> as the foreground
              cursor bitmap, and the one in <mask-filename> as the
              background (mask) bitmap.  This is pretty much the same
-             as 'xsetroot -cursor', except that Window Maker searches
+             as 'xsetroot -cursor', except that tilemaker searches
              for the bitmaps along its PixmapPath.
 
 You can set the following cursor types (they're shown here with their
@@ -88,5 +88,5 @@ The example above indicates that my X server can handle cursors up to
 
 You can create your own bitmap cursors using the 'bitmap' program that
 accompanies most X11 distributions.  For example bitmap cursors and
-masks, see <http://www.pobox.com/~jmknoble/WindowMaker/cursors/>.
+masks, see <http://www.pobox.com/~jmknoble/Tilemaker/cursors/>.
 

@@ -124,7 +124,7 @@ typedef struct {
     unsigned int dont_move_off:1;
 
     unsigned int no_focusable:1;
-    unsigned int focus_across_wksp:1;   /* let wmaker switch workspace to follow
+    unsigned int focus_across_wksp:1;   /* let tilemaker switch workspace to follow
 					 * a focus request */
 
     unsigned int always_user_icon:1;   /* ignore client IconPixmap or
@@ -155,7 +155,7 @@ typedef struct {
     unsigned int TAKE_FOCUS:1;
     unsigned int DELETE_WINDOW:1;
     unsigned int SAVE_YOURSELF:1;
-    /* WindowMaker specific */
+    /* Tilemaker specific */
     unsigned int MINIATURIZE_WINDOW:1;
 } WProtocols;
 

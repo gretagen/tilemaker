@@ -25,9 +25,9 @@ and faster than say, Motif or even Athena. Knowing Xlib will help you to
 workaround some of its limitations, although you'll probably be able to
 write something like a trivial tic-tac-toe game without knowing much Xlib.
 
-   Some of its functions are designed to support the Window Maker window
+   Some of its functions are designed to support the tilemaker window
 manager (see http://windowmaker.info) In fact, its primary role is to
-support Window Maker. All other uses of it are just an added bonus.
+support tilemaker. All other uses of it are just an added bonus.
 
    It will help you to understand the API if you read the ApplicationKit
 reference manual, distributed as a PDF by Apple. The function names,
@@ -70,7 +70,7 @@ Widgets provided by WINGs:
 - font panel
 
 If you think you can code the following, please do. They are needed by
-WPrefs.app, but the number of other things I have to do is huge.
+tprefs.app, but the number of other things I have to do is huge.
 
 - input method support (XIM). I have no idea of how to code it. People who use
 different characters than ASCII will have trouble editing menus without it...

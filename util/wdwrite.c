@@ -1,6 +1,6 @@
 /* wdwrite.c - write key/value to defaults database
  *
- *  WindowMaker window manager
+ *  Tilemaker window manager
  *
  *  Copyright (c) 1997-2003 Alfredo K. Kojima
  *
@@ -23,7 +23,7 @@
 #endif
 
 /*
- * WindowMaker defaults DB writer
+ * Tilemaker defaults DB writer
  */
 #include "config.h"
 
@@ -72,7 +72,7 @@ int main(int argc, char **argv)
 	while ((ch = getopt_long(argc, argv, "hv", longopts, NULL)) != -1)
 		switch(ch) {
 			case 'v':
-				printf("%s (Window Maker %s)\n", prog_name, VERSION);
+				printf("%s (tilemaker %s)\n", prog_name, VERSION);
 				return 0;
 				/* NOTREACHED */
 			case 'h':

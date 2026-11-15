@@ -1,7 +1,7 @@
 
 
 
-		       		GNU Window Maker
+		       		GNU tilemaker
 		       	       X11 Window Manager
 
 			    <http://windowmaker.org>
@@ -40,24 +40,24 @@
 Description
 ===========
 
-Window Maker is the GNU window manager for the X Window System. It was designed
+tilemaker is the GNU window manager for the X Window System. It was designed
 to emulate the look and feel of part of the NEXTSTEP(tm) GUI. It's supposed to
 be relatively fast and small, feature rich, easy to configure and easy to use,
 with a simple and elegant appearance borrowed from NEXTSTEP(tm).
 
-Window Maker was designed keeping integration with GNUstep in mind and is the
+tilemaker was designed keeping integration with GNUstep in mind and is the
 "official" window manager for it. It is also part of the GNU project
 (www.gnu.org) Read more about GNUstep further on this file.
 
 Hints (information given by applications to integrate well with the window
 manager) for Motif(tm) and NETWM are also supported (NETWM is used by KDE and
 GNOME, so they are automatically supported as a result).  So you can replace any
-of the window managers for these environments with Window Maker while keeping
+of the window managers for these environments with tilemaker while keeping
 most, if not all, of the native window manager functionality.
 
-Window Maker was previously called WindowMaker.
+tilemaker was previously called Tilemaker.
 
-Window Maker has no connection with Windowmaker, the software for making windows
+tilemaker has no connection with Windowmaker, the software for making windows
 and doors.
 
 
@@ -87,23 +87,23 @@ you are upgrading.
 
 *** User Guide
 
-The Window Maker User's Guide can be downloaded from the official ftp
+The tilemaker User's Guide can be downloaded from the official ftp
 or web sites.
 
-The User Guide explains how to use Window Maker, the configuration files
+The User Guide explains how to use tilemaker, the configuration files
 and options.
 
 
 *** man pages
 
-Type "man wmaker" in the shell prompt to get general help about Window Maker
+Type "man tilemaker" in the shell prompt to get general help about tilemaker
 
 
 
 Directories & Files in the Source Tree
 ======================================
 
-* Install is a script for configuring and compiling Window Maker in a easy
+* Install is a script for configuring and compiling tilemaker in a easy
   way (not that the normal way is difficult, but...).
 
 * AUTHORS: the credits
@@ -112,7 +112,7 @@ Directories & Files in the Source Tree
 
 * util/ has various utility programs.
 
-* WPrefs.app/ is the configuration program.
+* tprefs.app/ is the configuration program.
 
 * src/wconfig.h has compile time options you can change to select some
   options/features and other stuff.
@@ -122,21 +122,21 @@ Directories & Files in the Source Tree
 * wrlib/ image processing library
 
 * po/ has message catalogs which are the translated versions of the messages
-  displayed by Window Maker.
+  displayed by tilemaker.
 
 
 HELP ME!!!
 ==========
 
-There is a mailing list for discussing Window Maker at
-wmaker-user@googlegroups.com.  To subscribe to it, visit
-https://groups.google.com/forum/#!forum/wmaker-user
+There is a mailing list for discussing tilemaker at
+tilemaker-user@googlegroups.com.  To subscribe to it, visit
+https://groups.google.com/forum/#!forum/tilemaker-user
 
 If you got a problem, ask there (after reading the docs, of course). The people
 there is more likely to be able to answer your questions than we are.  For bug
 reports use the BUGFORM.
 
-If you have a problem with a precompiled version of Window Maker (rpm, deb etc),
+If you have a problem with a precompiled version of tilemaker (rpm, deb etc),
 first ask the person who made the package.
 
 IMPORTANT NOTE: when asking for help (in the mailing list or to the developers,
@@ -173,15 +173,15 @@ because they are completely different things.
 For more information on the GNUstep project, visit: http://www.gnustep.org
 
 
-Running multiple instances of Window Maker
+Running multiple instances of tilemaker
 ==========================================
 
-It is not a good idea to run more than one instance of Window Maker
-from the same user (so that wmaker will use the same configuration files) at the
-same time. You might get unexpected behavior when Window Maker updates its
+It is not a good idea to run more than one instance of tilemaker
+from the same user (so that tilemaker will use the same configuration files) at the
+same time. You might get unexpected behavior when tilemaker updates its
 configuration files.
 
-If you really desire to do this, try running Window Maker with the command line
+If you really desire to do this, try running tilemaker with the command line
 option --static so that it will not update or change any of the configuration
 files.
 
@@ -189,7 +189,7 @@ files.
 Performance Tuning
 ==================
 
-If you want to diminish Window Maker's memory usage and improve performance,
+If you want to diminish tilemaker's memory usage and improve performance,
 while keeping a nice appearance and good functionality, follow the items below:
 
 - use solid textures for everything, mainly title bars and menus. If you want a
@@ -247,24 +247,24 @@ mileage may vary.
 How to make a gdb backtrace
 ===========================
 
-Backtraces can help us fix bugs that make Window Maker crash. If you find a bug
-that crashes Window Maker, please send a backtrace with your bug report.
+Backtraces can help us fix bugs that make tilemaker crash. If you find a bug
+that crashes tilemaker, please send a backtrace with your bug report.
 
 To make a useful backtrace, you need a core file with debugging information
-produced by Window Maker when it crashes. It should have been installed without
+produced by tilemaker when it crashes. It should have been installed without
 being stripped.
 
-To compile wmaker with debugging information:
+To compile tilemaker with debugging information:
 
   ./configure --enable-debug
   make
 
-If you get the dialog window telling you that wmaker crashed and asks you what
+If you get the dialog window telling you that tilemaker crashed and asks you what
 to do, tell it to "Abort and leave a core file".
 
   script
   cd src
-  gdb .libs/wmaker path_to_the_core_file
+  gdb .libs/tilemaker path_to_the_core_file
 
 Then, in the gdb prompt type "bt". Quit from gdb by typing "quit" and then, in
 the shell prompt, type "exit".
@@ -308,7 +308,7 @@ screenshots.
 
 The AUTHORS file contains a list of the people who have contributed to the
 project. The names of people who have helped with localization (translation) can
-be found in po/README and Window Maker/README
+be found in po/README and tilemaker/README
 
 If you have any comments, fixes and bug reports (filled BUGFORMs) send them
 to wmaker-dev@googlegroups.com
