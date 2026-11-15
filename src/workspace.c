@@ -50,6 +50,7 @@
 #include "event.h"
 #include "wsmap.h"
 #include "dialog.h"
+#include "tiling.h"
 
 #define MC_DESTROY_LAST 1
 #define MC_LAST_USED    2
@@ -90,6 +91,8 @@ int wWorkspaceNew(WScreen *scr)
 		wspace = wmalloc(sizeof(WWorkspace));
 		wspace->name = NULL;
 		wspace->clip = NULL;
+		wspace->tile_roots = NULL;
+		wspace->tile_root_count = 0;
 
 		if (!wspace->name) {
 			static const char *new_name = NULL;
@@ -155,6 +158,9 @@ Bool wWorkspaceDelete(WScreen * scr, int workspace)
 		wDockDestroy(scr->workspaces[workspace]->clip);
 		scr->workspaces[workspace]->clip = NULL;
 	}
+
+	/* tilemaker: free the layout trees of the workspace being deleted */
+	wTileForgetWorkspace(scr, workspace);
 
 	list = wmalloc(sizeof(WWorkspace *) * (scr->workspace_count - 1));
 	j = 0;
@@ -663,6 +669,9 @@ void wWorkspaceForceChange(WScreen * scr, int workspace)
 	wScreenUpdateUsableArea(scr);
 	wNETWMUpdateDesktop(scr);
 	showWorkspaceName(scr, workspace);
+
+	/* tilemaker: lay out the windows of the workspace we switched to */
+	wTileArrange(scr, workspace);
 
 	WMPostNotificationName(WMNWorkspaceChanged, scr, (void *)(uintptr_t) workspace);
 

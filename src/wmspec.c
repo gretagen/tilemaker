@@ -1470,6 +1470,31 @@ static Bool handleWindowType(WWindow *wwin, Atom type, int *layer)
 	return ret;
 }
 
+Bool wNETWMTypeIsFloating(WWindow *wwin)
+{
+	Atom type = wwin->type;
+
+	if (type == None)
+		return False;
+
+	if (type == net_wm_window_type_dialog ||
+	    type == net_wm_window_type_desktop ||
+	    type == net_wm_window_type_dock ||
+	    type == net_wm_window_type_toolbar ||
+	    type == net_wm_window_type_menu ||
+	    type == net_wm_window_type_utility ||
+	    type == net_wm_window_type_splash ||
+	    type == net_wm_window_type_dropdown_menu ||
+	    type == net_wm_window_type_popup_menu ||
+	    type == net_wm_window_type_tooltip ||
+	    type == net_wm_window_type_notification ||
+	    type == net_wm_window_type_combo ||
+	    type == net_wm_window_type_dnd)
+		return True;
+
+	return False;
+}
+
 void wNETWMPositionSplash(WWindow *wwin, int *x, int *y, int width, int height)
 {
 	if (wwin->type == net_wm_window_type_splash) {

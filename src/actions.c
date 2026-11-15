@@ -49,6 +49,7 @@
 #include "placement.h"
 #include "misc.h"
 #include "event.h"
+#include "tiling.h"
 
 
 #ifndef HAVE_FLOAT_MATHFUNC
@@ -1566,6 +1567,9 @@ void wIconifyWindow(WWindow *wwin)
 	wwin->flags.miniaturized = 1;
 	wwin->flags.mapped = 0;
 
+	/* tilemaker: the iconified window leaves the layout */
+	wTileSuspendWindow(wwin);
+
 	/* unmap transients */
 	unmapTransientsFor(wwin);
 
@@ -1688,6 +1692,9 @@ void wDeiconifyWindow(WWindow *wwin)
 	if (!netwm_hidden && !wwin->flags.shaded)
 		wwin->flags.mapped = 1;
 
+	/* tilemaker: re-enter the tiling layout */
+	wTileResumeWindow(wwin);
+
 	if (!netwm_hidden || wPreferences.sticky_icons) {
 		/* maybe we want to do this regardless of net_handle_icon
 		 * it seems to me we might break behaviour this way.
@@ -1784,6 +1791,8 @@ static void hideWindow(WIcon *icon, int icon_x, int icon_y, WWindow *wwin, int a
 		wHideInspectorForWindow(wwin);
 
 	wwin->flags.hidden = 1;
+	/* tilemaker: hidden windows leave the layout */
+	wTileSuspendWindow(wwin);
 	wWindowUnmap(wwin);
 
 	wClientSetState(wwin, IconicState, icon->icon_win);
@@ -1972,6 +1981,9 @@ static void unhideWindow(WIcon *icon, int icon_x, int icon_y, WWindow *wwin, int
 
 	wwin->flags.hidden = 0;
 
+	/* tilemaker: re-enter the tiling layout */
+	wTileResumeWindow(wwin);
+
 	/* Relocate to an active head if the stored position is in dead space */
 	wWindowSnapToHead(wwin);
 
@@ -2059,6 +2071,8 @@ void wUnhideApplication(WApplication *wapp, Bool miniwindows, Bool bringToCurren
 				if (bringToCurrentWS)
 					wWindowChangeWorkspace(wlist, scr->current_workspace);
 				wlist->flags.hidden = 0;
+				/* tilemaker: re-enter the tiling layout */
+				wTileResumeWindow(wlist);
 				wRaiseFrame(wlist->frame->core);
 				if (wlist->frame->workspace == scr->current_workspace) {
 					XMapWindow(dpy, wlist->frame->core->window);

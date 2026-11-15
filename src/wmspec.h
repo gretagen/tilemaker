@@ -58,6 +58,10 @@ void wNETWMCheckClientHints(WWindow *wwin, int *layer, int *workspace);
 void wNETWMCheckClientHintChange(WWindow *wwin, XPropertyEvent *event);
 void wNETWMUpdateActions(WWindow *wwin, Bool del);
 void wNETWMUpdateDesktop(WScreen *scr);
+/* does the window type of this client say it should manage its own
+ * geometry (dialogs, desktop, dock, toolbar, splash, ...)? */
+Bool wNETWMTypeIsFloating(WWindow *wwin);
+
 void wNETWMPositionSplash(WWindow *wwin, int *x, int *y, int width, int height);
 int wNETWMGetPidForWindow(Window window);
 int wNETWMGetCurrentDesktopFromHint(WScreen *scr);

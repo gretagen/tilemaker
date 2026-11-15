@@ -33,6 +33,7 @@
 #include "dock.h"
 #include "workspace.h"
 #include "actions.h"
+#include "tiling.h"
 
 #define RANDR_MAX_OUTPUTS     32
 #define RANDR_DEBOUNCE_DELAY  100   /* milliseconds */
@@ -561,6 +562,9 @@ static void wRandR_Update(WScreen *scr)
     /* Refresh usable areas and EWMH hints */
     wScreenUpdateUsableArea(scr);
     wNETWMUpdateWorkarea(scr);
+
+    /* tilemaker: the usable area may have changed; re-apply the layout */
+    wTileArrangeAll(scr);
 
     /* Bring any windows that ended up in dead space to an active head */
     wRandR_BringAllWindowsInside(scr);

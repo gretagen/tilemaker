@@ -41,6 +41,7 @@
 #include "geomview.h"
 #include "screen.h"
 #include "xinerama.h"
+#include "tiling.h"
 
 #include <WINGs/WINGsP.h>
 
@@ -1345,6 +1346,10 @@ static void do_snap(WWindow *wwin, MoveData *data, Bool opaqueMove)
 
 int wKeyboardMoveResizeWindow(WWindow * wwin)
 {
+	/* tilemaker: moving/resizing a tiled window floats it */
+	if (wTileIsTiled(wwin))
+		wTileSetFloating(wwin, True);
+
 	WScreen *scr = wwin->screen_ptr;
 	Window root = scr->root_win;
 	XEvent event;
@@ -1711,6 +1716,10 @@ int wKeyboardMoveResizeWindow(WWindow * wwin)
  */
 int wMouseMoveWindow(WWindow * wwin, XEvent * ev)
 {
+	/* tilemaker: dragging a tiled window floats it */
+	if (wTileIsTiled(wwin))
+		wTileSetFloating(wwin, True);
+
 	WScreen *scr = wwin->screen_ptr;
 	XEvent event;
 	Window root = scr->root_win;
@@ -2071,6 +2080,10 @@ static int getResizeDirection(WWindow * wwin, int x, int y, int dy, int flags)
 
 void wMouseResizeWindow(WWindow * wwin, XEvent * ev)
 {
+	/* tilemaker: resizing a tiled window floats it */
+	if (wTileIsTiled(wwin))
+		wTileSetFloating(wwin, True);
+
 	XEvent event;
 	WScreen *scr = wwin->screen_ptr;
 	Window root = scr->root_win;

@@ -30,6 +30,8 @@ tilemaker_SOURCES = 	\
 	defaults.h \
 	dialog.c \
 	dialog.h \
+	dwindle.c \
+	dwindle.h \
 	dock.c \
 	dockedapp.c \
 	dockedapp.h \
@@ -85,6 +87,8 @@ tilemaker_SOURCES = 	\
 	switchmenu.h \
 	texture.c \
 	texture.h \
+	tiling.c \
+	tiling.h \
 	usermenu.c \
 	usermenu.h \
 	xdnd.h \

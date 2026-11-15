@@ -80,6 +80,7 @@
 # include "motif.h"
 #endif
 #include "wmspec.h"
+#include "tiling.h"
 
 #define MOD_MASK wPreferences.modifier_mask
 
@@ -1347,6 +1348,10 @@ WWindow *wManageWindow(WScreen *scr, Window window)
 
 	XLowerWindow(dpy, window);
 
+	/* tilemaker: enter the tiling layout before the initial map so the
+	 * window is created directly inside its tile */
+	wTileManageWindow(wwin);
+
 	/* if window is in this workspace and should be mapped, then  map it */
 	if (!wwin->flags.miniaturized && (workspace == scr->current_workspace || IS_OMNIPRESENT(wwin))
 	    && !wwin->flags.hidden && !withdraw) {
@@ -1614,6 +1619,10 @@ void wUnmanageWindow(WWindow *wwin, Bool restore, Bool destroyed)
 	WWindow *newFocusedWindow = NULL;
 	int wasFocused;
 	WScreen *scr = wwin->screen_ptr;
+
+	/* tilemaker: take the window out of the tiling layout while its
+	 * frame still exists */
+	wTileUnmanageWindow(wwin);
 
 	/* First close attribute editor window if open */
 	if (wwin->flags.inspector_open)
@@ -2140,6 +2149,8 @@ void wWindowChangeWorkspace(WWindow *wwin, int workspace)
 		int oldWorkspace = wwin->frame->workspace;
 		wwin->frame->workspace = workspace;
 		WMPostNotificationName(WMNChangedWorkspace, wwin, (void *)(uintptr_t) oldWorkspace);
+		/* tilemaker: move the window's slot between workspace trees */
+		wTileWorkspaceChanged(wwin, oldWorkspace);
 	}
 
 	if (unmap)

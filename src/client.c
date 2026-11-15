@@ -42,6 +42,7 @@
 #include "appmenu.h"
 #include "wmspec.h"
 #include "misc.h"
+#include "tiling.h"
 
 
 /*
@@ -200,6 +201,13 @@ void wClientConfigure(WWindow * wwin, XConfigureRequestEvent * xcre)
 
 	if (xcre->value_mask & CWBorderWidth) {
 		wwin->old_border_width = xcre->border_width;
+	}
+
+	/* tilemaker: tiled windows have their geometry owned by the layout;
+	 * acknowledge the request without applying it */
+	if (wTileIsTiled(wwin) && (xcre->value_mask & (CWX | CWY | CWWidth | CWHeight))) {
+		wWindowSynthConfigureNotify(wwin);
+		return;
 	}
 
 	if (!wwin->flags.shaded) {
