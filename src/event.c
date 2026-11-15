@@ -1718,6 +1718,19 @@ static void dispatchWKBDCommand(int command, WScreen *scr, WWindow *wwin, XEvent
 		}
 		break;
 
+	case WKBD_MOVEWIN_LEFT:
+		wTileSwapDirection(wwin, WT_SWAP_LEFT);
+		break;
+	case WKBD_MOVEWIN_RIGHT:
+		wTileSwapDirection(wwin, WT_SWAP_RIGHT);
+		break;
+	case WKBD_MOVEWIN_UP:
+		wTileSwapDirection(wwin, WT_SWAP_UP);
+		break;
+	case WKBD_MOVEWIN_DOWN:
+		wTileSwapDirection(wwin, WT_SWAP_DOWN);
+		break;
+
 	case WKBD_KEEP_ON_TOP:
 		if (ISMAPPED(wwin) && ISFOCUSED(wwin)) {
 			CloseWindowMenu(scr);

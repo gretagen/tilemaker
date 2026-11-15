@@ -394,3 +394,28 @@ void wTileSetFloating(WWindow *wwin, Bool floating)
         wTileArrange(scr, wwin->frame->workspace);
     }
 }
+
+void wTileSwapDirection(WWindow *wwin, WSwapDir dir)
+{
+    WScreen *scr;
+    WTileNode **slot;
+    int ws, head;
+
+    if (!wwin || !wwin->frame || !wwin->flags.tiled)
+        return;
+
+    scr = wwin->screen_ptr;
+    ws = wwin->frame->workspace;
+
+    /* only the visible layout has applied geometry */
+    if (ws != scr->current_workspace)
+        return;
+
+    head = wGetHeadForWindow(wwin);
+    slot = root_slot(scr, ws, head);
+    if (!slot || !*slot)
+        return;
+
+    if (wDwindleSwap(*slot, wwin, dir))
+        wTileArrange(scr, ws);
+}

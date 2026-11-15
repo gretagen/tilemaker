@@ -63,4 +63,9 @@ void wTileArrangeAll(struct _WScreen *scr);
  * into) the layout */
 void wTileSetFloating(struct WWindow *wwin, Bool floating);
 
+/* directional swap: exchange the window's tile with the nearest
+ * neighbor left/right/up/down in the dwindle layout (i3-style
+ * window movement). No-op for floating windows. */
+void wTileSwapDirection(struct WWindow *wwin, WSwapDir dir);
+
 #endif /* WM_TILING_H_ */

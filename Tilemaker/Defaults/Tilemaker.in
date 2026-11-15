@@ -3,7 +3,7 @@
 	DisableDithering = NO;
 	IconSize = 64;
 	ModifierKey = Mod1;
-	FocusMode = manual;
+	FocusMode = Sloppy;
 	NewStyle = new;
 	DisableDock = NO;
 	DisableClip = NO;
@@ -235,6 +235,10 @@
 	ExitKey = None;
 	FullscreenKey = "Super+F";
 	ToggleFloatKey = "Super+space";
+	MoveWindowLeftKey = "Control+Left";
+	MoveWindowRightKey = "Control+Right";
+	MoveWindowUpKey = "Control+Up";
+	MoveWindowDownKey = "Control+Down";
 	ScreenCaptureKey = None;
 	WindowCaptureKey = None;
 	PartialCaptureKey = None;

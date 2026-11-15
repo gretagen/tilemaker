@@ -166,6 +166,107 @@ void wDwindleFreeTree(WTileNode *root)
     wfree(root);
 }
 
+/* ------------------------ directional swap ----------------------------- */
+
+typedef struct {
+    WTileNode *target;
+    WSwapDir dir;
+    WTileNode *best;
+    int best_dist;
+} SwapSearch;
+
+static void search_neighbor(WTileNode *node, SwapSearch *s)
+{
+    int qualify = 0;
+
+    if (!node)
+        return;
+
+    if (node->first) {
+        search_neighbor(node->first, s);
+        search_neighbor(node->second, s);
+        return;
+    }
+
+    if (node == s->target || !node->wwin)
+        return;
+
+    {
+        int tx = s->target->x + (int) s->target->width / 2;
+        int ty = s->target->y + (int) s->target->height / 2;
+        int cx = node->x + (int) node->width / 2;
+        int cy = node->y + (int) node->height / 2;
+
+        /* the neighbor must overlap the target on the perpendicular
+         * axis, i.e. be reachable in a straight line */
+        switch (s->dir) {
+        case WT_SWAP_LEFT:
+            qualify = (cx < tx &&
+                       node->y < s->target->y + (int) s->target->height &&
+                       node->y + (int) node->height > s->target->y);
+            break;
+        case WT_SWAP_RIGHT:
+            qualify = (cx > tx &&
+                       node->y < s->target->y + (int) s->target->height &&
+                       node->y + (int) node->height > s->target->y);
+            break;
+        case WT_SWAP_UP:
+            qualify = (cy < ty &&
+                       node->x < s->target->x + (int) s->target->width &&
+                       node->x + (int) node->width > s->target->x);
+            break;
+        case WT_SWAP_DOWN:
+            qualify = (cy > ty &&
+                       node->x < s->target->x + (int) s->target->width &&
+                       node->x + (int) node->width > s->target->x);
+            break;
+        }
+
+        if (qualify) {
+            int dx = cx - tx;
+            int dy = cy - ty;
+            int dist = dx * dx + dy * dy;
+
+            if (dist < s->best_dist) {
+                s->best_dist = dist;
+                s->best = node;
+            }
+        }
+    }
+}
+
+Bool wDwindleSwap(WTileNode *root, WWindow *wwin, WSwapDir dir)
+{
+    WTileNode *target;
+    SwapSearch s;
+    WWindow *tmp;
+
+    if (!root || !wwin)
+        return False;
+
+    target = wDwindleLeafForWindow(wwin, root);
+    if (!target || !target->wwin)
+        return False;
+
+    s.target = target;
+    s.dir = dir;
+    s.best = NULL;
+    s.best_dist = 1 << 30;
+
+    search_neighbor(root, &s);
+
+    if (!s.best)
+        return False;
+
+    /* exchange the windows between the two leaves; the tree geometry
+     * stays as-is, the caller re-applies the layout */
+    tmp = target->wwin;
+    target->wwin = s.best->wwin;
+    s.best->wwin = tmp;
+
+    return True;
+}
+
 void wDwindleLayout(WTileNode *node, int x, int y, unsigned int width,
                     unsigned int height, int gap)
 {

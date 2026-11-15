@@ -169,9 +169,13 @@ enum {
 	/* partial print */
 	WKBD_PRINTP,
 
-	/* tilemaker: fullscreen / tiling */
+	/* tilemaker: fullscreen / tiling / layout movement */
 	WKBD_FULLSCREEN,
 	WKBD_TOGGLEFLOAT,
+	WKBD_MOVEWIN_LEFT,
+	WKBD_MOVEWIN_RIGHT,
+	WKBD_MOVEWIN_UP,
+	WKBD_MOVEWIN_DOWN,
 
 #ifdef KEEP_XKB_LOCK_STATUS
 	WKBD_TOGGLE,

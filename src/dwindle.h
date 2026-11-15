@@ -67,6 +67,22 @@ Bool wDwindleRemove(WTileNode **root, struct WWindow *wwin);
 /* free the whole tree */
 void wDwindleFreeTree(WTileNode *root);
 
+/* directions for wDwindleSwap() */
+typedef enum {
+	WT_SWAP_LEFT,
+	WT_SWAP_RIGHT,
+	WT_SWAP_UP,
+	WT_SWAP_DOWN
+} WSwapDir;
+
+/*
+ * Swap the window at 'wwin' with the nearest leaf in the given
+ * direction (i3/hyprland-style window movement in the layout).
+ * Neighbors must overlap the target on the perpendicular axis; the
+ * closest center wins. Returns True when a swap happened.
+ */
+Bool wDwindleSwap(WTileNode *root, struct WWindow *wwin, WSwapDir dir);
+
 /* assign rectangles to every node; 'gap' is applied between split
  * children (the caller pre-shrinks the region for the outer gap) */
 void wDwindleLayout(WTileNode *root, int x, int y, unsigned int width,
