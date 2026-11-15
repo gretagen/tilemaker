@@ -1604,9 +1604,8 @@ void wIconifyWindow(WWindow *wwin)
 			XMapWindow(dpy, wwin->icon->core->window);
 
 		AddToStackList(wwin->icon->core);
-		/* tilemaker: the icon yard is not reserved while tiling, so
-		 * miniwindows must float above the tiles to stay visible */
-		ChangeStackingLevel(wwin->icon->core, WMFloatingLevel);
+		/* classic WindowMaker: miniwindows sit below the windows */
+		wLowerFrame(wwin->icon->core);
 	}
 
 	if (present) {

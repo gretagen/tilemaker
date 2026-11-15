@@ -86,8 +86,8 @@
 	PointerWithHalfMaxWindows = NO;
 	HighlightActiveApp = YES;
 	AutoArrangeIcons = NO;
-	NoWindowOverDock = YES;
-	NoWindowOverIcons = YES;
+	NoWindowOverDock = NO;
+	NoWindowOverIcons = NO;
 	WindowPlaceOrigin = (64, 0);
 	ResizeDisplay = center;
 	MoveDisplay = floating;
